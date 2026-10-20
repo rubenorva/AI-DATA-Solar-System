@@ -1,0 +1,2740 @@
+{
+  "id": "ivan_velazco",
+  "name": "Ivan Velazco",
+  "title": "AI&Data Offering Lead",
+  "initials": "IV",
+  "code": "AL",
+  "type": "sun",
+  "orbit": 0,
+  "color": "#ffb703",
+  "system": "Sun",
+  "desc": "Líder general del Offering de AI&DATA en ADMX. Núcleo gravitacional de todas las operaciones, talento y crecimiento tecnológico.",
+  "children": [
+    {
+      "id": "luis_martinez",
+      "name": "Luis Martínez",
+      "title": "MOL AI & Insights",
+      "code": "MI",
+      "orbit": 1,
+      "color": "#3a86ff",
+      "system": "Tech & Delivery",
+      "desc": "Marketing Offering Leader enfocado en Inteligencia Artificial, Analítica Avanzada e Insights.",
+      "children": [
+        {
+          "id": "daniel_grimaldo",
+          "name": "Daniel Grimaldo",
+          "title": "AI-CAI Manager",
+          "code": "AM",
+          "orbit": 2,
+          "color": "#00b4d8",
+          "system": "Tech & Delivery",
+          "children": [
+            {
+              "id": "hector_duran",
+              "name": "Hector Duran",
+              "title": "KL - Agentic AI",
+              "code": "KA",
+              "orbit": 3,
+              "color": "#90e0ef",
+              "email": "HDURANLOPEZVELARD@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "CONSULTOR SNR",
+              "marketingLeader": "Luis Martínez",
+              "marketingGroup": "AI & Insights",
+              "allRoles": [
+                {
+                  "name": "MONITORING LEADER - DATA VISUALIZATION",
+                  "status": "INACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "VELAZCO, RODOLFO"
+                },
+                {
+                  "name": "KNOWLEDGE LEADER AGENTIC AI",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "GRIMALDO, DANIEL"
+                }
+              ]
+            },
+            {
+              "id": "eleazar_martinez",
+              "name": "Eleazar Martinez",
+              "title": "KL - PAI/CAI",
+              "code": "KP",
+              "orbit": 3,
+              "color": "#90e0ef",
+              "email": "EMARTINEZMARTINEZ@DELOITTE.COM",
+              "location": "NUEVO LEON",
+              "sapCategory": "CONSULTOR SNR",
+              "marketingLeader": "Luis Martínez",
+              "marketingGroup": "AI & Insights",
+              "allRoles": [
+                {
+                  "name": "KNOWLEDGE LEADER PAI - CAI",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "GRIMALDO, DANIEL"
+                },
+                {
+                  "name": "MONITORING LEADER",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "MARTINEZ, EDGARDO"
+                }
+              ]
+            },
+            {
+              "id": "felipe_gutierrez",
+              "name": "Felipe Gutierrez",
+              "title": "KL - Deloitte AI tools",
+              "code": "KT",
+              "orbit": 3,
+              "color": "#90e0ef",
+              "email": "FGUTIERREZDEANDA@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "CONSULTOR SNR",
+              "marketingLeader": "Luis Martínez",
+              "marketingGroup": "AI & Insights",
+              "allRoles": [
+                {
+                  "name": "AI&DATA AMBASSADOR CHAMPION",
+                  "status": "INACTIVE",
+                  "category": "",
+                  "type": "OFFERING",
+                  "evaluator": "VELAZCO, IVAN"
+                }
+              ]
+            }
+          ],
+          "email": "JOSGRIMALDO@DELOITTE.COM",
+          "location": "MEXICO CITY / EDO MEX",
+          "sapCategory": "GERENTE",
+          "marketingLeader": "Luis Martínez",
+          "marketingGroup": "AI & Insights",
+          "allRoles": [
+            {
+              "name": "MONITORING LEADER",
+              "status": "ACTIVE",
+              "category": "Services Team",
+              "type": "OFFERING",
+              "evaluator": "VELAZCO, IVAN"
+            },
+            {
+              "name": "KNOWLEDGE LEADER - Automation Anywhere",
+              "status": "INACTIVE",
+              "category": "Services Team",
+              "type": "OFFERING",
+              "evaluator": "HERNANDEZ, GUILLERMO"
+            },
+            {
+              "name": "MANAGER - AI / CAI",
+              "status": "ACTIVE",
+              "category": "Services Team",
+              "type": "OFFERING",
+              "evaluator": "VELAZCO, IVAN"
+            }
+          ]
+        },
+        {
+          "id": "ricardo_haro",
+          "name": "Ricardo Haro",
+          "title": "Tech Growth Leader - AWS",
+          "code": "TA",
+          "orbit": 2,
+          "color": "#ff9e00",
+          "system": "Tech & Delivery",
+          "children": [
+            {
+              "id": "tanushree_dutta",
+              "name": "Tanushree Dutta",
+              "title": "KL - AWS",
+              "code": "KA",
+              "orbit": 3,
+              "color": "#ffb703",
+              "email": "TDUTTA@DELOITTE.COM",
+              "location": "JALISCO",
+              "sapCategory": "CONSULTOR SNR",
+              "marketingLeader": "Luis Martínez",
+              "marketingGroup": "AI & Insights",
+              "allRoles": [
+                {
+                  "name": "KNOWLEDGE COORDINATOR CLOUD & BIG DATA - AWS CLOUD ANALYTICS",
+                  "status": "INACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "BRIGHT, GEORGE"
+                },
+                {
+                  "name": "Knowledge Leader - AWS",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "Offering",
+                  "evaluator": "HARO, RICARDO"
+                }
+              ]
+            },
+            {
+              "id": "evian_inclan",
+              "name": "Evian Jose Alexis Inclan",
+              "title": "Talent Coordinator - AWS",
+              "code": "TA",
+              "orbit": 3,
+              "color": "#ffb703",
+              "email": "EINCLANLAUREANO@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "CONSULTOR SNR",
+              "marketingLeader": "Julio Ramírez",
+              "marketingGroup": "Data Engineering & Analytics",
+              "allRoles": [
+                {
+                  "name": "TALENT COORDINATOR - AWS",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "PORTFOLIO",
+                  "evaluator": "HARO, RICARDO"
+                }
+              ]
+            }
+          ],
+          "email": "RRAMIREZHARO@DELOITTE.COM",
+          "location": "AGUASCALIENTES",
+          "sapCategory": "GERENTE",
+          "marketingLeader": "Luis Martínez",
+          "marketingGroup": "AI & Insights",
+          "allRoles": [
+            {
+              "name": "KNOWLEDGE LEADER CLOUD & BIG DATA - AWS CLOUD ANALYTICS",
+              "status": "INACTIVE",
+              "category": "Services Team",
+              "type": "ADMX/PORTFOLIO",
+              "evaluator": "MARTINEZ, LUIS"
+            },
+            {
+              "name": "MONITORING LEADER",
+              "status": "ACTIVE",
+              "category": "Services Team",
+              "type": "PORTFOLIO",
+              "evaluator": "VELAZCO, IVAN"
+            },
+            {
+              "name": "TECH GROUP LEADER - AWS",
+              "status": "ACTIVE",
+              "category": "Services Team",
+              "type": "OFFERING",
+              "evaluator": "VELAZCO, IVAN"
+            }
+          ]
+        },
+        {
+          "id": "somnath_deshmukh",
+          "name": "Somnath Deshmukh",
+          "title": "Tech Growth Leader - Databricks",
+          "code": "TD",
+          "orbit": 2,
+          "color": "#e63946",
+          "system": "Tech & Delivery",
+          "children": [
+            {
+              "id": "shriram_balaji",
+              "name": "Shriram Balaji Govindasamy",
+              "title": "KL - Databricks",
+              "code": "KD",
+              "orbit": 3,
+              "color": "#f28482",
+              "email": "SHRGR@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "CONSULTOR SNR",
+              "marketingLeader": "Luis Martínez",
+              "marketingGroup": "AI & Insights",
+              "allRoles": [
+                {
+                  "name": "KNOWLEDGE COORDINATOR CLOUD ANALYTICS - PYTHON & DATABRICKS",
+                  "status": "INACTIVE",
+                  "category": "Services Team",
+                  "type": "Offering",
+                  "evaluator": "PAREEK NISHANK"
+                },
+                {
+                  "name": "Knowledge Leader - Databricks",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "Offering",
+                  "evaluator": "Deshmukh, Somnath"
+                }
+              ]
+            },
+            {
+              "id": "himanshu_kumar",
+              "name": "Himanshu Kumar",
+              "title": "Talent Coordinator - Databricks",
+              "code": "TD",
+              "orbit": 3,
+              "color": "#f28482",
+              "email": "HIMANSKUMAR@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "CONSULTOR",
+              "marketingLeader": "Guillermo Hernández",
+              "marketingGroup": "Data Ops",
+              "allRoles": [
+                {
+                  "name": "TALENT COORDINATOR - DATABRICKS",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "Offering",
+                  "evaluator": "Deshmukh, Somnath"
+                }
+              ]
+            },
+            {
+              "id": "martin_martinez",
+              "name": "Martin Rodrigo Martinez Rodriguez",
+              "title": "Projects Coordinator - Databricks",
+              "code": "PD",
+              "orbit": 3,
+              "color": "#f28482",
+              "email": "MMARTINEZRODRIGUEZ@DELOITTE.COM",
+              "location": "SONORA",
+              "sapCategory": "CONSULTOR SNR",
+              "marketingLeader": "Luis Martínez",
+              "marketingGroup": "AI & Insights",
+              "allRoles": [
+                {
+                  "name": "PROJECTS COORDINATOR - DATABRICKS",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "Offering",
+                  "evaluator": "MARTINEZ, LUIS"
+                }
+              ]
+            }
+          ],
+          "email": "SOMDESHMUKH@DELOITTE.COM",
+          "location": "QUERETARO",
+          "sapCategory": "CONSULTOR SNR",
+          "marketingLeader": "Luis Martínez",
+          "marketingGroup": "AI & Insights",
+          "allRoles": [
+            {
+              "name": "KNOWLEDGE LEADER CLOUD ANALYTICS - DATABRICKS",
+              "status": "INACTIVE",
+              "category": "Services Team",
+              "type": "PORTFOLIO",
+              "evaluator": "MARTINEZ, LUIS"
+            },
+            {
+              "name": "TECH GROUP LEADER - DATABRICKS",
+              "status": "ACTIVE",
+              "category": "Services Team",
+              "type": "OFFERING",
+              "evaluator": "MARTINEZ, LUIS"
+            }
+          ]
+        },
+        {
+          "id": "edgardo_martinez",
+          "name": "Edgardo Martinez",
+          "title": "Tech Growth Leader - GCP",
+          "code": "TG",
+          "orbit": 2,
+          "color": "#48cae4",
+          "system": "Tech & Delivery",
+          "children": [
+            {
+              "id": "nishank_pareek",
+              "name": "Nishank Pareek",
+              "title": "KL - GCP",
+              "code": "KG",
+              "orbit": 3,
+              "color": "#ade8f4",
+              "email": "NISPAREEK@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "GERENTE",
+              "marketingLeader": "Luis Martínez",
+              "marketingGroup": "AI & Insights",
+              "allRoles": [
+                {
+                  "name": "KNOWLEDGE LEADER CLOUD ANALYTICS - DATABRICKS",
+                  "status": "INACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "DESHMUKH, SOMNATH"
+                },
+                {
+                  "name": "Knowledge Leader - GCP",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "Offering",
+                  "evaluator": "VELAZCO, IVAN"
+                }
+              ]
+            },
+            {
+              "id": "sergio_moreno",
+              "name": "Sergio Arturo Moreno Almirudis",
+              "title": "Projects Coordinator - GCP",
+              "code": "PG",
+              "orbit": 3,
+              "color": "#ade8f4",
+              "email": "SMORENOALMIRUDIS@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "CONSULTOR",
+              "marketingLeader": "Luis Martínez",
+              "marketingGroup": "AI & Insights",
+              "allRoles": [
+                {
+                  "name": "WELLNESS COORDINATOR",
+                  "status": "INACTIVE",
+                  "category": "Wellness",
+                  "type": "PORTFOLIO",
+                  "evaluator": "BARRADAS, DAVID"
+                },
+                {
+                  "name": "PROJECTS COORDINATOR - GCP",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "PORTFOLIO",
+                  "evaluator": "MARTINEZ, EDGARDO"
+                }
+              ]
+            },
+            {
+              "id": "raul_villarreal",
+              "name": "Raul Alonso Villarreal Rangel",
+              "title": "Talent Coordinator - GCP",
+              "code": "TG",
+              "orbit": 3,
+              "color": "#ade8f4",
+              "email": "RVILLARREALRANGEL@DELOITTE.COM",
+              "location": "COAHUILA",
+              "sapCategory": "CONSULTOR SNR",
+              "marketingLeader": "Guillermo Hernández",
+              "marketingGroup": "Data Ops",
+              "allRoles": [
+                {
+                  "name": "TALENT COORDINATOR - GCP",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "PORTFOLIO",
+                  "evaluator": "MARTINEZ, EDGARDO"
+                },
+                {
+                  "name": "BUDDY",
+                  "status": "INACTIVE",
+                  "category": "Onboarding",
+                  "type": "PORTFOLIO",
+                  "evaluator": "CABAÑAS MARIA IXCHEL"
+                },
+                {
+                  "name": "MONITORING LEADER",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "SANCHEZ, OMAR"
+                }
+              ]
+            }
+          ],
+          "email": "EDGMARTINEZ@DELOITTE.COM",
+          "location": "SAN LUIS POTOSI",
+          "sapCategory": "GERENTE",
+          "marketingLeader": "Luis Martínez",
+          "marketingGroup": "AI & Insights",
+          "allRoles": [
+            {
+              "name": "BUDDY",
+              "status": "INACTIVE",
+              "category": "Onboarding",
+              "type": "OFFERING",
+              "evaluator": "CABAÑAS MARIA IXCHEL"
+            },
+            {
+              "name": "TECH GROUP LEADER - GCP",
+              "status": "ACTIVE",
+              "category": "Services Team",
+              "type": "OFFERING",
+              "evaluator": "VELAZCO, IVAN"
+            },
+            {
+              "name": "MONITORING LEADER",
+              "status": "ACTIVE",
+              "category": "Services Team",
+              "type": "OFFERING",
+              "evaluator": "VELAZCO, IVAN"
+            }
+          ]
+        },
+        {
+          "id": "kamlesh_gupta",
+          "name": "Kamlesh Gupta",
+          "title": "KL - Cloud Analytics Python",
+          "code": "KP",
+          "orbit": 2,
+          "color": "#52b788",
+          "system": "Tech & Delivery",
+          "email": "KAMLGUPTA@DELOITTE.COM",
+          "location": "QUERETARO",
+          "sapCategory": "CONSULTOR SNR",
+          "marketingLeader": "Luis Martínez",
+          "marketingGroup": "AI & Insights",
+          "allRoles": [
+            {
+              "name": "KNOWLEDGE LEADER - CLOUD ANALYTICS PYTHON",
+              "status": "ACTIVE",
+              "category": "Services Team",
+              "type": "Offering",
+              "evaluator": "GRIMALDO, DANIEL"
+            },
+            {
+              "name": "MONITORING LEADER - LINCOLN",
+              "status": "ACTIVE",
+              "category": "Services Team",
+              "type": "OFFERING",
+              "evaluator": "RAMIREZ, JULIO"
+            }
+          ]
+        }
+      ],
+      "email": "JUROLON@DELOITTE.COM",
+      "location": "CAMPECHE",
+      "sapCategory": "CONSULTOR",
+      "marketingLeader": "Guillermo Hernández",
+      "marketingGroup": "Data Ops",
+      "allRoles": [
+        {
+          "name": "DAO STAFF",
+          "status": "ACTIVE",
+          "category": "Other",
+          "type": "US",
+          "evaluator": "MACHADO, BRIJWELL"
+        },
+        {
+          "name": "BUDDY",
+          "status": "INACTIVE",
+          "category": "Onboarding",
+          "type": "PORTFOLIO",
+          "evaluator": "CABAÑAS MARIA IXCHEL"
+        }
+      ]
+    },
+    {
+      "id": "guillermo_hernandez",
+      "name": "Guillermo Hernandez",
+      "title": "MOL Data Ops",
+      "code": "MO",
+      "orbit": 1,
+      "color": "#06d6a0",
+      "system": "Operations & Data Ops",
+      "desc": "Marketing Offering Leader para Data Ops, gobernanza, automatización y plataformas analíticas.",
+      "children": [
+        {
+          "id": "omar_sanchez",
+          "name": "Omar Sanchez",
+          "title": "Tech Growth Leader - Oracle",
+          "code": "TO",
+          "orbit": 2,
+          "color": "#d90429",
+          "system": "Operations & Data Ops",
+          "children": [
+            {
+              "id": "fernando_anaya",
+              "name": "Fernando Anaya Villalvazo",
+              "title": "KL - Oracle AIDP",
+              "code": "KA",
+              "orbit": 3,
+              "color": "#ef233c",
+              "email": "FANAYAVILLALVAZO@DELOITTE.COM",
+              "location": "AGUASCALIENTES",
+              "sapCategory": "CONSULTOR SNR",
+              "marketingLeader": "Guillermo Hernández",
+              "marketingGroup": "Data Ops",
+              "allRoles": [
+                {
+                  "name": "Monitoring Leader",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "PORTFOLIO",
+                  "evaluator": "SANCHEZ, OMAR"
+                },
+                {
+                  "name": "KNOWLEDGE LEADER - ORACLE AIDP",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "SANCHEZ, OMAR"
+                }
+              ]
+            },
+            {
+              "id": "victor_canseco",
+              "name": "Victor Manuel Hernandez Diez",
+              "title": "KL - Oracle FAW",
+              "code": "KF",
+              "orbit": 3,
+              "color": "#ef233c",
+              "email": "VIHERNANDEZ@DELOITTE.COM",
+              "location": "CHIHUAHUA",
+              "sapCategory": "GERENTE",
+              "marketingLeader": "Guillermo Hernández",
+              "marketingGroup": "Data Ops",
+              "allRoles": [
+                {
+                  "name": "MONITORING LEADER",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "SANCHEZ, OMAR"
+                },
+                {
+                  "name": "KNOWLEDGE LEADER - ORACLE FAW",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "VELAZCO, IVAN"
+                }
+              ]
+            },
+            {
+              "id": "saadid_rubio",
+              "name": "Saadid Ali Martin Rubio Placeres",
+              "title": "KL - Oracle ODI",
+              "code": "KO",
+              "orbit": 3,
+              "color": "#ef233c",
+              "email": "PLSAADIDALIMARTIN@DELOITTE.COM",
+              "location": "MEXICO CITY / EDO MEX",
+              "sapCategory": "CONSULTOR SNR",
+              "marketingLeader": "Guillermo Hernández",
+              "marketingGroup": "Data Ops",
+              "allRoles": [
+                {
+                  "name": "DEMO TEAM PRACTITIONER",
+                  "status": "ACTIVE",
+                  "category": "Other",
+                  "type": "US",
+                  "evaluator": "DEAN, MIKE"
+                },
+                {
+                  "name": "Oracle Demo Team",
+                  "status": "ACTIVE",
+                  "category": "Other",
+                  "type": "US",
+                  "evaluator": ""
+                },
+                {
+                  "name": "KNOWLEDGE LEADER - ORACLE ODI",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "SANCHEZ, OMAR"
+                }
+              ]
+            },
+            {
+              "id": "frida_martinez",
+              "name": "Frida Martinez Flores",
+              "title": "Projects Coordinator - Oracle",
+              "code": "PO",
+              "orbit": 3,
+              "color": "#ef233c",
+              "email": "FMARTINEZFLORES@DELOITTE.COM",
+              "location": "GUANAJUATO",
+              "sapCategory": "CONSULTOR",
+              "marketingLeader": "Guillermo Hernández",
+              "marketingGroup": "Data Ops",
+              "allRoles": [
+                {
+                  "name": "DAO",
+                  "status": "INACTIVE",
+                  "category": "Other",
+                  "type": "US",
+                  "evaluator": "Brijwell Machado"
+                },
+                {
+                  "name": "PROJECTS COORDINATOR - ORACLE",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "PORTFOLIO",
+                  "evaluator": "SANCHEZ, OMAR"
+                }
+              ]
+            },
+            {
+              "id": "erick_barragan",
+              "name": "Erick Barragan Gamboa",
+              "title": "Talent Coordinator - Oracle",
+              "code": "TO",
+              "orbit": 3,
+              "color": "#ef233c",
+              "email": "EBARRAGAN@DELOITTE.COM",
+              "location": "MEXICO CITY / EDO MEX",
+              "sapCategory": "CONSULTOR",
+              "marketingLeader": "Guillermo Hernández",
+              "marketingGroup": "Data Ops",
+              "allRoles": [
+                {
+                  "name": "TALENT COORDINATOR - ORACLE",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "PORTFOLIO",
+                  "evaluator": "SANCHEZ, OMAR"
+                }
+              ]
+            }
+          ],
+          "email": "OMARSANCHEZ7@DELOITTE.COM",
+          "location": "MEXICO CITY / EDO MEX",
+          "sapCategory": "GERENTE",
+          "marketingLeader": "Guillermo Hernández",
+          "marketingGroup": "Data Ops",
+          "allRoles": [
+            {
+              "name": "TECH GROUP LEADER - ORACLE",
+              "status": "ACTIVE",
+              "category": "Services Team",
+              "type": "OFFERING",
+              "evaluator": "VELAZCO, IVAN"
+            },
+            {
+              "name": "KNOWLEDGE LEADER ORACLE ANALYTICS - OAC",
+              "status": "INACTIVE",
+              "category": "Services Team",
+              "type": "OFFERING",
+              "evaluator": "SANCHEZ, OMAR"
+            },
+            {
+              "name": "MONITORING LEADER",
+              "status": "ACTIVE",
+              "category": "Services Team",
+              "type": "OFFERING",
+              "evaluator": "VELAZCO, IVAN"
+            }
+          ]
+        },
+        {
+          "id": "jorge_aguilera_azure",
+          "name": "Jorge Aguilera",
+          "title": "Tech Growth Leader - Azure",
+          "code": "TA",
+          "orbit": 2,
+          "color": "#0077b6",
+          "system": "Operations & Data Ops",
+          "children": [
+            {
+              "id": "adrian_avila",
+              "name": "Adrian Avila Olmos",
+              "title": "KL - Cloud Analytics Azure",
+              "code": "KA",
+              "orbit": 3,
+              "color": "#0096c7",
+              "email": "ADRIAVILA@DELOITTE.COM",
+              "location": "MEXICO CITY / EDO MEX",
+              "sapCategory": "CONSULTOR SNR",
+              "marketingLeader": "Guillermo Hernández",
+              "marketingGroup": "Data Ops",
+              "allRoles": [
+                {
+                  "name": "MONITORING LEADER",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "PORTFOLIO",
+                  "evaluator": "MARTINEZ, LUIS"
+                },
+                {
+                  "name": "D.TRAINEES TRAINER - AZURE",
+                  "status": "INACTIVE",
+                  "category": "Operations",
+                  "type": "OFFERING",
+                  "evaluator": "MARTINEZ, LUIS"
+                },
+                {
+                  "name": "KNOWLEDGE LEADER - AZURE DATA ENGINEERING",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "AGULERA, JORGE"
+                }
+              ]
+            },
+            {
+              "id": "daira_vergara",
+              "name": "Daira Yunuen Vergara Celis",
+              "title": "Projects Coordinator - Azure",
+              "code": "PA",
+              "orbit": 3,
+              "color": "#0096c7",
+              "email": "DAIVERGARA@DELOITTE.COM",
+              "location": "QUINTANA ROO",
+              "sapCategory": "CONSULTOR",
+              "marketingLeader": "Luis Martínez",
+              "marketingGroup": "AI & Insights",
+              "allRoles": [
+                {
+                  "name": "PROJECTS COORDINATOR - AZURE",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "AGUILERA, JORGE"
+                }
+              ]
+            },
+            {
+              "id": "tamara_hernandez",
+              "name": "Tamara Hernandez Alvarado",
+              "title": "Talent Coordinator - Azure",
+              "code": "TA",
+              "orbit": 3,
+              "color": "#0096c7",
+              "email": "TAMARHERNANDEZ@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "CONSULTOR",
+              "marketingLeader": "Guillermo Hernández",
+              "marketingGroup": "Data Ops",
+              "allRoles": [
+                {
+                  "name": "TALENT COORDINATOR - AZURE",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "PORTFOLIO",
+                  "evaluator": "AGUILERA, JORGE"
+                }
+              ]
+            }
+          ],
+          "email": "JORAGUILERA@DELOITTE.COM",
+          "location": "QUERETARO",
+          "sapCategory": "GERENTE",
+          "marketingLeader": "Guillermo Hernández",
+          "marketingGroup": "Data Ops",
+          "allRoles": [
+            {
+              "name": "MONITORING LEADER",
+              "status": "ACTIVE",
+              "category": "Services Team",
+              "type": "PORTFOLIO",
+              "evaluator": "VELAZCO, RODOLFO"
+            },
+            {
+              "name": "KNOWLEDGE LEADER DATA VISUALIZATION - POWER BI",
+              "status": "INACTIVE",
+              "category": "Services Team",
+              "type": "OFFERING",
+              "evaluator": "VELAZCO, RODOLFO"
+            },
+            {
+              "name": "TECH GROUP LEADER - AZURE",
+              "status": "ACTIVE",
+              "category": "Services Team",
+              "type": "OFFERING",
+              "evaluator": "VELAZCO, IVAN"
+            }
+          ]
+        },
+        {
+          "id": "jorge_aguilera_viz",
+          "name": "Jorge Aguilera",
+          "title": "Data Viz Manager",
+          "code": "DM",
+          "orbit": 2,
+          "color": "#7209b7",
+          "system": "Operations & Data Ops",
+          "children": [
+            {
+              "id": "staff_pbi",
+              "name": "Alfredo Guerrero Gomez",
+              "title": "KL - Power BI / Fabric",
+              "code": "KP",
+              "orbit": 3,
+              "color": "#b5179e",
+              "email": "AGUERREROGOMEZ@DELOITTE.COM",
+              "location": "COLIMA",
+              "sapCategory": "CONSULTOR SNR",
+              "marketingLeader": "Guillermo Hernández",
+              "marketingGroup": "Data Ops",
+              "allRoles": [
+                {
+                  "name": "KNOWLEDGE LEADER DATA VISUALIZATION - POWER BI",
+                  "status": "INACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "MARTINEZ, MIGUEL ANGEL"
+                },
+                {
+                  "name": "MONITORING LEADER",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "AGUILERA, JORGE"
+                },
+                {
+                  "name": "KNOWLEDGE LEADER - FABRIC AI ANALYTICS & CONSUMPTION​",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "AGULERA, JORGE"
+                }
+              ]
+            },
+            {
+              "id": "daniela_carreon",
+              "name": "Daniela Carreon Roiz",
+              "title": "KL - Looker Data Studio",
+              "code": "KS",
+              "orbit": 3,
+              "color": "#b5179e",
+              "email": "DCARREON@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "CONSULTOR",
+              "marketingLeader": "Luis Martínez",
+              "marketingGroup": "AI & Insights",
+              "allRoles": [
+                {
+                  "name": "PEOPLE AND CULTURE LEADER",
+                  "status": "INACTIVE",
+                  "category": "P&C",
+                  "type": "ADMX/PORTFOLIO",
+                  "evaluator": "MARTINEZ, MIGUEL ANGEL"
+                },
+                {
+                  "name": "Knowledge Leader - Looker",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "Offering",
+                  "evaluator": "Aguilera, Jorge"
+                }
+              ]
+            },
+            {
+              "id": "gabriel_castellanos",
+              "name": "Gabriel Castellanos Morales",
+              "title": "KL - Tableau",
+              "code": "KT",
+              "orbit": 3,
+              "color": "#b5179e",
+              "email": "GCASTELLANOSMORALES@DELOITTE.COM",
+              "location": "MEXICO CITY / EDO MEX",
+              "sapCategory": "CONSULTOR SNR",
+              "marketingLeader": "Luis Martínez",
+              "marketingGroup": "AI & Insights",
+              "allRoles": [
+                {
+                  "name": "KNOWLEDGE LEADER - TABLEAU",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "Offering",
+                  "evaluator": "AGUILERA, JORGE"
+                },
+                {
+                  "name": "MONITORING LEADER",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "MARTINEZ, EDGARDO"
+                }
+              ]
+            }
+          ],
+          "email": "JORAGUILERA@DELOITTE.COM",
+          "location": "QUERETARO",
+          "sapCategory": "GERENTE",
+          "marketingLeader": "Guillermo Hernández",
+          "marketingGroup": "Data Ops",
+          "allRoles": [
+            {
+              "name": "MONITORING LEADER",
+              "status": "ACTIVE",
+              "category": "Services Team",
+              "type": "PORTFOLIO",
+              "evaluator": "VELAZCO, RODOLFO"
+            },
+            {
+              "name": "KNOWLEDGE LEADER DATA VISUALIZATION - POWER BI",
+              "status": "INACTIVE",
+              "category": "Services Team",
+              "type": "OFFERING",
+              "evaluator": "VELAZCO, RODOLFO"
+            },
+            {
+              "name": "TECH GROUP LEADER - AZURE",
+              "status": "ACTIVE",
+              "category": "Services Team",
+              "type": "OFFERING",
+              "evaluator": "VELAZCO, IVAN"
+            }
+          ]
+        },
+        {
+          "id": "erick_chavarria",
+          "name": "Erick Gerardo Chavarria Gonzalez",
+          "title": "Business Support Lead",
+          "code": "BL",
+          "orbit": 2,
+          "color": "#43aa8b",
+          "system": "Operations & Data Ops",
+          "children": [
+            {
+              "id": "laura_garcia",
+              "name": "Laura Patricia Garcia Tiscareño",
+              "title": "Business Support Champion",
+              "code": "BC",
+              "orbit": 3,
+              "color": "#90be6d",
+              "email": "LGARCIATISCARENO@DELOITTE.COM",
+              "location": "GUADALAJARA",
+              "sapCategory": "CONSULTOR",
+              "marketingLeader": "Luis Martínez",
+              "marketingGroup": "AI & Insights",
+              "allRoles": [
+                {
+                  "name": "Knowledge Coordinator - NVIDIA Partnership",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "Eleazar, Martinez"
+                },
+                {
+                  "name": "BUSINESS SUPPORT CHAMPION",
+                  "status": "INACTIVE",
+                  "category": "Operations",
+                  "type": "PORTFOLIO",
+                  "evaluator": "HERNANDEZ, GUILLERMO"
+                }
+              ]
+            }
+          ],
+          "email": "ECHAVARRIAGONZALE@DELOITTE.COM",
+          "location": "GUADALAJARA",
+          "sapCategory": "CONSULTOR SNR",
+          "marketingLeader": "Guillermo Hernández",
+          "marketingGroup": "Data Ops",
+          "allRoles": [
+            {
+              "name": "BUSINESS SUPPORT LEAD",
+              "status": "INACTIVE",
+              "category": "Operations",
+              "type": "OFFERING",
+              "evaluator": "HERNANDEZ, GUILLERMO"
+            },
+            {
+              "name": "MONITORING LEADER",
+              "status": "ACTIVE",
+              "category": "Services Team",
+              "type": "OFFERING",
+              "evaluator": "AGUILERA, JORGE"
+            }
+          ]
+        }
+      ],
+      "email": "GUHERNANDEZORTEGA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "sapCategory": "GERENTE",
+      "marketingLeader": "Luis Martínez",
+      "marketingGroup": "AI & Insights",
+      "allRoles": [
+        {
+          "name": "MARKETING OFFERING LEADER - DATA OPS",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "VELAZCO, IVAN"
+        },
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "VELAZCO, IVAN"
+        },
+        {
+          "name": "CARDINAL ACCOUNT CHAMPION",
+          "status": "ACTIVE",
+          "category": "Other",
+          "type": "ADMX",
+          "evaluator": "GURU MISHRA"
+        }
+      ]
+    },
+    {
+      "id": "julio_ramirez",
+      "name": "Julio Ramirez",
+      "title": "MOL Data Engineering & Analytics",
+      "code": "MA",
+      "orbit": 1,
+      "color": "#f72585",
+      "system": "Engineering & Analytics",
+      "desc": "Marketing Offering Leader para Data Engineering, modernización de pipelines, SQL y Analytics.",
+      "children": [
+        {
+          "id": "carlos_nakid",
+          "name": "Carlos Nakid Gil",
+          "title": "Growth & Development Operate",
+          "code": "GO",
+          "orbit": 2,
+          "color": "#b5179e",
+          "system": "Engineering & Analytics",
+          "children": [
+            {
+              "id": "jorge_granados",
+              "name": "Jorge Granados Ortiz",
+              "title": "Operate Data Quality Coordinator",
+              "code": "OC",
+              "orbit": 3,
+              "color": "#f72585",
+              "email": "JGRANADOSORTIZ@DELOITTE.COM",
+              "location": "JALISCO",
+              "sapCategory": "CONSULTOR",
+              "marketingLeader": "Julio Ramírez",
+              "marketingGroup": "Data Engineering & Analytics",
+              "allRoles": [
+                {
+                  "name": "OPERATE DATA QUALITY COORDINATOR",
+                  "status": "ACTIVE",
+                  "category": "L&D",
+                  "type": "PORTFOLIO",
+                  "evaluator": "RAMIREZ, JULIO"
+                }
+              ]
+            }
+          ],
+          "email": "CANAKIDGIL@DELOITTE.COM",
+          "location": "QUERETARO",
+          "sapCategory": "CONSULTOR",
+          "marketingLeader": "Luis Martínez",
+          "marketingGroup": "AI & Insights",
+          "allRoles": [
+            {
+              "name": "G&D OPERATE",
+              "status": "ACTIVE",
+              "category": "L&D",
+              "type": "PORTFOLIO",
+              "evaluator": "RAMIREZ, JULIO"
+            }
+          ]
+        },
+        {
+          "id": "surya_rajendra",
+          "name": "Surya Rajendran",
+          "title": "SQL Manager",
+          "code": "SM",
+          "orbit": 2,
+          "color": "#4cc9f0",
+          "system": "Engineering & Analytics",
+          "children": [
+            {
+              "id": "prashant_nilayam",
+              "name": "Prashant Nilayam",
+              "title": "SQL Initiative Coordinator",
+              "code": "SC",
+              "orbit": 3,
+              "color": "#4895ef",
+              "email": "PNILAYAM@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "CONSULTOR SNR",
+              "marketingLeader": "Julio Ramírez",
+              "marketingGroup": "Data Engineering & Analytics",
+              "allRoles": [
+                {
+                  "name": "SQL Initiative Coordinator",
+                  "status": "ACTIVE",
+                  "category": "L&D",
+                  "type": "Offering",
+                  "evaluator": "PRAKASH, SURYA"
+                }
+              ]
+            },
+            {
+              "id": "adhithya_ramados",
+              "name": "Adhithya Ramadoss",
+              "title": "SQL Initiative Coordinator",
+              "code": "SC",
+              "orbit": 3,
+              "color": "#4895ef",
+              "email": "ADRAMADOSS@DELOITTE.COM",
+              "location": "JALISCO",
+              "sapCategory": "CONSULTOR SNR",
+              "marketingLeader": "Julio Ramírez",
+              "marketingGroup": "Data Engineering & Analytics",
+              "allRoles": [
+                {
+                  "name": "P&C AND WELLNESS COORDINATOR",
+                  "status": "INACTIVE",
+                  "category": "Hybrid Model",
+                  "type": "PORTFOLIO",
+                  "evaluator": "ESQUIVEL, PAMELA"
+                },
+                {
+                  "name": "KNOWLEDGE COORDINATOR - INFORMATICA",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "RAMIREZ, JULIO"
+                },
+                {
+                  "name": "SQL INITIATIVE - COORDINATOR",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "RAJENDRAN SURYA PRAKASH"
+                }
+              ]
+            },
+            {
+              "id": "leonardo_amaretto",
+              "name": "Leonardo Amaretto Espinosa Jimenez",
+              "title": "KL - SQL",
+              "code": "KS",
+              "orbit": 3,
+              "color": "#4895ef",
+              "email": "LEONESPINOSA@DELOITTE.COM",
+              "location": "MEXICO CITY / EDO MEX",
+              "sapCategory": "CONSULTOR SNR",
+              "marketingLeader": "Guillermo Hernández",
+              "marketingGroup": "Data Ops",
+              "allRoles": [
+                {
+                  "name": "BUDDY",
+                  "status": "ACTIVE",
+                  "category": "",
+                  "type": "ADMX",
+                  "evaluator": ""
+                },
+                {
+                  "name": "SQL Initiative Coordinator",
+                  "status": "INACTIVE",
+                  "category": "L&D",
+                  "type": "OFFERING",
+                  "evaluator": "X SHASHI RANJAN"
+                },
+                {
+                  "name": "MONITORING LEADER",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "AGUILERA, JORGE"
+                }
+              ]
+            }
+          ],
+          "email": "SURYRAJENDRAN@DELOITTE.COM",
+          "location": "GUADALAJARA",
+          "sapCategory": "GERENTE",
+          "marketingLeader": "Luis Martínez",
+          "marketingGroup": "AI & Insights",
+          "allRoles": [
+            {
+              "name": "MONITORING LEADER",
+              "status": "ACTIVE",
+              "category": "Services Team",
+              "type": "OFFERING",
+              "evaluator": "VELAZCO, IVAN"
+            },
+            {
+              "name": "BUDDY",
+              "status": "INACTIVE",
+              "category": "Onboarding",
+              "type": "OFFERING",
+              "evaluator": "CABAÑAS MARIA IXCHEL"
+            }
+          ]
+        },
+        {
+          "id": "elias_hernandez",
+          "name": "Elias Hernandez Casas",
+          "title": "Tech Growth Leader - Snowflake",
+          "code": "TS",
+          "orbit": 2,
+          "color": "#00b4d8",
+          "system": "Engineering & Analytics",
+          "children": [
+            {
+              "id": "ramon_reza",
+              "name": "Ramon Alejandro Reza Erivez",
+              "title": "KL - Snowflake",
+              "code": "KS",
+              "orbit": 3,
+              "color": "#90e0ef",
+              "email": "AREZAERIVES@DELOITTE.COM",
+              "location": "JALISCO",
+              "sapCategory": "GERENTE",
+              "marketingLeader": "Julio Ramírez",
+              "marketingGroup": "Data Engineering & Analytics",
+              "allRoles": [
+                {
+                  "name": "AI&DATA AMBASSADOR CHAMPION",
+                  "status": "INACTIVE",
+                  "category": "",
+                  "type": "OFFERING",
+                  "evaluator": "VELAZCO, IVAN"
+                },
+                {
+                  "name": "Knowledge Leader - Snowflake",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "Offering",
+                  "evaluator": "VELAZCO, IVAN"
+                }
+              ]
+            },
+            {
+              "id": "alonso_zepeda",
+              "name": "Alonso Echavarria Zepeda",
+              "title": "Projects Coordinator - Snowflake",
+              "code": "PS",
+              "orbit": 3,
+              "color": "#90e0ef",
+              "email": "AECHAVARRIAZEPEDA@DELOITTE.COM",
+              "location": "SINALOA",
+              "sapCategory": "CONSULTOR SNR",
+              "marketingLeader": "Julio Ramírez",
+              "marketingGroup": "Data Engineering & Analytics",
+              "allRoles": [
+                {
+                  "name": "PROJECTS COORDINATOR - SNOWFLAKE",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "RAMIREZ, JULIO"
+                }
+              ]
+            },
+            {
+              "id": "alberto_macias",
+              "name": "Alberto Macias Alcibar",
+              "title": "Talent Coordinator - Snowflake",
+              "code": "TS",
+              "orbit": 3,
+              "color": "#90e0ef",
+              "email": "ALBEMACIAS@DELOITTE.COM",
+              "location": "MEXICO CITY / EDO MEX",
+              "sapCategory": "CONSULTOR",
+              "marketingLeader": "Luis Martínez",
+              "marketingGroup": "AI & Insights",
+              "allRoles": [
+                {
+                  "name": "TALENT COORDINATOR - SNOWFLAKE",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "PORTFOLIO",
+                  "evaluator": "HERNANDEZ, ELIAS"
+                }
+              ]
+            }
+          ],
+          "email": "EHERNANDEZCASAS@DELOITTE.COM",
+          "location": "JALISCO",
+          "sapCategory": "CONSULTOR SNR",
+          "marketingLeader": "Julio Ramírez",
+          "marketingGroup": "Data Engineering & Analytics",
+          "allRoles": [
+            {
+              "name": "MONITORING LEADER - DATA VISUALIZATION",
+              "status": "INACTIVE",
+              "category": "Services Team",
+              "type": "OFFERING",
+              "evaluator": "VELAZCO, RODOLFO"
+            },
+            {
+              "name": "ADMX ANALYST COUNCIL - CONNECT GDL",
+              "status": "ACTIVE",
+              "category": "Other",
+              "type": "ADMX",
+              "evaluator": "SUAREZ, HUMBERTO"
+            },
+            {
+              "name": "TALENT EXPERIENCE - IMMERSION TEAM GDL",
+              "status": "ACTIVE",
+              "category": "Other",
+              "type": "ADMX",
+              "evaluator": "HERNANDEZ ANGELES, SUSANA"
+            },
+            {
+              "name": "TECH GROUP LEADER - SNOWFLAKE",
+              "status": "ACTIVE",
+              "category": "",
+              "type": "OFFERING",
+              "evaluator": "RAMIREZ, JULIO"
+            }
+          ]
+        },
+        {
+          "id": "shashi_ranjan",
+          "name": "Shashi Ranjan",
+          "title": "Tech Growth Leader - Informatica",
+          "code": "TI",
+          "orbit": 2,
+          "color": "#f3722c",
+          "system": "Engineering & Analytics",
+          "children": [
+            {
+              "id": "erick_carmona",
+              "name": "Erick Carmona Jimenez",
+              "title": "KL - Informatica",
+              "code": "KI",
+              "orbit": 3,
+              "color": "#f8961e",
+              "email": "ERICARMONA@DELOITTE.COM",
+              "location": "MEXICO CITY / EDO MEX",
+              "sapCategory": "CONSULTOR SNR",
+              "marketingLeader": "Julio Ramírez",
+              "marketingGroup": "Data Engineering & Analytics",
+              "allRoles": [
+                {
+                  "name": "MONITORING LEADER - IMPLEMENT",
+                  "status": "INACTIVE",
+                  "category": "Services Team",
+                  "type": "PORTFOLIO",
+                  "evaluator": "MARTINEZ, MIGUEL ANGEL"
+                },
+                {
+                  "name": "KNOWLEDGE LEADER - INFORMATICA",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "SHASHI RANJAN"
+                }
+              ]
+            },
+            {
+              "id": "rosa_ayala",
+              "name": "Rosa Elena Ayala Fuentes",
+              "title": "Projects Coordinator - Informatica",
+              "code": "PI",
+              "orbit": 3,
+              "color": "#f8961e",
+              "email": "RAYALAFUENTES@DELOITTE.COM",
+              "location": "LEON",
+              "sapCategory": "CONSULTOR",
+              "marketingLeader": "Julio Ramírez",
+              "marketingGroup": "Data Engineering & Analytics",
+              "allRoles": [
+                {
+                  "name": "PROJECTS COORDINATOR - INFORMATICA",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "RAMIREZ, JULIO"
+                }
+              ]
+            },
+            {
+              "id": "david_castanedo",
+              "name": "David Eduardo Castanedo Varela",
+              "title": "Talent Coordinator - Informatica",
+              "code": "TI",
+              "orbit": 3,
+              "color": "#f8961e",
+              "email": "DCASTENEDO@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "CONSULTOR",
+              "marketingLeader": "Julio Ramírez",
+              "marketingGroup": "Data Engineering & Analytics",
+              "allRoles": [
+                {
+                  "name": "PROJECTS MONITORING - OPERATE",
+                  "status": "INACTIVE",
+                  "category": "Services Team",
+                  "type": "PORTFOLIO",
+                  "evaluator": "RAMIREZ, JULIO"
+                },
+                {
+                  "name": "TALENT COORDINATOR - INFORMATICA",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "PORTFOLIO",
+                  "evaluator": "RANJAN, SHASHI"
+                }
+              ]
+            }
+          ],
+          "email": "RASHASHI@DELOITTE.COM",
+          "location": "GUADALAJARA",
+          "sapCategory": "GERENTE",
+          "marketingLeader": "Julio Ramírez",
+          "marketingGroup": "Data Engineering & Analytics",
+          "allRoles": [
+            {
+              "name": "MONITORING LEADER - OPERATE",
+              "status": "INACTIVE",
+              "category": "Services Team",
+              "type": "PORTFOLIO",
+              "evaluator": "RAMIREZ, JULIO"
+            },
+            {
+              "name": "KNOWLEDGE LEADER - IICS",
+              "status": "INACTIVE",
+              "category": "Services Team",
+              "type": "PORTFOLIO",
+              "evaluator": "MARTINEZ, MIGUEL ANGEL"
+            },
+            {
+              "name": "TECH GROWTH LEADER - INFORMATICA",
+              "status": "ACTIVE",
+              "category": "Services Team",
+              "type": "OFFERING",
+              "evaluator": "VELAZCO, IVAN"
+            }
+          ]
+        }
+      ],
+      "email": "JULIORAMIREZ@DELOITTE.COM",
+      "location": "LEON",
+      "sapCategory": "GERENTE",
+      "marketingLeader": "Julio Ramírez",
+      "marketingGroup": "Data Engineering & Analytics",
+      "allRoles": [
+        {
+          "name": "MARKETING OFFERING LEADER - DATA ENGINEERING & ANALYTICS",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        },
+        {
+          "name": "MONITORING LEADER - OPERATE",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        }
+      ]
+    },
+    {
+      "id": "marco_pina",
+      "name": "Marco Antonio Piña Bernal",
+      "title": "Business Data Leader",
+      "code": "BL",
+      "orbit": 1,
+      "color": "#118ab2",
+      "system": "Business & Finance",
+      "desc": "Liderazgo operativo sobre el modelado y mantenimiento de bases maestras de negocio y talento.",
+      "children": [
+        {
+          "id": "gamariel_lopez_bd",
+          "name": "Gamariel Lopez Izazaga",
+          "title": "Business Data Coordinator",
+          "code": "BC",
+          "orbit": 2,
+          "color": "#06d6a0",
+          "email": "GALOPEZIZAZAGA@DELOITTE.COM",
+          "location": "QUERETARO",
+          "sapCategory": "CONSULTOR",
+          "marketingLeader": "Luis Martínez",
+          "marketingGroup": "AI & Insights",
+          "allRoles": [
+            {
+              "name": "BUSINESS DATA - COORDINATOR",
+              "status": "ACTIVE",
+              "category": "Operations",
+              "type": "PORTFOLIO",
+              "evaluator": "PIÑA, MARCO"
+            },
+            {
+              "name": "BUDDY CHAMPION - Data Visualization / Operate / Implement",
+              "status": "INACTIVE",
+              "category": "Onboarding",
+              "type": "OFFERING",
+              "evaluator": "CABAÑAS MARIA IXCHEL"
+            }
+          ]
+        }
+      ],
+      "email": "MARPINA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "sapCategory": "CONSULTOR SNR",
+      "marketingLeader": "Guillermo Hernández",
+      "marketingGroup": "Data Ops",
+      "allRoles": [
+        {
+          "name": "BUSINESS DATA - LEADER",
+          "status": "ACTIVE",
+          "category": "Operations",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        },
+        {
+          "name": "EDJ PURPOSE TEAMING COORDINATOR",
+          "status": "INACTIVE",
+          "category": "",
+          "type": "ADMX",
+          "evaluator": "KATRAGADDA, RAVI"
+        },
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "AGUILERA, JORGE"
+        }
+      ]
+    },
+    {
+      "id": "anaid_garcia",
+      "name": "Anaid Jimena Garcia Hurtado",
+      "title": "Demand & Supply Leader",
+      "code": "DL",
+      "orbit": 1,
+      "color": "#073b4c",
+      "system": "Business & Finance",
+      "desc": "Gestión estratégica de la demanda y suministro de talento, bench y finanzas del offering.",
+      "children": [
+        {
+          "id": "judy_montero",
+          "name": "Judy Esperanza Montero Zapata",
+          "title": "Finance Leader",
+          "code": "FL",
+          "orbit": 2,
+          "color": "#118ab2",
+          "system": "Business & Finance",
+          "children": [
+            {
+              "id": "luis_arreola_fin",
+              "name": "Luis Andres Arreola González",
+              "title": "Finance Coordinator",
+              "code": "FC",
+              "orbit": 3,
+              "color": "#06d6a0",
+              "email": "AARREOLAGONZALEZ@DELOITTE.COM",
+              "location": "JALISCO",
+              "sapCategory": "CONSULTOR",
+              "marketingLeader": "Guillermo Hernández",
+              "marketingGroup": "Data Ops",
+              "allRoles": [
+                {
+                  "name": "Finance Coordinator",
+                  "status": "ACTIVE",
+                  "category": "Operations",
+                  "type": "Offering",
+                  "evaluator": "GARCIA, ANAID"
+                },
+                {
+                  "name": "HYBRID MODEL COORDINATOR",
+                  "status": "ACTIVE",
+                  "category": "Hybrid Model",
+                  "type": "OFFERING",
+                  "evaluator": "PIÑA, ALEJANDRA"
+                }
+              ]
+            }
+          ],
+          "email": "JUDYMONTERO@DELOITTE.COM",
+          "location": "QUERETARO",
+          "sapCategory": "CONSULTOR",
+          "marketingLeader": "Guillermo Hernández",
+          "marketingGroup": "Data Ops",
+          "allRoles": [
+            {
+              "name": "FINANCE LEADER",
+              "status": "ACTIVE",
+              "category": "Operations",
+              "type": "OFFERING",
+              "evaluator": "GARCIA, ANAID"
+            }
+          ]
+        },
+        {
+          "id": "tamara_diaz",
+          "name": "Tamara Montserrat Diaz Gomez",
+          "title": "Bench Champion",
+          "code": "BC",
+          "orbit": 2,
+          "color": "#ffd166",
+          "system": "Business & Finance",
+          "email": "TAMADIAZ@DELOITTE.COM",
+          "location": "QUERETARO",
+          "sapCategory": "CONSULTOR",
+          "marketingLeader": "Luis Martínez",
+          "marketingGroup": "AI & Insights",
+          "allRoles": [
+            {
+              "name": "RECRUITMENT COORDINATOR",
+              "status": "INACTIVE",
+              "category": "Operations",
+              "type": "PORTFOLIO",
+              "evaluator": "VELAZCO, IVAN"
+            },
+            {
+              "name": "BENCH CHAMPION",
+              "status": "ACTIVE",
+              "category": "Operations",
+              "type": "PORTFOLIO",
+              "evaluator": "GARCIA, ANAID"
+            }
+          ]
+        }
+      ],
+      "email": "ANAIDGARCIA@DELOITTE.COM",
+      "location": "HIDALGO",
+      "sapCategory": "CONSULTOR SNR",
+      "marketingLeader": "Luis Martínez",
+      "marketingGroup": "AI & Insights",
+      "allRoles": [
+        {
+          "name": "FINANCE LEADER",
+          "status": "INACTIVE",
+          "category": "Operations",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        },
+        {
+          "name": "Demand and Supply Leader",
+          "status": "ACTIVE",
+          "category": "Operations",
+          "type": "Offering",
+          "evaluator": "VELAZCO, IVAN"
+        }
+      ]
+    },
+    {
+      "id": "alejandra_pina",
+      "name": "Rosario Alejandra Piña Morales",
+      "title": "Integration & Connection Leader",
+      "code": "IL",
+      "orbit": 1,
+      "color": "#8338ec",
+      "system": "People & Culture",
+      "desc": "Líder de conexión transversal, onboarding de talento, modelo híbrido y newsletters.",
+      "children": [
+        {
+          "id": "damaris_flores_onb",
+          "name": "Damaris Flores Albores",
+          "title": "On-boarding Champion & Newsletter",
+          "code": "OC",
+          "orbit": 2,
+          "color": "#9b5de5",
+          "system": "People & Culture",
+          "children": [
+            {
+              "id": "rafael_hernandez_onb",
+              "name": "Rafael Hernandez Martinez",
+              "title": "On-boarding Coordinator",
+              "code": "OC",
+              "orbit": 3,
+              "color": "#c77dff",
+              "email": "RAHERNANDEZMARTINEZ@DELOITTE.COM",
+              "location": "JALISCO",
+              "sapCategory": "ANALISTA",
+              "marketingLeader": "Luis Martínez",
+              "marketingGroup": "AI & Insights",
+              "allRoles": [
+                {
+                  "name": "ON-BOARDING COORDINATOR",
+                  "status": "INACTIVE",
+                  "category": "Onboarding",
+                  "type": "OFFERING",
+                  "evaluator": "FLORES, DAMARIS"
+                }
+              ]
+            },
+            {
+              "id": "santiago_alvarez_onb",
+              "name": "Santiago Alvarez Valdivia",
+              "title": "On-boarding Coordinator",
+              "code": "OC",
+              "orbit": 3,
+              "color": "#c77dff",
+              "email": "SALVAREZVALDIVIA@DELOITTE.COM",
+              "location": "JALISCO",
+              "sapCategory": "ANALISTA",
+              "marketingLeader": "Guillermo Hernández",
+              "marketingGroup": "Data Ops",
+              "allRoles": [
+                {
+                  "name": "GDL TALENT EXPERIENCE",
+                  "status": "INACTIVE",
+                  "category": "Other",
+                  "type": "ADMX",
+                  "evaluator": "YOSELIN IBARRECHE GUTIERREZ"
+                },
+                {
+                  "name": "ON-BOARDING COORDINATOR",
+                  "status": "ACTIVE",
+                  "category": "Onboarding",
+                  "type": "Offering",
+                  "evaluator": "Flores, Damaris"
+                }
+              ]
+            }
+          ],
+          "email": "DFLORESALBORES@DELOITTE.COM",
+          "location": "QUERETARO",
+          "sapCategory": "CONSULTOR",
+          "marketingLeader": "Luis Martínez",
+          "marketingGroup": "AI & Insights",
+          "allRoles": [
+            {
+              "name": "CONTRIBUTOR",
+              "status": "ACTIVE",
+              "category": "Other",
+              "type": "US",
+              "evaluator": "LYN, BAIN"
+            },
+            {
+              "name": "ON-BOARDING CHAMPION",
+              "status": "ACTIVE",
+              "category": "Onboarding",
+              "type": "PORTFOLIO",
+              "evaluator": "PIÑA, ALEJANDRA"
+            }
+          ]
+        },
+        {
+          "id": "oscar_munoz_hyb",
+          "name": "Oscar Munoz Sanchez",
+          "title": "Hybrid Model Champion",
+          "code": "HC",
+          "orbit": 2,
+          "color": "#f15bb5",
+          "system": "People & Culture",
+          "children": [
+            {
+              "id": "luis_cardenas_hyb",
+              "name": "Luis David Cardenas Cisneros",
+              "title": "Hybrid Model Coordinator",
+              "code": "HC",
+              "orbit": 3,
+              "color": "#ff99c8",
+              "email": "LCARDENASCISNEROS@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "ANALISTA",
+              "marketingLeader": "Luis Martínez",
+              "marketingGroup": "AI & Insights",
+              "allRoles": [
+                {
+                  "name": "HYBRID MODEL COORDINATOR",
+                  "status": "ACTIVE",
+                  "category": "Hybrid Model",
+                  "type": "PORTFOLIO",
+                  "evaluator": "MUNOZ, OSCAR"
+                }
+              ]
+            },
+            {
+              "id": "javier_pacheco_hyb",
+              "name": "Javier Adolfo Pacheco Sanchez",
+              "title": "Hybrid Model Coordinator",
+              "code": "HC",
+              "orbit": 3,
+              "color": "#ff99c8",
+              "email": "JPACHECOSANCHEZ@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "CONSULTOR",
+              "marketingLeader": "Guillermo Hernández",
+              "marketingGroup": "Data Ops",
+              "allRoles": [
+                {
+                  "name": "HYBRID MODEL COORDINATOR",
+                  "status": "ACTIVE",
+                  "category": "Hybrid Model",
+                  "type": "OFFERING",
+                  "evaluator": "PIÑA, ALEJANDRA"
+                },
+                {
+                  "name": "MONITORING LEADER",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "SANCHEZ, OMAR"
+                }
+              ]
+            },
+            {
+              "id": "luis_arreola_hyb",
+              "name": "Luis Andres Arreola González",
+              "title": "Hybrid Model Coordinator",
+              "code": "HC",
+              "orbit": 3,
+              "color": "#ff99c8",
+              "email": "AARREOLAGONZALEZ@DELOITTE.COM",
+              "location": "JALISCO",
+              "sapCategory": "CONSULTOR",
+              "marketingLeader": "Guillermo Hernández",
+              "marketingGroup": "Data Ops",
+              "allRoles": [
+                {
+                  "name": "Finance Coordinator",
+                  "status": "ACTIVE",
+                  "category": "Operations",
+                  "type": "Offering",
+                  "evaluator": "GARCIA, ANAID"
+                },
+                {
+                  "name": "HYBRID MODEL COORDINATOR",
+                  "status": "ACTIVE",
+                  "category": "Hybrid Model",
+                  "type": "OFFERING",
+                  "evaluator": "PIÑA, ALEJANDRA"
+                }
+              ]
+            }
+          ],
+          "email": "OMUNOZSANCHEZ@DELOITTE.COM",
+          "location": "QUERETARO",
+          "sapCategory": "CONSULTOR",
+          "marketingLeader": "Luis Martínez",
+          "marketingGroup": "AI & Insights",
+          "allRoles": [
+            {
+              "name": "HYBRID MODEL COORDINATOR",
+              "status": "INACTIVE",
+              "category": "Hybrid Model",
+              "type": "PORTFOLIO",
+              "evaluator": "PEREZ, OMAR"
+            },
+            {
+              "name": "HYBRID MODEL CHAMPION",
+              "status": "ACTIVE",
+              "category": "Hybrid Model",
+              "type": "PORTFOLIO",
+              "evaluator": "PIÑA, ALEJANDRA"
+            }
+          ]
+        }
+      ],
+      "email": "ALEJPINA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "sapCategory": "CONSULTOR SNR",
+      "marketingLeader": "Luis Martínez",
+      "marketingGroup": "AI & Insights",
+      "allRoles": [
+        {
+          "name": "KNOWLEDGE LEADER DATA VISUALIZATION - POWER BI",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "Martinez, Miguel Angel"
+        },
+        {
+          "name": "MONITORING LEADER - DATA VISUALIZATION",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, RODOLFO"
+        },
+        {
+          "name": "INTEGRATION AND CONNECTION - LEADER",
+          "status": "ACTIVE",
+          "category": "Hybrid Model",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        }
+      ]
+    },
+    {
+      "id": "anahi_jimenez",
+      "name": "Anahi Jimenez Zendejas",
+      "title": "Capability & Skill Leader",
+      "code": "CL",
+      "orbit": 1,
+      "color": "#e09f3e",
+      "system": "Learning & Capabilities",
+      "desc": "Liderazgo en desarrollo de capacidades, roles de contribución, plataforma KEI y aprendizaje continuo.",
+      "children": [
+        {
+          "id": "alejandra_hernandez_gd",
+          "name": "Alejandra Hernandez Jaramillo",
+          "title": "Growth & Development Champion",
+          "code": "GC",
+          "orbit": 2,
+          "color": "#f4a261",
+          "system": "Learning & Capabilities",
+          "children": [
+            {
+              "id": "fernando_cruz",
+              "name": "Fernando Sebastian Cruz Diaz",
+              "title": "G&D Coordinator",
+              "code": "GC",
+              "orbit": 3,
+              "color": "#e76f51",
+              "email": "FCRUZDIAZ@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "ANALISTA",
+              "marketingLeader": "Julio Ramírez",
+              "marketingGroup": "Data Engineering & Analytics",
+              "allRoles": [
+                {
+                  "name": "GROWTH AND DEVELOPMENT COORDINATOR",
+                  "status": "ACTIVE",
+                  "category": "L&D",
+                  "type": "ADMX/PORTFOLIO",
+                  "evaluator": "HERNANDEZ, ALEJANDRA"
+                }
+              ]
+            },
+            {
+              "id": "brenda_delgado",
+              "name": "Brenda Alicia Delgado Salcido",
+              "title": "G&D Coordinator",
+              "code": "GC",
+              "orbit": 3,
+              "color": "#e76f51",
+              "email": "BDELGADOSALCIDO@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "CONSULTOR",
+              "marketingLeader": "Julio Ramírez",
+              "marketingGroup": "Data Engineering & Analytics",
+              "allRoles": [
+                {
+                  "name": "GROWTH AND DEVELOPMENT COORDINATOR",
+                  "status": "ACTIVE",
+                  "category": "L&D",
+                  "type": "ADMX/PORTFOLIO",
+                  "evaluator": "JIMENEZ ZENDEJAS, ANAHI"
+                }
+              ]
+            },
+            {
+              "id": "alberto_solis",
+              "name": "Alberto Solis Rodriguez",
+              "title": "G&D Coordinator",
+              "code": "GC",
+              "orbit": 3,
+              "color": "#e76f51",
+              "email": "ASOLISRODRIGUEZ@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "ANALISTA",
+              "marketingLeader": "Guillermo Hernández",
+              "marketingGroup": "Data Ops",
+              "allRoles": [
+                {
+                  "name": "GROWTH AND DEVELOPMENT COORDINATOR",
+                  "status": "ACTIVE",
+                  "category": "L&D",
+                  "type": "PORTFOLIO",
+                  "evaluator": "HERNANDEZ, ALEJANDRA"
+                }
+              ]
+            },
+            {
+              "id": "kevin_rodriguez",
+              "name": "Kevin Aaron Rodriguez Banda",
+              "title": "G&D Coordinator",
+              "code": "GC",
+              "orbit": 3,
+              "color": "#e76f51",
+              "email": "KEVIRODRIGUEZ@DELOITTE.COM",
+              "location": "COAHUILA",
+              "sapCategory": "CONSULTOR",
+              "marketingLeader": "Julio Ramírez",
+              "marketingGroup": "Data Engineering & Analytics",
+              "allRoles": [
+                {
+                  "name": "GROWTH AND DEVELOPMENT COORDINATOR",
+                  "status": "ACTIVE",
+                  "category": "L&D",
+                  "type": "ADMX/PORTFOLIO",
+                  "evaluator": "JIMENEZ ZENDEJAS, ANAHI"
+                }
+              ]
+            }
+          ],
+          "email": "ALEJHERNANDEZ@DELOITTE.COM",
+          "location": "QUERETARO",
+          "sapCategory": "CONSULTOR",
+          "marketingLeader": "Guillermo Hernández",
+          "marketingGroup": "Data Ops",
+          "allRoles": [
+            {
+              "name": "GROWTH AND DEVELOPMENT - CHAMPION",
+              "status": "ACTIVE",
+              "category": "L&D",
+              "type": "ADMX/PORTFOLIO",
+              "evaluator": "JIMENEZ ZENDEJAS, ANAHI"
+            }
+          ]
+        },
+        {
+          "id": "diego_coglievina",
+          "name": "Diego Coglievina Diaz",
+          "title": "Contribution Roles Champion",
+          "code": "CC",
+          "orbit": 2,
+          "color": "#e76f51",
+          "system": "Learning & Capabilities",
+          "children": [
+            {
+              "id": "carolina_arciga",
+              "name": "Carolina Arciga Lara",
+              "title": "Contribution Roles Coordinator",
+              "code": "CC",
+              "orbit": 3,
+              "color": "#f4a261",
+              "email": "CARCIGALARA@DELOITTE.COM",
+              "location": "Queretaro",
+              "sapCategory": "ANALISTA",
+              "marketingLeader": "Guillermo Hernández",
+              "marketingGroup": "Data Ops",
+              "allRoles": [
+                {
+                  "name": "CONTRIBUTION ROLES COORDINATOR",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "Offering",
+                  "evaluator": "JIMENEZ, ANAHI"
+                }
+              ]
+            },
+            {
+              "id": "mario_gonzalez",
+              "name": "Mario Alberto Gonzalez Valdez",
+              "title": "Contribution Roles Coordinator",
+              "code": "CC",
+              "orbit": 3,
+              "color": "#f4a261",
+              "email": "MGONZALEZVALDEZ@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "CONSULTOR",
+              "marketingLeader": "Luis Martínez",
+              "marketingGroup": "AI & Insights",
+              "allRoles": [
+                {
+                  "name": "CONTRIBUTION ROLES COORDINATOR",
+                  "status": "ACTIVE",
+                  "category": "Operations",
+                  "type": "PORTFOLIO",
+                  "evaluator": "JIMENEZ, ANAHI"
+                },
+                {
+                  "name": "DAO Developer",
+                  "status": "ACTIVE",
+                  "category": "Other",
+                  "type": "US",
+                  "evaluator": "MACHADO, BRIJWELL"
+                }
+              ]
+            },
+            {
+              "id": "oscar_lopez",
+              "name": "Oscar Lopez Acevedo",
+              "title": "Contribution Roles Coordinator",
+              "code": "CC",
+              "orbit": 3,
+              "color": "#f4a261",
+              "email": "OSLOPEZACEVEDO@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "CONSULTOR",
+              "marketingLeader": "Luis Martínez",
+              "marketingGroup": "AI & Insights",
+              "allRoles": [
+                {
+                  "name": "GenAI Campaign Coordinator",
+                  "status": "INACTIVE",
+                  "category": "L&D",
+                  "type": "PORTFOLIO",
+                  "evaluator": "MARTINEZ, LUIS"
+                },
+                {
+                  "name": "CONTRIBUTION ROLES COORDINATOR",
+                  "status": "ACTIVE",
+                  "category": "Operations",
+                  "type": "OFFERING",
+                  "evaluator": "JIMENEZ, ANAHI"
+                }
+              ]
+            }
+          ],
+          "email": "DCOGLIEVINADIAZ@DELOITTE.COM",
+          "location": "Queretaro",
+          "sapCategory": "CONSULTOR",
+          "marketingLeader": "Luis Martínez",
+          "marketingGroup": "AI & Insights",
+          "allRoles": [
+            {
+              "name": "CONTRIBUTION ROLES CHAMPION",
+              "status": "ACTIVE",
+              "category": "Operations",
+              "type": "OFFERING",
+              "evaluator": "JIMENEZ, ANAHI"
+            }
+          ]
+        },
+        {
+          "id": "angel_ortega_kei",
+          "name": "Angel Ruben Ortega Vazquez",
+          "title": "KEI Champion",
+          "code": "KC",
+          "orbit": 2,
+          "color": "#2a9d8f",
+          "system": "Learning & Capabilities",
+          "children": [
+            {
+              "id": "araceli_malagon",
+              "name": "Araceli Paola Malagon Sanchez",
+              "title": "KEI Coordinator",
+              "code": "KC",
+              "orbit": 3,
+              "color": "#52b788",
+              "email": "AMALAGONSANCHEZ@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "CONSULTOR",
+              "marketingLeader": "Julio Ramírez",
+              "marketingGroup": "Data Engineering & Analytics",
+              "allRoles": [
+                {
+                  "name": "PEOPLE AND CULTURE COORDINATOR",
+                  "status": "INACTIVE",
+                  "category": "P&C",
+                  "type": "ADMX/PORTFOLIO",
+                  "evaluator": "CARREON, DANIELA"
+                },
+                {
+                  "name": "KEI COORDINATOR",
+                  "status": "ACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "JIMENEZ, ANAHI"
+                }
+              ]
+            }
+          ],
+          "email": "ANORTEGAVAZQUEZ@DELOITTE.COM",
+          "location": "MEXICO CITY / EDO MEX",
+          "sapCategory": "ANALISTA",
+          "marketingLeader": "Luis Martínez",
+          "marketingGroup": "AI & Insights",
+          "allRoles": [
+            {
+              "name": "PEOPLE AND EXPERIENCE CHAMPION",
+              "status": "ACTIVE",
+              "category": "P&C",
+              "type": "OFFERING",
+              "evaluator": "CABANAS, MARIA IX-CHEL"
+            },
+            {
+              "name": "TMT ADMX ALPHABET REPORTING",
+              "status": "ACTIVE",
+              "category": "",
+              "type": "ADMX",
+              "evaluator": "MARTINEZ, ADORACION"
+            },
+            {
+              "name": "KEI CHAMPION",
+              "status": "ACTIVE",
+              "category": "Services Team",
+              "type": "OFFERING",
+              "evaluator": "COGLIEVINA, DIEGO"
+            }
+          ]
+        }
+      ],
+      "email": "ANAHJIMENEZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "sapCategory": "CONSULTOR SNR",
+      "marketingLeader": "Luis Martínez",
+      "marketingGroup": "AI & Insights",
+      "allRoles": [
+        {
+          "name": "LEARNING AND DEVELOPMENT CHAMPION",
+          "status": "INACTIVE",
+          "category": "L&D",
+          "type": "ADMX/OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        },
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "MARTINEZ, LUIS"
+        },
+        {
+          "name": "CAPABILITY AND SKILL LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        }
+      ]
+    },
+    {
+      "id": "ixchel_cabanas",
+      "name": "Maria Ixchel Cabañas Albarran",
+      "title": "People Experience Leader",
+      "code": "PL",
+      "orbit": 1,
+      "color": "#e63946",
+      "system": "People & Culture",
+      "desc": "Líder general de Experiencia de Talento (P&X), cultura, integración regional y bienestar de los practitioners.",
+      "children": [
+        {
+          "id": "angel_ortega_pe",
+          "name": "Angel Ruben Ortega Vazquez",
+          "title": "People & Experience Champion",
+          "code": "PC",
+          "orbit": 2,
+          "color": "#e76f51",
+          "system": "People & Culture",
+          "children": [
+            {
+              "id": "cristian_gonzalez_pe",
+              "name": "Cristian Gonzalez Ramirez",
+              "title": "P&E Coordinator",
+              "code": "PC",
+              "orbit": 3,
+              "color": "#f4a261",
+              "email": "CGONZALEZRAMIREZ@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "ANALISTA",
+              "marketingLeader": "Luis Martínez",
+              "marketingGroup": "AI & Insights",
+              "allRoles": [
+                {
+                  "name": "WELLNESS CHAMPION",
+                  "status": "INACTIVE",
+                  "category": "Wellness",
+                  "type": "PORTFOLIO",
+                  "evaluator": "Martinez, Miguel Angel"
+                },
+                {
+                  "name": "PEOPLE AND EXPERIENCE COORDINATOR",
+                  "status": "INACTIVE",
+                  "category": "P&C",
+                  "type": "OFFERING",
+                  "evaluator": "CABAÑAS, IX-CHEL"
+                }
+              ]
+            },
+            {
+              "id": "alexis_uribe_pe",
+              "name": "Alexis Uribe Trujillo",
+              "title": "P&E Coordinator",
+              "code": "PC",
+              "orbit": 3,
+              "color": "#f4a261",
+              "email": "AURIBETRUJILLO@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "ANALISTA",
+              "marketingLeader": "Luis Martínez",
+              "marketingGroup": "AI & Insights",
+              "allRoles": [
+                {
+                  "name": "PEOPLE AND EXPERIENCE COORDINATOR",
+                  "status": "ACTIVE",
+                  "category": "P&C",
+                  "type": "OFFERING",
+                  "evaluator": "CABANAS, MARIA IX-CHEL"
+                }
+              ]
+            },
+            {
+              "id": "carolina_martin_pe",
+              "name": "Carolina Martin Guzman",
+              "title": "P&E Coordinator",
+              "code": "PC",
+              "orbit": 3,
+              "color": "#f4a261",
+              "email": "CMARTINGUZMAN@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "ANALISTA",
+              "marketingLeader": "Guillermo Hernández",
+              "marketingGroup": "Data Ops",
+              "allRoles": [
+                {
+                  "name": "PEOPLE AND EXPERIENCE COORDINATOR",
+                  "status": "ACTIVE",
+                  "category": "P&C",
+                  "type": "OFFERING",
+                  "evaluator": "CABANAS, MARIA IX-CHEL"
+                }
+              ]
+            },
+            {
+              "id": "felipe_escudero_pe",
+              "name": "Felipe Manuel Escudero Juarez",
+              "title": "P&E Coordinator",
+              "code": "PC",
+              "orbit": 3,
+              "color": "#f4a261",
+              "email": "FESCUDEROJUAREZ@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "ANALISTA",
+              "marketingLeader": "Guillermo Hernández",
+              "marketingGroup": "Data Ops",
+              "allRoles": [
+                {
+                  "name": "PEOPLE AND EXPERIENCE COORDINATOR",
+                  "status": "ACTIVE",
+                  "category": "P&C",
+                  "type": "OFFERING",
+                  "evaluator": "CABANAS, MARIA IX-CHEL"
+                }
+              ]
+            },
+            {
+              "id": "mariana_moreno_pe",
+              "name": "Mariana Moreno Martinez",
+              "title": "P&E Coordinator",
+              "code": "PC",
+              "orbit": 3,
+              "color": "#f4a261",
+              "email": "MMORENOMARTINEZ@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "ANALISTA",
+              "marketingLeader": "Guillermo Hernández",
+              "marketingGroup": "Data Ops",
+              "allRoles": [
+                {
+                  "name": "PEOPLE AND EXPERIENCE COORDINATOR",
+                  "status": "ACTIVE",
+                  "category": "P&C",
+                  "type": "OFFERING",
+                  "evaluator": "CABAÑAS MARIA IXCHEL"
+                }
+              ]
+            },
+            {
+              "id": "paola_morales_pe",
+              "name": "Paola Jacqueline Morales Santamaria",
+              "title": "P&E Coordinator",
+              "code": "PC",
+              "orbit": 3,
+              "color": "#f4a261",
+              "email": "PMORALESSANTAMARI@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "ANALISTA",
+              "marketingLeader": "Guillermo Hernández",
+              "marketingGroup": "Data Ops",
+              "allRoles": [
+                {
+                  "name": "TMT REPORTING ANALYST",
+                  "status": "ACTIVE",
+                  "category": "Other",
+                  "type": "ADMX",
+                  "evaluator": "VELAZCO, RODOLFO"
+                },
+                {
+                  "name": "PEOPLE AND EXPERIENCE COORDINATOR",
+                  "status": "ACTIVE",
+                  "category": "P&C",
+                  "type": "OFFERING",
+                  "evaluator": "CABAÑAS, IX-CHEL"
+                }
+              ]
+            }
+          ],
+          "email": "ANORTEGAVAZQUEZ@DELOITTE.COM",
+          "location": "MEXICO CITY / EDO MEX",
+          "sapCategory": "ANALISTA",
+          "marketingLeader": "Luis Martínez",
+          "marketingGroup": "AI & Insights",
+          "allRoles": [
+            {
+              "name": "PEOPLE AND EXPERIENCE CHAMPION",
+              "status": "ACTIVE",
+              "category": "P&C",
+              "type": "OFFERING",
+              "evaluator": "CABANAS, MARIA IX-CHEL"
+            },
+            {
+              "name": "TMT ADMX ALPHABET REPORTING",
+              "status": "ACTIVE",
+              "category": "",
+              "type": "ADMX",
+              "evaluator": "MARTINEZ, ADORACION"
+            },
+            {
+              "name": "KEI CHAMPION",
+              "status": "ACTIVE",
+              "category": "Services Team",
+              "type": "OFFERING",
+              "evaluator": "COGLIEVINA, DIEGO"
+            }
+          ]
+        },
+        {
+          "id": "gamariel_lopez_tr",
+          "name": "Gamariel Lopez Izazaga",
+          "title": "Trainees Champion",
+          "code": "TC",
+          "orbit": 2,
+          "color": "#ffb703",
+          "system": "People & Culture",
+          "email": "GALOPEZIZAZAGA@DELOITTE.COM",
+          "location": "QUERETARO",
+          "sapCategory": "CONSULTOR",
+          "marketingLeader": "Luis Martínez",
+          "marketingGroup": "AI & Insights",
+          "allRoles": [
+            {
+              "name": "BUSINESS DATA - COORDINATOR",
+              "status": "ACTIVE",
+              "category": "Operations",
+              "type": "PORTFOLIO",
+              "evaluator": "PIÑA, MARCO"
+            },
+            {
+              "name": "BUDDY CHAMPION - Data Visualization / Operate / Implement",
+              "status": "INACTIVE",
+              "category": "Onboarding",
+              "type": "OFFERING",
+              "evaluator": "CABAÑAS MARIA IXCHEL"
+            }
+          ]
+        },
+        {
+          "id": "carolina_lucas",
+          "name": "Carolina Lucas Dophe",
+          "title": "Catch Up - Interaction Champion",
+          "code": "CC",
+          "orbit": 2,
+          "color": "#fb8500",
+          "system": "People & Culture",
+          "children": [
+            {
+              "id": "emmanuel_jimenez",
+              "name": "Emmanuel Jimenez Soriano",
+              "title": "Interaction Coordinator",
+              "code": "IC",
+              "orbit": 3,
+              "color": "#ffb703",
+              "email": "EJIMENEZSORIANO@DELOITTE.COM",
+              "location": "QUERETARO",
+              "sapCategory": "ANALISTA",
+              "marketingLeader": "Luis Martínez",
+              "marketingGroup": "AI & Insights",
+              "allRoles": [
+                {
+                  "name": "INTERACTION COORDINATOR",
+                  "status": "ACTIVE",
+                  "category": "Operations",
+                  "type": "OFFERING",
+                  "evaluator": "CABAÑAS, IX-CHEL"
+                }
+              ]
+            }
+          ],
+          "email": "CLUCASDOPHE@DELOITTE.COM",
+          "location": "QUERETARO",
+          "sapCategory": "ANALISTA",
+          "marketingLeader": "Guillermo Hernández",
+          "marketingGroup": "Data Ops",
+          "allRoles": [
+            {
+              "name": "INTERACTION CHAMPION",
+              "status": "ACTIVE",
+              "category": "Operations",
+              "type": "PORTFOLIO",
+              "evaluator": "CABAÑAS, IX-CHEL"
+            }
+          ]
+        },
+        {
+          "id": "ernesto_romero",
+          "name": "Ernesto Ulises Romero Delgado",
+          "title": "PX & Hybrid Model Champion - Guadalajara",
+          "code": "PG",
+          "orbit": 2,
+          "color": "#457b9d",
+          "system": "People & Culture",
+          "children": [
+            {
+              "id": "miguel_santillan",
+              "name": "Miguel Angel Santillan Ochoa",
+              "title": "PX & Hybrid Model Coord. GDL",
+              "code": "PG",
+              "orbit": 3,
+              "color": "#a8dadc",
+              "email": "MIGSANTILLAN@DELOITTE.COM",
+              "location": "GUADALAJARA",
+              "sapCategory": "CONSULTOR SNR",
+              "marketingLeader": "Julio Ramírez",
+              "marketingGroup": "Data Engineering & Analytics",
+              "allRoles": [
+                {
+                  "name": "PX AND HYBRID MODEL COORDINATOR - GUADALAJARA",
+                  "status": "ACTIVE",
+                  "category": "Hybrid Model",
+                  "type": "PORTFOLIO",
+                  "evaluator": "VELAZCO, IVAN"
+                }
+              ]
+            },
+            {
+              "id": "tomas_aguilar",
+              "name": "Tomas Aguilar Rodriguez",
+              "title": "PX & Hybrid Model Coord. GDL",
+              "code": "PG",
+              "orbit": 3,
+              "color": "#a8dadc",
+              "email": "TAGUILARRODRIGUEZ@DELOITTE.COM",
+              "location": "JALISCO",
+              "sapCategory": "CONSULTOR SNR",
+              "marketingLeader": "Julio Ramírez",
+              "marketingGroup": "Data Engineering & Analytics",
+              "allRoles": [
+                {
+                  "name": "B-FIT, B-YOU",
+                  "status": "INACTIVE",
+                  "category": "Other",
+                  "type": "ADMX",
+                  "evaluator": ""
+                },
+                {
+                  "name": "PX AND HYBRID MODEL COORDINATOR - GUADALAJARA",
+                  "status": "ACTIVE",
+                  "category": "Hybrid Model",
+                  "type": "OFFERING",
+                  "evaluator": "VELAZCO, IVAN"
+                },
+                {
+                  "name": "MONITORING LEADER - OPERATE",
+                  "status": "INACTIVE",
+                  "category": "Services Team",
+                  "type": "OFFERING",
+                  "evaluator": "RAMIREZ, JULIO"
+                }
+              ]
+            }
+          ],
+          "email": "ERNROMERO@DELOITTE.COM",
+          "location": "GUADALAJARA",
+          "sapCategory": "CONSULTOR SNR",
+          "marketingLeader": "Guillermo Hernández",
+          "marketingGroup": "Data Ops",
+          "allRoles": [
+            {
+              "name": "PX AND HYBRID MODEL CHAMPION - GUADALAJARA",
+              "status": "ACTIVE",
+              "category": "Hybrid Model",
+              "type": "OFFERING",
+              "evaluator": "VELAZCO, RODOLFO"
+            },
+            {
+              "name": "MONITORING LEADER",
+              "status": "ACTIVE",
+              "category": "Services Team",
+              "type": "OFFERING",
+              "evaluator": "SANCHEZ, OMAR"
+            }
+          ]
+        },
+        {
+          "id": "aide_rios",
+          "name": "Aide Paola Rios Rivero",
+          "title": "PX Champion - CDMX / Edo Mex",
+          "code": "P",
+          "orbit": 2,
+          "color": "#1d3557",
+          "system": "People & Culture",
+          "children": [
+            {
+              "id": "arturo_gutierrez",
+              "name": "Arturo David Gutierrez Juarez",
+              "title": "PX Coordinator - CDMX / Edo Mex",
+              "code": "P",
+              "orbit": 3,
+              "color": "#457b9d",
+              "email": "AGUTIERREZJUAREZ@DELOITTE.COM",
+              "location": "MEXICO CITY / EDO MEX",
+              "sapCategory": "CONSULTOR SNR",
+              "marketingLeader": "Julio Ramírez",
+              "marketingGroup": "Data Engineering & Analytics",
+              "allRoles": [
+                {
+                  "name": "PX AND HYBRID MODEL COORDINATOR - CD/EDO MEXICO",
+                  "status": "ACTIVE",
+                  "category": "Hybrid Model",
+                  "type": "PORTFOLIO",
+                  "evaluator": "VELAZCO, RODOLFO"
+                }
+              ]
+            },
+            {
+              "id": "pablo_lopez",
+              "name": "Pablo Eduardo Lopez Alonso",
+              "title": "PX Coordinator - CDMX / Edo Mex",
+              "code": "P",
+              "orbit": 3,
+              "color": "#457b9d",
+              "email": "PLOPEZALONSO@DELOITTE.COM",
+              "location": "MEXICO CITY / EDO MEX",
+              "sapCategory": "CONSULTOR SNR",
+              "marketingLeader": "Luis Martínez",
+              "marketingGroup": "AI & Insights",
+              "allRoles": [
+                {
+                  "name": "KNOWLEDGE LEADER CONVERSATIONAL AI - DESIGN",
+                  "status": "INACTIVE",
+                  "category": "Services Team",
+                  "type": "PORTFOLIO",
+                  "evaluator": "VELAZCO, RODOLFO"
+                },
+                {
+                  "name": "PX AND HYBRID MODEL COORDINATOR - CD/EDO MEXICO",
+                  "status": "ACTIVE",
+                  "category": "Hybrid Model",
+                  "type": "PORTFOLIO",
+                  "evaluator": "VELAZCO, IVAN"
+                }
+              ]
+            }
+          ],
+          "email": "ARIOSRIVERO@DELOITTE.COM",
+          "location": "MEXICO CITY / EDO MEX",
+          "sapCategory": "CONSULTOR",
+          "marketingLeader": "Luis Martínez",
+          "marketingGroup": "AI & Insights",
+          "allRoles": [
+            {
+              "name": "LOCATION COORDINATOR - CD/EDO MEXICO",
+              "status": "INACTIVE",
+              "category": "Hybrid Model",
+              "type": "PORTFOLIO",
+              "evaluator": "MONTES, RUTH"
+            },
+            {
+              "name": "Tech Lead de L&D de ADMX TMT",
+              "status": "ACTIVE",
+              "category": "",
+              "type": "ADMX",
+              "evaluator": "Lopez Villalobos, Omner"
+            },
+            {
+              "name": "PX AND HYBRID MODEL CHAMPION - CD/EDO MEXICO",
+              "status": "ACTIVE",
+              "category": "Hybrid Model",
+              "type": "OFFERING",
+              "evaluator": "CABAÑAS, IX.CHEL"
+            }
+          ]
+        }
+      ],
+      "email": "MACABANAS@DELOITTE.COM",
+      "location": "QUERETARO",
+      "sapCategory": "CONSULTOR SNR",
+      "marketingLeader": "Julio Ramírez",
+      "marketingGroup": "Data Engineering & Analytics",
+      "allRoles": [
+        {
+          "name": "D.Trainees & BUDDIES Leader",
+          "status": "INACTIVE",
+          "category": "Onboarding",
+          "type": "PORTFOLIO",
+          "evaluator": "ESQUIVEL, PAMELA"
+        },
+        {
+          "name": "D. TRAINESS PMO 6 GEN",
+          "status": "INACTIVE",
+          "category": "Onboarding",
+          "type": "OFFERING",
+          "evaluator": "ESQUIVEL, PAMELA"
+        },
+        {
+          "name": "PEOPLE AND EXPERIENCE - LEADER",
+          "status": "ACTIVE",
+          "category": "P&C",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        }
+      ]
+    }
+  ],
+  "email": "rovelazco@deloitte.com",
+  "location": "QUERETARO",
+  "sapCategory": "",
+  "marketingLeader": "Luis Martínez",
+  "marketingGroup": "AI & Insights",
+  "allRoles": []
+}

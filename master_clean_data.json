@@ -1,0 +1,6067 @@
+{
+  "people": [
+    {
+      "name": "ACHONDO SANTAMARIA GERARDO",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2025-06-30",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "Oracle Analytics",
+      "email": "GANCHONDOSANTAMAR@DELOITTE.COM",
+      "location": "Queretaro",
+      "roles": [
+        {
+          "name": "Hybrid Model Coordinator",
+          "status": "INACTIVE",
+          "category": "Hybrid Model",
+          "type": "Offering",
+          "evaluator": "MUÑOZ, OSCAR"
+        }
+      ]
+    },
+    {
+      "name": "ACOSTA ARELLANO SEBASTIAN",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2022-05-16",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "SACOSTAARELLANO@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": []
+    },
+    {
+      "name": "ZAYAS BUENROSTRO OSCAR",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2021-05-17",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "Oracle Analytics",
+      "email": "OSZAYAS@DELOITTE.COM",
+      "location": "TLAXCALA",
+      "roles": [
+        {
+          "name": "DAO - USDC Connect",
+          "status": "ACTIVE",
+          "category": "Other",
+          "type": "US",
+          "evaluator": "MACHADO, BRIJWELL"
+        },
+        {
+          "name": "DEMO TEAM PRACTITIONER",
+          "status": "ACTIVE",
+          "category": "Other",
+          "type": "US",
+          "evaluator": "DEAN, MIKE"
+        },
+        {
+          "name": "AI L&D",
+          "status": "ACTIVE",
+          "category": "",
+          "type": "US",
+          "evaluator": "CHRISTY, KIM"
+        },
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "SANCHEZ, OMAR"
+        }
+      ]
+    },
+    {
+      "name": "ZARCO USCANGA MICHEL OMAR",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2025-07-07",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "Oracle Analytics",
+      "email": "MZARCOUSCANGA@DELOITTE.COM",
+      "location": "NUEVO LEON",
+      "roles": [
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "SANCHEZ, OMAR"
+        }
+      ]
+    },
+    {
+      "name": "ALVARADO MENENDEZ LEONARDO",
+      "status": "Inactive",
+      "hasRole": "YES",
+      "sap": "ANALISTA",
+      "hireDate": "2024-01-08",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "LALVARADOMENENDEZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "PEOPLE & CULTURE COORDINATOR",
+          "status": "ACTIVE",
+          "category": "P&C",
+          "type": "PORTFOLIO",
+          "evaluator": "CARREON, DANIELA"
+        }
+      ]
+    },
+    {
+      "name": "YANEZ ARVIZU GERARDO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "ANALISTA",
+      "hireDate": "2023-08-14",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Ricardo Haro",
+      "talentGroup": "",
+      "email": "GYANEZARVIZU@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "BUDDY TRAINEES",
+          "status": "ACTIVE",
+          "category": "",
+          "type": "ADMX",
+          "evaluator": ""
+        }
+      ]
+    },
+    {
+      "name": "ALVAREZ GALAN JUAN PABLO",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2026-02-09",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "AI & Data Science",
+      "email": "JALVAREZGALAN@DELOITTE.COM",
+      "location": "Jalisco",
+      "roles": []
+    },
+    {
+      "name": "VILLARREAL RANGEL RAUL ALONSO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2022-04-25",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "",
+      "email": "RVILLARREALRANGEL@DELOITTE.COM",
+      "location": "COAHUILA",
+      "roles": [
+        {
+          "name": "TALENT COORDINATOR - GCP",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "MARTINEZ, EDGARDO"
+        },
+        {
+          "name": "BUDDY",
+          "status": "INACTIVE",
+          "category": "Onboarding",
+          "type": "PORTFOLIO",
+          "evaluator": "CABAÑAS MARIA IXCHEL"
+        },
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "SANCHEZ, OMAR"
+        }
+      ]
+    },
+    {
+      "name": "ASAWA ASHISH",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-09-30",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Julio Ramirez",
+      "talentGroup": "Data Eng - ETL IICS",
+      "email": "ASASAWA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": []
+    },
+    {
+      "name": "AYALA ALDANA JOSE ARMANDO",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2024-01-29",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "JAYALAALDANA@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": []
+    },
+    {
+      "name": "VERGARA CELIS DAIRA YUNUEN",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2021-11-22",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "",
+      "email": "DAIVERGARA@DELOITTE.COM",
+      "location": "QUINTANA ROO",
+      "roles": [
+        {
+          "name": "PROJECTS COORDINATOR - AZURE",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "AGUILERA, JORGE"
+        }
+      ]
+    },
+    {
+      "name": "BARRADAS RAMOS DAVID",
+      "status": "Inactive",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2021-06-21",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "DABARRADAS@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "MONITORING LEADER - IMPLEMENT",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "MARTINEZ, MIGUEL ANGEL"
+        },
+        {
+          "name": "WELLNESS CHAMPION",
+          "status": "ACTIVE",
+          "category": "Wellness",
+          "type": "PORTFOLIO",
+          "evaluator": "ESQUIVEL, PAMELA"
+        }
+      ]
+    },
+    {
+      "name": "VALLABDHDAS BHARDAVA NIKUNJKUMAR",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-09-30",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Jorge Aguilera",
+      "talentGroup": "",
+      "email": "BVALLABHDAS@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "BUDDY",
+          "status": "INACTIVE",
+          "category": "Onboarding",
+          "type": "PORTFOLIO",
+          "evaluator": "CABAÑAS MARIA IXCHEL"
+        },
+        {
+          "name": "Monitoring Leader - Google",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "Offering",
+          "evaluator": "AGUILERA, JORGE"
+        }
+      ]
+    },
+    {
+      "name": "BARRAGAN HERNANDEZ ENOC ABRAHAM",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-03-04",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "EBARRAGANHERNANDE@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": []
+    },
+    {
+      "name": "URIBE TRUJILLO ALEXIS",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "ANALISTA",
+      "hireDate": "2025-09-22",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Somnath Deshmukh",
+      "talentGroup": "Cloud | Azure & Databrics",
+      "email": "AURIBETRUJILLO@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "PEOPLE AND EXPERIENCE COORDINATOR",
+          "status": "ACTIVE",
+          "category": "P&C",
+          "type": "OFFERING",
+          "evaluator": "CABANAS, MARIA IX-CHEL"
+        }
+      ]
+    },
+    {
+      "name": "BARRERA RODRIGUEZ PABLO",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2022-03-01",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "PBARRERARODRIGUEZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": []
+    },
+    {
+      "name": "BAUTISTA RAMIREZ DAVID",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-07-29",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "DBAUTISTARAMIREZ@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": []
+    },
+    {
+      "name": "TREJO OLIVAREZ RODRIGO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2022-07-25",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Elías Hernández",
+      "talentGroup": "",
+      "email": "RTREJOOLIVAREZ@DELOITTE.COM",
+      "location": "PACHUCA",
+      "roles": [
+        {
+          "name": "Analytics Support for ADMX Sales Excellence and Industry",
+          "status": "ACTIVE",
+          "category": "Other",
+          "type": "ADMX",
+          "evaluator": "PULIDO, VERONICA"
+        }
+      ]
+    },
+    {
+      "name": "BONILLA AGUILAR FERNANDO OMAR",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "GERENTE",
+      "hireDate": "2021-09-06",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "FERBONILLA@DELOITTE.COM",
+      "location": "GUADALAJARA",
+      "roles": [
+        {
+          "name": "SERVICE LEADER - ORACLE ANALYTICS",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "ESQUIVEL, PAMELA"
+        },
+        {
+          "name": "MONITORING LEADER - ORACLE ANALYTICS",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "ESQUIVEL, PAMELA"
+        }
+      ]
+    },
+    {
+      "name": "SOLORIO CABRERA PATRICIO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "ANALISTA",
+      "hireDate": "2023-08-14",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Ricardo Haro",
+      "talentGroup": "",
+      "email": "PSOLORIOCABRERA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "KNOWLEDGE COORDINATOR DATA VISUALIZATION - POWER BI",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "GUERRERO, ALFREDO"
+        },
+        {
+          "name": "D. TRAINEES TRAINER SUPPORT",
+          "status": "INACTIVE",
+          "category": "Operations",
+          "type": "ADMX",
+          "evaluator": "VELAZCO, IVAN"
+        }
+      ]
+    },
+    {
+      "name": "SOLIS RODRIGUEZ ALBERTO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "ANALISTA",
+      "hireDate": "2024-07-01",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Jorge Aguilera",
+      "talentGroup": "",
+      "email": "ASOLISRODRIGUEZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "GROWTH AND DEVELOPMENT COORDINATOR",
+          "status": "ACTIVE",
+          "category": "L&D",
+          "type": "PORTFOLIO",
+          "evaluator": "HERNANDEZ, ALEJANDRA"
+        }
+      ]
+    },
+    {
+      "name": "BARRERA GAMA ANDRE CARLOS",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2021-10-18",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "Data Viz & Management",
+      "email": "ANBARRERA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "OPERATIONS COORDINATOR",
+          "status": "INACTIVE",
+          "category": "Operations",
+          "type": "PORTFOLIO",
+          "evaluator": "PIÑA, MARCO"
+        },
+        {
+          "name": "D. TRAINEES 6G ETL-TRAINER",
+          "status": "INACTIVE",
+          "category": "Onboarding",
+          "type": "PORTFOLIO",
+          "evaluator": "MARTINEZ, MIGUEL ANGEL"
+        }
+      ]
+    },
+    {
+      "name": "SHASHI RANJAN",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "GERENTE",
+      "hireDate": "2021-02-15",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Shashi Ranjan",
+      "talentGroup": "",
+      "email": "RASHASHI@DELOITTE.COM",
+      "location": "GUADALAJARA",
+      "roles": [
+        {
+          "name": "MONITORING LEADER - OPERATE",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "RAMIREZ, JULIO"
+        },
+        {
+          "name": "KNOWLEDGE LEADER - IICS",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "MARTINEZ, MIGUEL ANGEL"
+        },
+        {
+          "name": "TECH GROWTH LEADER - INFORMATICA",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        }
+      ]
+    },
+    {
+      "name": "BRIGHT KAPPIL GEORGE",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-02-19",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "KABRIGHT@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "KNOWLEDGE LEADER CLOUD & BIG DATA - AWS CLOUD ANALYTICS",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "RAMIREZ, JULIO"
+        }
+      ]
+    },
+    {
+      "name": "SERRANO DOMINGUEZ JESUS ALEJANDRO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2022-06-27",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "",
+      "email": "JSERRANODOMINGUEZ@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "SANCHEZ, OMAR"
+        }
+      ]
+    },
+    {
+      "name": "SANTILLAN OCHOA MIGUEL ANGEL",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2020-06-29",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Shashi Ranjan",
+      "talentGroup": "",
+      "email": "MIGSANTILLAN@DELOITTE.COM",
+      "location": "GUADALAJARA",
+      "roles": [
+        {
+          "name": "PX AND HYBRID MODEL COORDINATOR - GUADALAJARA",
+          "status": "ACTIVE",
+          "category": "Hybrid Model",
+          "type": "PORTFOLIO",
+          "evaluator": "VELAZCO, IVAN"
+        }
+      ]
+    },
+    {
+      "name": "SANCHEZ ALFARO OMAR",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "GERENTE",
+      "hireDate": "2021-08-23",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "",
+      "email": "OMARSANCHEZ7@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "TECH GROUP LEADER - ORACLE",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        },
+        {
+          "name": "KNOWLEDGE LEADER ORACLE ANALYTICS - OAC",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "SANCHEZ, OMAR"
+        },
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        }
+      ]
+    },
+    {
+      "name": "CARDENAS AMEZCUA MAXIMILIANO",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2022-05-16",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "MCARDENASAMEZCUA@DELOITTE.COM",
+      "location": "PUEBLA",
+      "roles": []
+    },
+    {
+      "name": "SAH SONU KUMAR",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-04-22",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Somnath Deshmukh",
+      "talentGroup": "Cloud | Azure & Databrics",
+      "email": "SONUSAH@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "Knowledge Coordinator - Snowflake",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "Offering",
+          "evaluator": "Reza, Alejandro"
+        },
+        {
+          "name": "Talent Coordinator - Cloud Analytics",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "Offering",
+          "evaluator": "Deshmukh, Somnath"
+        }
+      ]
+    },
+    {
+      "name": "CASTAÑEDA OCHOA DAVID GABRIEL",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2023-07-17",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "DCASTANEDAOCHOA@DELOITTE.COM",
+      "location": "AGUASCALIENTES",
+      "roles": []
+    },
+    {
+      "name": "SAENZ LAZCANO KHALED MOISES",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2022-08-29",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "",
+      "email": "KSAENZLAZCANO@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "GenAI Campaing Coordinator",
+          "status": "ACTIVE",
+          "category": "",
+          "type": "ADMX",
+          "evaluator": "MARTINEZ, LUIS"
+        },
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "SANCHEZ, OMAR"
+        }
+      ]
+    },
+    {
+      "name": "RUBIO PLACERES SAADID ALI MARTIN",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2021-11-29",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "",
+      "email": "PLSAADIDALIMARTIN@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "DEMO TEAM PRACTITIONER",
+          "status": "ACTIVE",
+          "category": "Other",
+          "type": "US",
+          "evaluator": "DEAN, MIKE"
+        },
+        {
+          "name": "Oracle Demo Team",
+          "status": "ACTIVE",
+          "category": "Other",
+          "type": "US",
+          "evaluator": ""
+        },
+        {
+          "name": "KNOWLEDGE LEADER - ORACLE ODI",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "SANCHEZ, OMAR"
+        }
+      ]
+    },
+    {
+      "name": "ROMERO DELGADO ERNESTO ULISES",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2021-06-07",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "",
+      "email": "ERNROMERO@DELOITTE.COM",
+      "location": "GUADALAJARA",
+      "roles": [
+        {
+          "name": "PX AND HYBRID MODEL CHAMPION - GUADALAJARA",
+          "status": "ACTIVE",
+          "category": "Hybrid Model",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, RODOLFO"
+        },
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "SANCHEZ, OMAR"
+        }
+      ]
+    },
+    {
+      "name": "ROLON GUZMAN JUAN LUIS",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2021-11-29",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "",
+      "email": "JUROLON@DELOITTE.COM",
+      "location": "CAMPECHE",
+      "roles": [
+        {
+          "name": "DAO STAFF",
+          "status": "ACTIVE",
+          "category": "Other",
+          "type": "US",
+          "evaluator": "MACHADO, BRIJWELL"
+        },
+        {
+          "name": "BUDDY",
+          "status": "INACTIVE",
+          "category": "Onboarding",
+          "type": "PORTFOLIO",
+          "evaluator": "CABAÑAS MARIA IXCHEL"
+        }
+      ]
+    },
+    {
+      "name": "CHAVARRIA TELLEZ RICARDO",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2022-03-01",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "RCHAVARRIATELLEZ@DELOITTE.COM",
+      "location": "PUEBLA",
+      "roles": [
+        {
+          "name": "TALENT COORDINATOR - RPA",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "HERNANDEZ, GUILLERMO"
+        }
+      ]
+    },
+    {
+      "name": "RODRIGUEZ BANDA KEVIN AARON",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2021-10-25",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Shashi Ranjan",
+      "talentGroup": "",
+      "email": "KEVIRODRIGUEZ@DELOITTE.COM",
+      "location": "COAHUILA",
+      "roles": [
+        {
+          "name": "GROWTH AND DEVELOPMENT COORDINATOR",
+          "status": "ACTIVE",
+          "category": "L&D",
+          "type": "ADMX/PORTFOLIO",
+          "evaluator": "JIMENEZ ZENDEJAS, ANAHI"
+        }
+      ]
+    },
+    {
+      "name": "CHACON CASTILLO JOEL",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2026-03-17",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "AI & Data Science",
+      "email": "JCHACONCASTILLO@DELOITTE.COM",
+      "location": "Guanajuato",
+      "roles": []
+    },
+    {
+      "name": "CASTELLANOS MONTERO MARIANA",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2024-07-01",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Ricardo Haro",
+      "talentGroup": "Cloud | AWS/GCP",
+      "email": "MCASTELLANOSMONTE@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "WELLNESS COORDINATOR",
+          "status": "INACTIVE",
+          "category": "Wellness",
+          "type": "OFFERING",
+          "evaluator": "GONZALEZ RAMIREZ CRISTIAN"
+        }
+      ]
+    },
+    {
+      "name": "RIVERA MERLA JOSE",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-11-04",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Ricardo Haro",
+      "talentGroup": "",
+      "email": "JRIVERAMERLA@DELOITTE.COM",
+      "location": "NUEVO LEON",
+      "roles": [
+        {
+          "name": "Monitoring Leader",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "MARTINEZ, LUIS"
+        }
+      ]
+    },
+    {
+      "name": "CATAÑO BESSON SANTIAGO",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2025-01-13",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "SCATANOBESSON@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": []
+    },
+    {
+      "name": "CHILLA HEMAGIRI VAMSI",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2025-04-07",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Somnath Deshmukh",
+      "talentGroup": "Cloud | Azure & Databrics",
+      "email": "VCHILLAHEMAGIRI@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": []
+    },
+    {
+      "name": "RIOS RIVERO AIDE PAOLA",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2024-04-08",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "",
+      "email": "ARIOSRIVERO@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "LOCATION COORDINATOR - CD/EDO MEXICO",
+          "status": "INACTIVE",
+          "category": "Hybrid Model",
+          "type": "PORTFOLIO",
+          "evaluator": "MONTES, RUTH"
+        },
+        {
+          "name": "Tech Lead de L&D de ADMX TMT",
+          "status": "ACTIVE",
+          "category": "",
+          "type": "ADMX",
+          "evaluator": "Lopez Villalobos, Omner"
+        },
+        {
+          "name": "PX AND HYBRID MODEL CHAMPION - CD/EDO MEXICO",
+          "status": "ACTIVE",
+          "category": "Hybrid Model",
+          "type": "OFFERING",
+          "evaluator": "CABAÑAS, IX.CHEL"
+        }
+      ]
+    },
+    {
+      "name": "DEBDUT DEY",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2023-08-07",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "DDEBDUT@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": []
+    },
+    {
+      "name": "DELGADO PEREZ KEVIN JOAN",
+      "status": "Inactive",
+      "hasRole": "YES",
+      "sap": "ANALISTA",
+      "hireDate": "2024-07-01",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "KDELGADOPEREZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "HYBRID MODEL COORDINATOR",
+          "status": "ACTIVE",
+          "category": "Hybrid Model",
+          "type": "PORTFOLIO",
+          "evaluator": "MUÑOZ, OSCAR"
+        }
+      ]
+    },
+    {
+      "name": "REZA ERIVES RAMON ALEJANDRO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "GERENTE",
+      "hireDate": "2025-08-11",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Elías Hernández",
+      "talentGroup": "Cloud | Azure & Databrics",
+      "email": "AREZAERIVES@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": [
+        {
+          "name": "AI&DATA AMBASSADOR CHAMPION",
+          "status": "INACTIVE",
+          "category": "",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        },
+        {
+          "name": "Knowledge Leader - Snowflake",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "Offering",
+          "evaluator": "VELAZCO, IVAN"
+        }
+      ]
+    },
+    {
+      "name": "REYES NUÑEZ DAVID EMMANUEL",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2026-04-20",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "Cloud | AWS/GCP",
+      "email": "EREYESNUNEZ@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "Knowledge Coordinator - GCP",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "Offering",
+          "evaluator": "Pareek, Nishank"
+        }
+      ]
+    },
+    {
+      "name": "REYES NUÑEZ DAVID",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2021-05-17",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "",
+      "email": "DAVIREYES@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "CONTRIBUTION ROLES COORDINATOR",
+          "status": "ACTIVE",
+          "category": "Operations",
+          "type": "PORTFOLIO",
+          "evaluator": "JIMENEZ, ANAHI"
+        },
+        {
+          "name": "KNOWLEDGE COORDINATOR - AI",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "DURAN, HECTOR"
+        }
+      ]
+    },
+    {
+      "name": "RANGEL ZUÑIGA EDGAR ALFONSO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2023-08-07",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Shashi Ranjan",
+      "talentGroup": "",
+      "email": "ERANGELZUNIGA@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": [
+        {
+          "name": "BUDDY",
+          "status": "ACTIVE",
+          "category": "",
+          "type": "ADMX",
+          "evaluator": ""
+        }
+      ]
+    },
+    {
+      "name": "DAS GAIRIK",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2024-09-17",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Ricardo Haro",
+      "talentGroup": "",
+      "email": "GAIDAS@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "HYBRID MODEL COORDINATOR",
+          "status": "INACTIVE",
+          "category": "Hybrid Model",
+          "type": "PORTFOLIO",
+          "evaluator": "MUÑOZ, OSCAR"
+        },
+        {
+          "name": "AI&DATA AMBASSADOR COORDINATOR",
+          "status": "INACTIVE",
+          "category": "",
+          "type": "OFFERING",
+          "evaluator": "REZA, RAMON"
+        }
+      ]
+    },
+    {
+      "name": "DATTATREYA GOWRI",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2024-09-30",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Ricardo Haro",
+      "talentGroup": "",
+      "email": "GOWD@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": []
+    },
+    {
+      "name": "ESPINOSA CASTILLO JOEL",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2022-05-16",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "JESPINOSACASTILLO@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "HYBRID-MODEL COORDINATOR",
+          "status": "INACTIVE",
+          "category": "",
+          "type": "PORTFOLIO",
+          "evaluator": "PEREZ, OMAR"
+        }
+      ]
+    },
+    {
+      "name": "DAVID ARIAS FERNANDEZ",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2026-05-11",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Somnath Deshmukh",
+      "talentGroup": "Cloud | Azure & Databrics",
+      "email": "DARIASFERNANDEZ@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": []
+    },
+    {
+      "name": "DAVILA DE ANDA LUIS",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2021-03-08",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "",
+      "email": "LUDAVILA@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "BUDDY",
+          "status": "INACTIVE",
+          "category": "Onboarding",
+          "type": "OFFERING",
+          "evaluator": "CABAÑAS MARIA IXCHEL"
+        },
+        {
+          "name": "MONITORING LEADER - OPERATE",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "RAMIREZ, JULIO"
+        }
+      ]
+    },
+    {
+      "name": "RAMIREZ VEGA JULIO EDUARDO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "GERENTE",
+      "hireDate": "2021-04-19",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Elías Hernández",
+      "talentGroup": "",
+      "email": "JULIORAMIREZ@DELOITTE.COM",
+      "location": "LEON",
+      "roles": [
+        {
+          "name": "MARKETING OFFERING LEADER - DATA ENGINEERING & ANALYTICS",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        },
+        {
+          "name": "MONITORING LEADER - OPERATE",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        }
+      ]
+    },
+    {
+      "name": "RAMIREZ HARO RICARDO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "GERENTE",
+      "hireDate": "2023-05-22",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Ricardo Haro",
+      "talentGroup": "",
+      "email": "RRAMIREZHARO@DELOITTE.COM",
+      "location": "AGUASCALIENTES",
+      "roles": [
+        {
+          "name": "KNOWLEDGE LEADER CLOUD & BIG DATA - AWS CLOUD ANALYTICS",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "ADMX/PORTFOLIO",
+          "evaluator": "MARTINEZ, LUIS"
+        },
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "VELAZCO, IVAN"
+        },
+        {
+          "name": "TECH GROUP LEADER - AWS",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        }
+      ]
+    },
+    {
+      "name": "FLORES GUERRA JOSE",
+      "status": "Inactive",
+      "hasRole": "YES",
+      "sap": "ANALISTA",
+      "hireDate": "2022-05-16",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "JFLORESGUERRA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "WELLNESS COORDINATOR",
+          "status": "ACTIVE",
+          "category": "Wellness",
+          "type": "PORTFOLIO",
+          "evaluator": "BARRADAS, DAVID"
+        }
+      ]
+    },
+    {
+      "name": "FLORES MARTINEZ LUIS RAUL",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2021-05-24",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "LUFLORESMARTINEZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "TECHNICAL COACH",
+          "status": "INACTIVE",
+          "category": "L&D",
+          "type": "PORTFOLIO",
+          "evaluator": "HERNANDEZ, GUILLERMO"
+        }
+      ]
+    },
+    {
+      "name": "FRANCO MARIN JORGE RICARDO",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2022-05-16",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "JFRANCOMARIN@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": []
+    },
+    {
+      "name": "RAMADOSS ADHITHYA",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2023-07-17",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Shashi Ranjan",
+      "talentGroup": "",
+      "email": "ADRAMADOSS@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": [
+        {
+          "name": "P&C AND WELLNESS COORDINATOR",
+          "status": "INACTIVE",
+          "category": "Hybrid Model",
+          "type": "PORTFOLIO",
+          "evaluator": "ESQUIVEL, PAMELA"
+        },
+        {
+          "name": "KNOWLEDGE COORDINATOR - INFORMATICA",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "RAMIREZ, JULIO"
+        },
+        {
+          "name": "SQL INITIATIVE - COORDINATOR",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "RAJENDRAN SURYA PRAKASH"
+        }
+      ]
+    },
+    {
+      "name": "GALINDO DE LA SERNA JOSUE IRAD",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2022-11-02",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "JGALINDODELASERNA@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "WELLNESS COORDINATOR",
+          "status": "INACTIVE",
+          "category": "",
+          "type": "PORTFOLIO",
+          "evaluator": "BARRADAS, DAVID"
+        }
+      ]
+    },
+    {
+      "name": "PEREZ RAMIREZ OMAR",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2021-05-17",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "OMPEREZRAMIREZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "HYBRID MODEL CHAMPION",
+          "status": "INACTIVE",
+          "category": "Hybrid Model",
+          "type": "PORTFOLIO",
+          "evaluator": "ESQUIVEL, PAMELA"
+        },
+        {
+          "name": "INTERACTION CHAMPION",
+          "status": "INACTIVE",
+          "category": "Operations",
+          "type": "PORTFOLIO",
+          "evaluator": "ESQUIVEL, PAMELA"
+        },
+        {
+          "name": "DAO Developer",
+          "status": "INACTIVE",
+          "category": "Other",
+          "type": "US",
+          "evaluator": "MACHADO, BRIJWELL"
+        }
+      ]
+    },
+    {
+      "name": "DIXIT PRASHANT",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2025-03-03",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Elías Hernández",
+      "talentGroup": "Cloud | Azure & Databrics",
+      "email": "PRDIXIT@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": []
+    },
+    {
+      "name": "RAJENDRAN SURYA PRAKASH",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "GERENTE",
+      "hireDate": "2022-07-25",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Ricardo Haro",
+      "talentGroup": "",
+      "email": "SURYRAJENDRAN@DELOITTE.COM",
+      "location": "GUADALAJARA",
+      "roles": [
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        },
+        {
+          "name": "BUDDY",
+          "status": "INACTIVE",
+          "category": "Onboarding",
+          "type": "OFFERING",
+          "evaluator": "CABAÑAS MARIA IXCHEL"
+        }
+      ]
+    },
+    {
+      "name": "PRASHANT NILAYAM",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2025-07-21",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Shashi Ranjan",
+      "talentGroup": "Data Eng - ETL IICS",
+      "email": "PNILAYAM@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "SQL Initiative Coordinator",
+          "status": "ACTIVE",
+          "category": "L&D",
+          "type": "Offering",
+          "evaluator": "PRAKASH, SURYA"
+        }
+      ]
+    },
+    {
+      "name": "POSADA BOLIO CARLOS TOMAS",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2024-06-10",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Somnath Deshmukh",
+      "talentGroup": "",
+      "email": "CPOSADABOLIO@DELOITTE.COM",
+      "location": "GUANAJUATO",
+      "roles": [
+        {
+          "name": "KNOWLEDGE COORDINATOR - TABLEAU",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "Offering",
+          "evaluator": "CASTELLANOS, GABRIEL"
+        }
+      ]
+    },
+    {
+      "name": "GARCIA MEJIA MARCO ALFREDO",
+      "status": "Inactive",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2023-01-09",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "MGARCIAMEJIA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "BUDDY",
+          "status": "ACTIVE",
+          "category": "Onboarding",
+          "type": "OFFERING",
+          "evaluator": "CABAÑAS MARIA IXCHEL"
+        },
+        {
+          "name": "MONITORING LEADER - DATA VISUALIZATION",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, RODOLFO"
+        }
+      ]
+    },
+    {
+      "name": "ESCOBEDO PADILLA SEBASTIAN",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2026-02-23",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "Oracle Analytics",
+      "email": "SESCOBEDOPADILLA@DELOITTE.COM",
+      "location": "Jalisco",
+      "roles": []
+    },
+    {
+      "name": "PIÑA MORALES ROSARIO ALEJANDRA",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2016-05-16",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "Data Viz & Management",
+      "email": "ALEJPINA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "KNOWLEDGE LEADER DATA VISUALIZATION - POWER BI",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "Martinez, Miguel Angel"
+        },
+        {
+          "name": "MONITORING LEADER - DATA VISUALIZATION",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, RODOLFO"
+        },
+        {
+          "name": "INTEGRATION AND CONNECTION - LEADER",
+          "status": "ACTIVE",
+          "category": "Hybrid Model",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        }
+      ]
+    },
+    {
+      "name": "ESPEJEL MURUETA SALVADOR",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2025-09-22",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Jorge Aguilera",
+      "talentGroup": "Cloud | Azure & Databrics",
+      "email": "SESPEJELMURUETA@DELOITTE.COM",
+      "location": "Queretaro",
+      "roles": []
+    },
+    {
+      "name": "GARCIA CANTERO ERICK GERARDO",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-05-27",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "EGARCIACANTERO@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": []
+    },
+    {
+      "name": "GARZA PEÑA ARZATE ASTOLFO JOSE ALEJANDRO",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2022-05-23",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "AGARZAPENAARZATE@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "MONITORING LEADER - RPA",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "HERNANDEZ, GUILLERMO"
+        }
+      ]
+    },
+    {
+      "name": "PIÑA BERNAL MARCO ANTONIO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2016-10-24",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Jorge Aguilera",
+      "talentGroup": "",
+      "email": "MARPINA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "BUSINESS DATA - LEADER",
+          "status": "ACTIVE",
+          "category": "Operations",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        },
+        {
+          "name": "EDJ PURPOSE TEAMING COORDINATOR",
+          "status": "INACTIVE",
+          "category": "",
+          "type": "ADMX",
+          "evaluator": "KATRAGADDA, RAVI"
+        },
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "AGUILERA, JORGE"
+        }
+      ]
+    },
+    {
+      "name": "ESTRADA NAJERA RAUL",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2021-11-29",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Elías Hernández",
+      "talentGroup": "",
+      "email": "RAULESTRADA9@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "HYBRID MODEL COORDINATOR",
+          "status": "INACTIVE",
+          "category": "Hybrid Model",
+          "type": "PORTFOLIO",
+          "evaluator": "PEREZ, OMAR"
+        },
+        {
+          "name": "BUDDY",
+          "status": "INACTIVE",
+          "category": "Onboarding",
+          "type": "PORTFOLIO",
+          "evaluator": "CABAÑAS MARIA IXCHEL"
+        }
+      ]
+    },
+    {
+      "name": "GUTIERREZ DE ANDA FELIPE DE JESUS",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2026-03-02",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "Data Eng - SQL / ETL",
+      "email": "FGUTIERREZDEANDA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "AI&DATA AMBASSADOR CHAMPION",
+          "status": "INACTIVE",
+          "category": "",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        }
+      ]
+    },
+    {
+      "name": "FLORES AGUILAR LUIS ALBERTO",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2021-11-29",
+      "mol": "Miguel Angel Martinez",
+      "molGroup": "Data Management",
+      "tgl": "Elías Hernández",
+      "talentGroup": "Data Eng - SQL / ETL",
+      "email": "LUISALFLORES@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": []
+    },
+    {
+      "name": "GONZALEZ QUIROGA VICTOR GERARDO",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2023-07-03",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "VGONZALEZQUIROGA@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": []
+    },
+    {
+      "name": "PERRUSQUIA LEDESMA ABIGAIL",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "ANALISTA",
+      "hireDate": "2025-09-22",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Somnath Deshmukh",
+      "talentGroup": "Cloud | Azure & Databrics",
+      "email": "APERRUSQUIALEDESMA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "PEOPLE AND CULTURE COORDINATOR",
+          "status": "INACTIVE",
+          "category": "P&C",
+          "type": "OFFERING",
+          "evaluator": "CARREON, DANIELA"
+        },
+        {
+          "name": "KNOWLEDGE COORDINATOR - DATA STUDIO",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "CARREON, DANIELA"
+        }
+      ]
+    },
+    {
+      "name": "FUENTES GARCIA CARLOS",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2021-05-17",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Jorge Aguilera",
+      "talentGroup": "",
+      "email": "CAFUENTESGARCIA@DELOITTE.COM",
+      "location": "HIDALGO",
+      "roles": [
+        {
+          "name": "BUDDY CHAMPION - RPA / Cloud & BigData / OAC",
+          "status": "INACTIVE",
+          "category": "Onboarding",
+          "type": "PORTFOLIO",
+          "evaluator": "CABAÑAS MARIA IXCHEL"
+        },
+        {
+          "name": "BUDDY",
+          "status": "INACTIVE",
+          "category": "Onboarding",
+          "type": "PORTFOLIO",
+          "evaluator": "CABAÑAS MARIA IXCHEL"
+        }
+      ]
+    },
+    {
+      "name": "PEREZ BAUMGARTEN RODAN",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2022-07-04",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "",
+      "email": "RPEREZBAUMGARTEN@DELOITTE.COM",
+      "location": "AGUASCALIENTES",
+      "roles": [
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "HERNANDEZ, GUILLERMO"
+        }
+      ]
+    },
+    {
+      "name": "GONZALEZ VARGUEZ JUAN JOSE",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2023-08-14",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "JGONZALEZVARGUEZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": []
+    },
+    {
+      "name": "PAREEK NISHANK",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "GERENTE",
+      "hireDate": "2025-03-03",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Somnath Deshmukh",
+      "talentGroup": "Cloud | Azure & Databrics",
+      "email": "NISPAREEK@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "KNOWLEDGE LEADER CLOUD ANALYTICS - DATABRICKS",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "DESHMUKH, SOMNATH"
+        },
+        {
+          "name": "Knowledge Leader - GCP",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "Offering",
+          "evaluator": "VELAZCO, IVAN"
+        }
+      ]
+    },
+    {
+      "name": "PACHECO SANCHEZ JAVIER ADOLFO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2024-03-11",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "",
+      "email": "JPACHECOSANCHEZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "HYBRID MODEL COORDINATOR",
+          "status": "ACTIVE",
+          "category": "Hybrid Model",
+          "type": "OFFERING",
+          "evaluator": "PIÑA, ALEJANDRA"
+        },
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "SANCHEZ, OMAR"
+        }
+      ]
+    },
+    {
+      "name": "GARCIA OSNAYA CESAR",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2022-11-07",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "CGARCIAOSNAYA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": []
+    },
+    {
+      "name": "GUERRA VALDIVIA DANIEL",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2022-09-05",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "DGUERRAVALDIVIA@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "LOCATION CHAMPION - CD/EDO MEXICO",
+          "status": "INACTIVE",
+          "category": "Hybrid Model",
+          "type": "PORTFOLIO",
+          "evaluator": "ESQUIVEL, PAMELA"
+        },
+        {
+          "name": "TRAINEES AI ACADEMY MENTOR",
+          "status": "INACTIVE",
+          "category": "Other",
+          "type": "US",
+          "evaluator": "US"
+        },
+        {
+          "name": "PERSONAL/INDIVIDUAL TRAINING AND/OR MAINTENANCE FOR CERTIFICATIONS AND MARKET RELEVANT SKILL DEVELOPMENT",
+          "status": "",
+          "category": "",
+          "type": "",
+          "evaluator": "MARTINEZ, LUIS"
+        }
+      ]
+    },
+    {
+      "name": "GUERRERO CASTRO OTONIEL",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2023-08-14",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "OGUERREROCASTRO@DELOITTE.COM",
+      "location": "COAHUILA",
+      "roles": []
+    },
+    {
+      "name": "ORTEGA VAZQUEZ ANGEL RUBEN",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "ANALISTA",
+      "hireDate": "2021-10-25",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "Data Viz & Management",
+      "email": "ANORTEGAVAZQUEZ@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "PEOPLE AND EXPERIENCE CHAMPION",
+          "status": "ACTIVE",
+          "category": "P&C",
+          "type": "OFFERING",
+          "evaluator": "CABANAS, MARIA IX-CHEL"
+        },
+        {
+          "name": "TMT ADMX ALPHABET REPORTING",
+          "status": "ACTIVE",
+          "category": "",
+          "type": "ADMX",
+          "evaluator": "MARTINEZ, ADORACION"
+        },
+        {
+          "name": "KEI CHAMPION",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "COGLIEVINA, DIEGO"
+        }
+      ]
+    },
+    {
+      "name": "GARDUÑO HORNEFFER DANIELA",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2024-01-08",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "DGARDUNOHORNEFFER@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "WELLNESS COORDINATOR",
+          "status": "INACTIVE",
+          "category": "Wellness",
+          "type": "PORTFOLIO",
+          "evaluator": "GONZALEZ RAMIREZ CRISTIAN"
+        }
+      ]
+    },
+    {
+      "name": "OROPEZA NAVA FRANCISCO JESUS",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2026-02-16",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "Oracle Analytics",
+      "email": "FOROPEZANAVA@DELOITTE.COM",
+      "location": "MORELOS",
+      "roles": [
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "SANCHEZ, OMAR"
+        }
+      ]
+    },
+    {
+      "name": "GONZALEZ GARCÍA JESÚS ISRAEL",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2023-06-04",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "JESUSIGONZALEZ@DELOITTE.COM",
+      "location": "PUEBLA",
+      "roles": [
+        {
+          "name": "KNOWLEDGE COORDINATOR - PYSPARK",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "MARTINEZ, LUIS"
+        }
+      ]
+    },
+    {
+      "name": "GHOSH SAYAN",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2025-06-02",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Somnath Deshmukh",
+      "talentGroup": "Cloud | Azure & Databrics",
+      "email": "SGHOSH14@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": []
+    },
+    {
+      "name": "GUZMAN MARTINEZ HANS OLIVER",
+      "status": "Inactive",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2022-01-24",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "HGUZMAN@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "MONITORING LEADER - ORACLE ANALYTICS",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "SANCHEZ, OMAR"
+        }
+      ]
+    },
+    {
+      "name": "NAVARRETE PEREZ ENRIQUE",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2021-08-09",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "",
+      "email": "ENNAVARRETE@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "HERNANDEZ GUILLERMO"
+        }
+      ]
+    },
+    {
+      "name": "GONZALEZ GONZALEZ EDUARDO JUVENTINO",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-08-12",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Elías Hernández",
+      "talentGroup": "",
+      "email": "EGONZALEZGONZALEZ@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": []
+    },
+    {
+      "name": "GONZALEZ LUNA AQUILES",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2026-05-04",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Somnath Deshmukh",
+      "talentGroup": "Cloud | Azure & Databrics",
+      "email": "AGONZALEZLUNA@DELOITTE.COM",
+      "location": "Nuevo Leon",
+      "roles": []
+    },
+    {
+      "name": "HERNANDEZ ESTRADA RODOLFO",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2022-05-16",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "RHERNANDEZESTRADA@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": []
+    },
+    {
+      "name": "GONZALEZ MONTANO JESUS",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2022-02-21",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "",
+      "email": "JGONZALEZMONTANO@DELOITTE.COM",
+      "location": "MONTERREY",
+      "roles": [
+        {
+          "name": "SQL Initiative Coordinator",
+          "status": "INACTIVE",
+          "category": "L&D",
+          "type": "Offering",
+          "evaluator": "X SHASHI RANJAN"
+        }
+      ]
+    },
+    {
+      "name": "NAKID GIL CARLOS",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2021-05-17",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "",
+      "email": "CANAKIDGIL@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "G&D OPERATE",
+          "status": "ACTIVE",
+          "category": "L&D",
+          "type": "PORTFOLIO",
+          "evaluator": "RAMIREZ, JULIO"
+        }
+      ]
+    },
+    {
+      "name": "HERNANDEZ MARTINEZ ROBERT",
+      "status": "Inactive",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2021-09-20",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "ROBERHERNANDEZ@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "MONITORING LEADER - CLOUD",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "MARTINEZ, LUIS"
+        }
+      ]
+    },
+    {
+      "name": "MUNOZ SANCHEZ OSCAR",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2023-07-31",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Somnath Deshmukh",
+      "talentGroup": "",
+      "email": "OMUNOZSANCHEZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "HYBRID MODEL COORDINATOR",
+          "status": "INACTIVE",
+          "category": "Hybrid Model",
+          "type": "PORTFOLIO",
+          "evaluator": "PEREZ, OMAR"
+        },
+        {
+          "name": "HYBRID MODEL CHAMPION",
+          "status": "ACTIVE",
+          "category": "Hybrid Model",
+          "type": "PORTFOLIO",
+          "evaluator": "PIÑA, ALEJANDRA"
+        }
+      ]
+    },
+    {
+      "name": "MORENO MARTÍNEZ MARIANA",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "ANALISTA",
+      "hireDate": "2026-06-29",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "",
+      "email": "MMORENOMARTINEZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "PEOPLE AND EXPERIENCE COORDINATOR",
+          "status": "ACTIVE",
+          "category": "P&C",
+          "type": "OFFERING",
+          "evaluator": "CABAÑAS MARIA IXCHEL"
+        }
+      ]
+    },
+    {
+      "name": "MORENO ALMIRUDIS SERGIO ARTURO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2022-05-16",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "AI & Data Science",
+      "email": "SMORENOALMIRUDIS@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "WELLNESS COORDINATOR",
+          "status": "INACTIVE",
+          "category": "Wellness",
+          "type": "PORTFOLIO",
+          "evaluator": "BARRADAS, DAVID"
+        },
+        {
+          "name": "PROJECTS COORDINATOR - GCP",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "MARTINEZ, EDGARDO"
+        }
+      ]
+    },
+    {
+      "name": "JAIMES AVILA NOE",
+      "status": "Inactive",
+      "hasRole": "YES",
+      "sap": "ANALISTA",
+      "hireDate": "2024-03-25",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "NJAIMESAVILA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "PEOPLE & CULTURE COORDINATOR",
+          "status": "ACTIVE",
+          "category": "P&C",
+          "type": "PORTFOLIO",
+          "evaluator": "CARREON, DANIELA"
+        }
+      ]
+    },
+    {
+      "name": "GAMA CAMPOS RAFAEL",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2024-11-11",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "RGAMACAMPOS@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": []
+    },
+    {
+      "name": "MORALES SANTAMARIA PAOLA JACQUELINE",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "ANALISTA",
+      "hireDate": "2024-07-01",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Jorge Aguilera",
+      "talentGroup": "",
+      "email": "PMORALESSANTAMARI@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "TMT REPORTING ANALYST",
+          "status": "ACTIVE",
+          "category": "Other",
+          "type": "ADMX",
+          "evaluator": "VELAZCO, RODOLFO"
+        },
+        {
+          "name": "PEOPLE AND EXPERIENCE COORDINATOR",
+          "status": "ACTIVE",
+          "category": "P&C",
+          "type": "OFFERING",
+          "evaluator": "CABAÑAS, IX-CHEL"
+        }
+      ]
+    },
+    {
+      "name": "LAGUNES NAVA MARIO",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2022-06-20",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "MLAGUNESNAVA@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "LOCATION COORDINATOR - CD/EDO MEXICO",
+          "status": "INACTIVE",
+          "category": "",
+          "type": "PORTFOLIO",
+          "evaluator": "GUERRA, DANIEL"
+        }
+      ]
+    },
+    {
+      "name": "LEIVA PÉREZ RETANA JUAN CARLOS",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2022-03-28",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "JLEIVAPEREZRETANA@DELOITTE.COM",
+      "location": "",
+      "roles": []
+    },
+    {
+      "name": "GUTIERREZ SILVA MARIA PAULA",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2024-07-01",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "MGUTIERREZSILVA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "LEARNING AND DEVELOPMENT COORDINATOR",
+          "status": "INACTIVE",
+          "category": "L&D",
+          "type": "PORTFOLIO",
+          "evaluator": "JIMENEZ ZENDEJAS, ANAHI"
+        }
+      ]
+    },
+    {
+      "name": "GUNDARAPU LAKSHMAN",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2025-06-23",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Ricardo Haro",
+      "talentGroup": "Data Eng - ETL IICS",
+      "email": "GULAKSHMAN@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": []
+    },
+    {
+      "name": "LUNA MEDINA RUBEN ADIEL",
+      "status": "Inactive",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2022-05-16",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "RLUNAMEDINA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "CONTRIBUTION ROLES COORDINATOR",
+          "status": "ACTIVE",
+          "category": "Operations",
+          "type": "PORTFOLIO",
+          "evaluator": "ESQUIVEL, PAMELA"
+        },
+        {
+          "name": "PROJECTS MONITORING - IMPLEMENT",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "MARTINEZ, MIGUEL ANGEL"
+        },
+        {
+          "name": "AERA Developer",
+          "status": "INACTIVE",
+          "category": "Other",
+          "type": "US",
+          "evaluator": "CHOUDHURY, NEELAY"
+        }
+      ]
+    },
+    {
+      "name": "MONTES VALENCIA RUTH CITLALI",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2022-11-02",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "",
+      "email": "RMONTESVALENCIA@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "BUDDY",
+          "status": "ACTIVE",
+          "category": "",
+          "type": "ADMX",
+          "evaluator": ""
+        },
+        {
+          "name": "LOCATION COORDINATOR - CD/EDO MEXICO",
+          "status": "INACTIVE",
+          "category": "Hybrid Model",
+          "type": "PORTFOLIO",
+          "evaluator": "GUERRA, DANIEL"
+        },
+        {
+          "name": "LOCATION CHAMPION - CD/EDO MEXICO",
+          "status": "INACTIVE",
+          "category": "Hybrid Model",
+          "type": "PORTFOLIO",
+          "evaluator": "ESQUIVEL, PAMELA"
+        }
+      ]
+    },
+    {
+      "name": "MONTERO ZAPATA JUDY ESPERANZA",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2021-10-25",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Jorge Aguilera",
+      "talentGroup": "Data Viz & Management",
+      "email": "JUDYMONTERO@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "FINANCE LEADER",
+          "status": "ACTIVE",
+          "category": "Operations",
+          "type": "OFFERING",
+          "evaluator": "GARCIA, ANAID"
+        }
+      ]
+    },
+    {
+      "name": "GUZMAN GALEAZZI ERICK VLADIMIR",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2023-01-02",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Ricardo Haro",
+      "talentGroup": "",
+      "email": "EGUZMANGALEAZZI@DELOITTE.COM",
+      "location": "MICHOACAN",
+      "roles": []
+    },
+    {
+      "name": "MARTINEZ RODRIGUEZ MARTIN RODRIGO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-09-23",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "Data Eng - SQL / ETL",
+      "email": "MMARTINEZRODRIGUEZ@DELOITTE.COM",
+      "location": "SONORA",
+      "roles": [
+        {
+          "name": "PROJECTS COORDINATOR - DATABRICKS",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "Offering",
+          "evaluator": "MARTINEZ, LUIS"
+        }
+      ]
+    },
+    {
+      "name": "MARTINEZ BURGOS ARTURO IVAN",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2021-11-29",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "ARTURMARTINEZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": []
+    },
+    {
+      "name": "MARTINEZ CASILLAS EMMANUEL ALEJANDRO",
+      "status": "Inactive",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2021-06-14",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "EMMMARTINEZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "PROJECTS MONITORING - ORACLE ANALYTICS",
+          "status": "INACTIVE",
+          "category": "",
+          "type": "PORTFOLIO",
+          "evaluator": "BONILLA, FERNANDO"
+        },
+        {
+          "name": "DAO",
+          "status": "ACTIVE",
+          "category": "",
+          "type": "US",
+          "evaluator": "BRIJWELL MACHADO"
+        },
+        {
+          "name": "Multicloud",
+          "status": "INACTIVE",
+          "category": "",
+          "type": "US",
+          "evaluator": "DEAN, MIKE"
+        }
+      ]
+    },
+    {
+      "name": "MARTINEZ MARTINEZ ELEAZAR",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2025-02-24",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "",
+      "email": "EMARTINEZMARTINEZ@DELOITTE.COM",
+      "location": "NUEVO LEON",
+      "roles": [
+        {
+          "name": "KNOWLEDGE LEADER PAI - CAI",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "GRIMALDO, DANIEL"
+        },
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "MARTINEZ, EDGARDO"
+        }
+      ]
+    },
+    {
+      "name": "HERNANDEZ CRUZ ESTELA YADIRA",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2026-03-02",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "Cloud | AWS/GCP",
+      "email": "YHERNANDEZCRUZ@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": []
+    },
+    {
+      "name": "MARTINEZ LUNA EDGARDO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "GERENTE",
+      "hireDate": "2021-03-16",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "",
+      "email": "EDGMARTINEZ@DELOITTE.COM",
+      "location": "SAN LUIS POTOSI",
+      "roles": [
+        {
+          "name": "BUDDY",
+          "status": "INACTIVE",
+          "category": "Onboarding",
+          "type": "OFFERING",
+          "evaluator": "CABAÑAS MARIA IXCHEL"
+        },
+        {
+          "name": "TECH GROUP LEADER - GCP",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        },
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        }
+      ]
+    },
+    {
+      "name": "MARTINEZ HERNANDEZ YAIR",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-06-03",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Ricardo Haro",
+      "talentGroup": "",
+      "email": "YMARTINEZHERNANDE@DELOITTE.COM",
+      "location": "NUEVO LEON",
+      "roles": [
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "RAMIREZ, RICARDO"
+        }
+      ]
+    },
+    {
+      "name": "HERNANDEZ MARTINEZ RAFAEL",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2025-01-13",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Ricardo Haro",
+      "talentGroup": "Cloud | AWS/GCP",
+      "email": "RAHERNANDEZMARTINEZ@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": [
+        {
+          "name": "ON-BOARDING COORDINATOR",
+          "status": "INACTIVE",
+          "category": "Onboarding",
+          "type": "OFFERING",
+          "evaluator": "FLORES, DAMARIS"
+        }
+      ]
+    },
+    {
+      "name": "MARTINEZ FLORES FRIDA",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2022-11-14",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "",
+      "email": "FMARTINEZFLORES@DELOITTE.COM",
+      "location": "GUANAJUATO",
+      "roles": [
+        {
+          "name": "DAO",
+          "status": "INACTIVE",
+          "category": "Other",
+          "type": "US",
+          "evaluator": "Brijwell Machado"
+        },
+        {
+          "name": "PROJECTS COORDINATOR - ORACLE",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "SANCHEZ, OMAR"
+        }
+      ]
+    },
+    {
+      "name": "MARTINEZ ESPINOSA LUIS EDUARDO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "GERENTE",
+      "hireDate": "2022-06-13",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Somnath Deshmukh",
+      "talentGroup": "",
+      "email": "LMARTINEZESPINOSA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "MARKETING OFFERING LEADER - AI & INSIGHTS",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "VELAZCO, IVAN"
+        },
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "VELAZCO, IVAN"
+        }
+      ]
+    },
+    {
+      "name": "MARTIN GUZMAN CAROLINA",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "ANALISTA",
+      "hireDate": "2025-09-22",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Jorge Aguilera",
+      "talentGroup": "Cloud | Azure & Databrics",
+      "email": "CMARTINGUZMAN@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "PEOPLE AND EXPERIENCE COORDINATOR",
+          "status": "ACTIVE",
+          "category": "P&C",
+          "type": "OFFERING",
+          "evaluator": "CABANAS, MARIA IX-CHEL"
+        }
+      ]
+    },
+    {
+      "name": "MALAGON SANCHEZ ARACELI PAOLA",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2023-07-31",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Shashi Ranjan",
+      "talentGroup": "",
+      "email": "AMALAGONSANCHEZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "PEOPLE AND CULTURE COORDINATOR",
+          "status": "INACTIVE",
+          "category": "P&C",
+          "type": "ADMX/PORTFOLIO",
+          "evaluator": "CARREON, DANIELA"
+        },
+        {
+          "name": "KEI COORDINATOR",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "JIMENEZ, ANAHI"
+        }
+      ]
+    },
+    {
+      "name": "MACIAS ALCIBAR ALBERTO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2021-10-18",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Ricardo Haro",
+      "talentGroup": "",
+      "email": "ALBEMACIAS@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "TALENT COORDINATOR - SNOWFLAKE",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "HERNANDEZ, ELIAS"
+        }
+      ]
+    },
+    {
+      "name": "LUCAS DOPHE CAROLINA",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "ANALISTA",
+      "hireDate": "2025-06-30",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Jorge Aguilera",
+      "talentGroup": "AI & Data Science",
+      "email": "CLUCASDOPHE@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "INTERACTION CHAMPION",
+          "status": "ACTIVE",
+          "category": "Operations",
+          "type": "PORTFOLIO",
+          "evaluator": "CABAÑAS, IX-CHEL"
+        }
+      ]
+    },
+    {
+      "name": "LOPEZ IZAZAGA GAMARIEL",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2021-05-17",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Somnath Deshmukh",
+      "talentGroup": "Data Eng - ETL IICS",
+      "email": "GALOPEZIZAZAGA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "BUSINESS DATA - COORDINATOR",
+          "status": "ACTIVE",
+          "category": "Operations",
+          "type": "PORTFOLIO",
+          "evaluator": "PIÑA, MARCO"
+        },
+        {
+          "name": "BUDDY CHAMPION - Data Visualization / Operate / Implement",
+          "status": "INACTIVE",
+          "category": "Onboarding",
+          "type": "OFFERING",
+          "evaluator": "CABAÑAS MARIA IXCHEL"
+        }
+      ]
+    },
+    {
+      "name": "LAKKAVARAM SAI CHANDAN",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2025-06-23",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Ricardo Haro",
+      "talentGroup": "Cloud | AWS/GCP",
+      "email": "LSAICHANDAN@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": []
+    },
+    {
+      "name": "LOPEZ ALONSO PABLO EDUARDO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2022-08-08",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Ricardo Haro",
+      "talentGroup": "",
+      "email": "PLOPEZALONSO@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "KNOWLEDGE LEADER CONVERSATIONAL AI - DESIGN",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "VELAZCO, RODOLFO"
+        },
+        {
+          "name": "PX AND HYBRID MODEL COORDINATOR - CD/EDO MEXICO",
+          "status": "ACTIVE",
+          "category": "Hybrid Model",
+          "type": "PORTFOLIO",
+          "evaluator": "VELAZCO, IVAN"
+        }
+      ]
+    },
+    {
+      "name": "LOPEZ ACEVEDO OSCAR",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2021-11-22",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "AI & Data Science",
+      "email": "OSLOPEZACEVEDO@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "GenAI Campaign Coordinator",
+          "status": "INACTIVE",
+          "category": "L&D",
+          "type": "PORTFOLIO",
+          "evaluator": "MARTINEZ, LUIS"
+        },
+        {
+          "name": "CONTRIBUTION ROLES COORDINATOR",
+          "status": "ACTIVE",
+          "category": "Operations",
+          "type": "OFFERING",
+          "evaluator": "JIMENEZ, ANAHI"
+        }
+      ]
+    },
+    {
+      "name": "JUÁREZ GARCÍA EDUARDO SALVADOR",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2022-05-16",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "Data Viz & Management",
+      "email": "EJUAREZGARCIA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "PEOPLE AND CULTURE COORDINATOR",
+          "status": "INACTIVE",
+          "category": "P&C",
+          "type": "ADMX/PORTFOLIO",
+          "evaluator": "CARREON, DANIELA"
+        },
+        {
+          "name": "DAO Developer",
+          "status": "ACTIVE",
+          "category": "Other",
+          "type": "US",
+          "evaluator": "MACHADO, BRIJWELL"
+        },
+        {
+          "name": "LSHC",
+          "status": "ACTIVE",
+          "category": "",
+          "type": "ADMX",
+          "evaluator": "TOXQUI, DAVID"
+        }
+      ]
+    },
+    {
+      "name": "NATAMPALLI SAIRAM",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "GERENTE",
+      "hireDate": "12/19/202",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "SNATAMPALLI@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "DELIVERY POOL CHAMPION",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "ESQUIVEL, PAMELA"
+        },
+        {
+          "name": "MONITORING LEADER - RPA",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "HERNANDEZ GUILLERMO"
+        }
+      ]
+    },
+    {
+      "name": "JIMENEZ ZENDEJAS ANAHI",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2020-12-21",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "",
+      "email": "ANAHJIMENEZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "LEARNING AND DEVELOPMENT CHAMPION",
+          "status": "INACTIVE",
+          "category": "L&D",
+          "type": "ADMX/OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        },
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "MARTINEZ, LUIS"
+        },
+        {
+          "name": "CAPABILITY AND SKILL LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        }
+      ]
+    },
+    {
+      "name": "NAVGHARE AKASH PRASHANT",
+      "status": "Inactive",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2023-05-29",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "ANAVGHARE@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "MONITORING LEADER - OPERATE",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "RAMIREZ, JULIO"
+        }
+      ]
+    },
+    {
+      "name": "ORTEGA MARTINEZ CESAR JOSE",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-02-26",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "CORTEGAMARTINEZ@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": []
+    },
+    {
+      "name": "JIMENEZ SORIANO EMMANUEL",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "ANALISTA",
+      "hireDate": "2025-09-22",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Ricardo Haro",
+      "talentGroup": "Cloud | AWS/GCP",
+      "email": "EJIMENEZSORIANO@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "INTERACTION COORDINATOR",
+          "status": "ACTIVE",
+          "category": "Operations",
+          "type": "OFFERING",
+          "evaluator": "CABAÑAS, IX-CHEL"
+        }
+      ]
+    },
+    {
+      "name": "PACHECO CAMACHO IVAN ISRAEL",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2022-05-16",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "IPACHECOCAMACHO@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": []
+    },
+    {
+      "name": "MARTINEZ HIDALGO MIGUEL ANGEL",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "GERENTE",
+      "hireDate": "2021-02-02",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "MIGUELMARTINEZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "MARKETING OFFERING LEADER - DATA MODERNIZATION",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "VELAZCO, IVAN"
+        },
+        {
+          "name": "MONITORING LEADER - IMPLEMENT",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "ESQUIVEL, PAMELA"
+        }
+      ]
+    },
+    {
+      "name": "INCLAN LAUREANO EVIAN JOSE ALEXIS",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2022-09-19",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Elías Hernández",
+      "talentGroup": "",
+      "email": "EINCLANLAUREANO@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "TALENT COORDINATOR - AWS",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "HARO, RICARDO"
+        }
+      ]
+    },
+    {
+      "name": "PALAZUELOS LAGARDE FERNANDO",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2024-05-20",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "FPALAZUELOSLAGARD@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "KNOWLEDGE COORDINATOR - AWS",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "RAMIREZ, RICARDO"
+        }
+      ]
+    },
+    {
+      "name": "MARQUEZ MONTIEL AXEL ARTURO",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2022-05-16",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "AMARQUEZMONTIEL@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "PEOPLE AND CULTURE COORDINATOR",
+          "status": "INACTIVE",
+          "category": "P&C",
+          "type": "ADMX/PORTFOLIO",
+          "evaluator": "CARREON, DANIELA"
+        },
+        {
+          "name": "PEOPLE AND CULTURE LEADER",
+          "status": "INACTIVE",
+          "category": "P&C",
+          "type": "Offering/ADMX",
+          "evaluator": "MARTINEZ, MIGUEL ANGEL"
+        }
+      ]
+    },
+    {
+      "name": "PARRA SAN JUAN OSCAR JORDAN",
+      "status": "Inactive",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "30/2/2023",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "OPARRASANJUAN@DELOITTE.COM",
+      "location": "AGUASCALIENTES",
+      "roles": [
+        {
+          "name": "D.TRAINEES TRAINER - SUPPORT AWS/AZURE",
+          "status": "INACTIVE",
+          "category": "Operations",
+          "type": "PORTFOLIO",
+          "evaluator": "MARTINEZ, LUIS"
+        },
+        {
+          "name": "BUDDY",
+          "status": "ACTIVE",
+          "category": "Onboarding",
+          "type": "PORTFOLIO",
+          "evaluator": "CABAÑAS MARIA IXCHEL"
+        }
+      ]
+    },
+    {
+      "name": "PATYAL ABHIMANYU",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "GERENTE",
+      "hireDate": "2023-12-18",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "ABPATYAL@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": [
+        {
+          "name": "MONITORING LEADER - OPERATE",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "RAMIREZ, JULIO"
+        }
+      ]
+    },
+    {
+      "name": "IGLESIAS CORTES HUGO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2022-10-24",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "",
+      "email": "HIGLESIASCORTES@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "MARTINEZ, LUIS"
+        }
+      ]
+    },
+    {
+      "name": "MARTINEZ ACEVEDO HUGO HUMBERTO",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2024-08-26",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Jorge Aguilera",
+      "talentGroup": "",
+      "email": "HMARTINEZACEVEDO@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": []
+    },
+    {
+      "name": "PEREZ HERNANDEZ DANIEL",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2022-11-14",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "DPEREZHERNANDEZ@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "ON-BOARDING COORDINATOR",
+          "status": "INACTIVE",
+          "category": "Onboarding",
+          "type": "PORTFOLIO",
+          "evaluator": "FLORES, DAMARIS"
+        }
+      ]
+    },
+    {
+      "name": "MONTALVAN GUTIERREZ YUNUEN AMEYALLI",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2024-05-20",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "YMONTALVANGUTIERR@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": []
+    },
+    {
+      "name": "PETERSEN O FARRILL ERIKA",
+      "status": "Inactive",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2024-01-15",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "EPETERSENOFARRILL@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": [
+        {
+          "name": "P&C AND WELLNESS COORDINATOR",
+          "status": "ACTIVE",
+          "category": "Hybrid Model",
+          "type": "PORTFOLIO",
+          "evaluator": "ESQUIVEL, PAMELA"
+        }
+      ]
+    },
+    {
+      "name": "HIMANSHU KUMAR",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2026-01-19",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Jorge Aguilera",
+      "talentGroup": "Data Viz & Management",
+      "email": "HIMANSKUMAR@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "TALENT COORDINATOR - DATABRICKS",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "Offering",
+          "evaluator": "Deshmukh, Somnath"
+        }
+      ]
+    },
+    {
+      "name": "HERNANDEZ ORTEGA GUILLERMO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "GERENTE",
+      "hireDate": "2021-11-01",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "",
+      "email": "GUHERNANDEZORTEGA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "MARKETING OFFERING LEADER - DATA OPS",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "VELAZCO, IVAN"
+        },
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "VELAZCO, IVAN"
+        },
+        {
+          "name": "CARDINAL ACCOUNT CHAMPION",
+          "status": "ACTIVE",
+          "category": "Other",
+          "type": "ADMX",
+          "evaluator": "GURU MISHRA"
+        }
+      ]
+    },
+    {
+      "name": "MARTINEZ GUTIERREZ SILVIA JANET",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2024-07-15",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Jorge Aguilera",
+      "talentGroup": "",
+      "email": "SMARTINEZGUTIERREZ@DELOITTE.COM",
+      "location": "SAN LUIS POTOSI",
+      "roles": []
+    },
+    {
+      "name": "HERNANDEZ JARAMILLO ALEJANDRA",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2021-10-18",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Jorge Aguilera",
+      "talentGroup": "",
+      "email": "ALEJHERNANDEZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "GROWTH AND DEVELOPMENT - CHAMPION",
+          "status": "ACTIVE",
+          "category": "L&D",
+          "type": "ADMX/PORTFOLIO",
+          "evaluator": "JIMENEZ ZENDEJAS, ANAHI"
+        }
+      ]
+    },
+    {
+      "name": "HERNANDEZ DIEZ CANSECO VICTOR MANUEL",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "GERENTE",
+      "hireDate": "2022-01-17",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "",
+      "email": "VIHERNANDEZ@DELOITTE.COM",
+      "location": "CHIHUAHUA",
+      "roles": [
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "SANCHEZ, OMAR"
+        },
+        {
+          "name": "KNOWLEDGE LEADER - ORACLE FAW",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        }
+      ]
+    },
+    {
+      "name": "GUTIERREZ MEDINA JESUS DAVID",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-05-06",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "JGUTIERREZMEDINA@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": []
+    },
+    {
+      "name": "RAMIREZ RAMIREZ LUIS MANUEL",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2022-11-07",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "LRAMIREZRAMIREZ@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": []
+    },
+    {
+      "name": "HERNANDEZ CASAS ELIAS",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2023-12-11",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Elías Hernández",
+      "talentGroup": "",
+      "email": "EHERNANDEZCASAS@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": [
+        {
+          "name": "MONITORING LEADER - DATA VISUALIZATION",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, RODOLFO"
+        },
+        {
+          "name": "ADMX ANALYST COUNCIL - CONNECT GDL",
+          "status": "ACTIVE",
+          "category": "Other",
+          "type": "ADMX",
+          "evaluator": "SUAREZ, HUMBERTO"
+        },
+        {
+          "name": "TALENT EXPERIENCE - IMMERSION TEAM GDL",
+          "status": "ACTIVE",
+          "category": "Other",
+          "type": "ADMX",
+          "evaluator": "HERNANDEZ ANGELES, SUSANA"
+        },
+        {
+          "name": "TECH GROUP LEADER - SNOWFLAKE",
+          "status": "ACTIVE",
+          "category": "",
+          "type": "OFFERING",
+          "evaluator": "RAMIREZ, JULIO"
+        }
+      ]
+    },
+    {
+      "name": "MARTINEZ MEDINA BERNARDO MISAEL",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2024-12-16",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Somnath Deshmukh",
+      "talentGroup": "",
+      "email": "BMARTINEZMEDINA@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": []
+    },
+    {
+      "name": "HERNANDEZ ALVARADO TAMARA",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2021-11-29",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Jorge Aguilera",
+      "talentGroup": "",
+      "email": "TAMARHERNANDEZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "TALENT COORDINATOR - AZURE",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "AGUILERA, JORGE"
+        }
+      ]
+    },
+    {
+      "name": "RAMOS JUAREZ ALAN PAUL",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-09-17",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "ARAMOSJUAREZ@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": []
+    },
+    {
+      "name": "MENDEZ ORTIZ ALEJANDRO",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2025-06-23",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Jorge Aguilera",
+      "talentGroup": "Data Viz & Management",
+      "email": "AMENDEZORTIZ@DELOITTE.COM",
+      "location": "NUEVO LEON",
+      "roles": []
+    },
+    {
+      "name": "GUTIERREZ JUAREZ ARTURO DAVID",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-09-30",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Shashi Ranjan",
+      "talentGroup": "Data Eng - ETL IICS",
+      "email": "AGUTIERREZJUAREZ@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "PX AND HYBRID MODEL COORDINATOR - CD/EDO MEXICO",
+          "status": "ACTIVE",
+          "category": "Hybrid Model",
+          "type": "PORTFOLIO",
+          "evaluator": "VELAZCO, RODOLFO"
+        }
+      ]
+    },
+    {
+      "name": "RAZO RUIZ JUAN CARLOS",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-11-04",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "JRAZORUIZ@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": []
+    },
+    {
+      "name": "GUPTA KAMLESH",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-09-17",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Ricardo Haro",
+      "talentGroup": "Data Eng - ETL IICS",
+      "email": "KAMLGUPTA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "KNOWLEDGE LEADER - CLOUD ANALYTICS PYTHON",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "Offering",
+          "evaluator": "GRIMALDO, DANIEL"
+        },
+        {
+          "name": "MONITORING LEADER - LINCOLN",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "RAMIREZ, JULIO"
+        }
+      ]
+    },
+    {
+      "name": "GRIMALDO GARCIA JOSE DANIEL",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "GERENTE",
+      "hireDate": "2021-11-16",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "",
+      "email": "JOSGRIMALDO@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        },
+        {
+          "name": "KNOWLEDGE LEADER - Automation Anywhere",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "HERNANDEZ, GUILLERMO"
+        },
+        {
+          "name": "MANAGER - AI / CAI",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        }
+      ]
+    },
+    {
+      "name": "REYES RIOS GRISELL",
+      "status": "Inactive",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-03-19",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "GREYESRIOS@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "MONITORING LEADER - CLOUD",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "MARTINEZ, LUIS"
+        }
+      ]
+    },
+    {
+      "name": "GRANADOS ORTIZ JORGE",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2024-01-22",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Shashi Ranjan",
+      "talentGroup": "",
+      "email": "JGRANADOSORTIZ@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": [
+        {
+          "name": "OPERATE DATA QUALITY COORDINATOR",
+          "status": "ACTIVE",
+          "category": "L&D",
+          "type": "PORTFOLIO",
+          "evaluator": "RAMIREZ, JULIO"
+        }
+      ]
+    },
+    {
+      "name": "GOVINDASAMY RAJAGOPALAN SHRIRAM BALAJI",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2025-03-03",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Somnath Deshmukh",
+      "talentGroup": "Cloud | Azure & Databrics",
+      "email": "SHRGR@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "KNOWLEDGE COORDINATOR CLOUD ANALYTICS - PYTHON & DATABRICKS",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "Offering",
+          "evaluator": "PAREEK NISHANK"
+        },
+        {
+          "name": "Knowledge Leader - Databricks",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "Offering",
+          "evaluator": "Deshmukh, Somnath"
+        }
+      ]
+    },
+    {
+      "name": "MORENO SALGADO ADRIANA PAOLA",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2026-03-30",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "AI & Data Science",
+      "email": "AMORENOSALGADO@DELOITTE.COM",
+      "location": "Queretaro",
+      "roles": []
+    },
+    {
+      "name": "GONZALEZ VALDEZ MARIO ALBERTO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2022-02-21",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "Data Viz & Management",
+      "email": "MGONZALEZVALDEZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "CONTRIBUTION ROLES COORDINATOR",
+          "status": "ACTIVE",
+          "category": "Operations",
+          "type": "PORTFOLIO",
+          "evaluator": "JIMENEZ, ANAHI"
+        },
+        {
+          "name": "DAO Developer",
+          "status": "ACTIVE",
+          "category": "Other",
+          "type": "US",
+          "evaluator": "MACHADO, BRIJWELL"
+        }
+      ]
+    },
+    {
+      "name": "ROA ZARATE ANGEL",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-05-06",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "AROAZARATE@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": []
+    },
+    {
+      "name": "GONZALEZ RAMIREZ CRISTIAN",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2023-07-17",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "AI & Data Science",
+      "email": "CGONZALEZRAMIREZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "WELLNESS CHAMPION",
+          "status": "INACTIVE",
+          "category": "Wellness",
+          "type": "PORTFOLIO",
+          "evaluator": "Martinez, Miguel Angel"
+        },
+        {
+          "name": "PEOPLE AND EXPERIENCE COORDINATOR",
+          "status": "INACTIVE",
+          "category": "P&C",
+          "type": "OFFERING",
+          "evaluator": "CABAÑAS, IX-CHEL"
+        }
+      ]
+    },
+    {
+      "name": "GONZALEZ RUVALCABA OMAR OCTAVIO",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2022-05-30",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "OGONZALEZRUVALCAB@DELOITTE.COM",
+      "location": "GUADALAJARA",
+      "roles": [
+        {
+          "name": "MONITORING LEADER - CLOUD",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "MARTINEZ, LUIS"
+        }
+      ]
+    },
+    {
+      "name": "GONZALEZ FLORES FERNANDO RUBEN",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2021-08-16",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "FERNGONZALEZ@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "BUDDY",
+          "status": "INACTIVE",
+          "category": "",
+          "type": "ADMX",
+          "evaluator": ""
+        }
+      ]
+    },
+    {
+      "name": "NEGRON GARCIA ALEJANDRO ISAI",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2025-04-28",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Ricardo Haro",
+      "talentGroup": "Cloud | AWS/GCP",
+      "email": "INEGRONGARCIA@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": []
+    },
+    {
+      "name": "GARCIA TISCAREÑO LAURA PATRICIA",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2022-07-04",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "AI & Data Science",
+      "email": "LGARCIATISCARENO@DELOITTE.COM",
+      "location": "GUADALAJARA",
+      "roles": [
+        {
+          "name": "Knowledge Coordinator - NVIDIA Partnership",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "Eleazar, Martinez"
+        },
+        {
+          "name": "BUSINESS SUPPORT CHAMPION",
+          "status": "INACTIVE",
+          "category": "Operations",
+          "type": "PORTFOLIO",
+          "evaluator": "HERNANDEZ, GUILLERMO"
+        }
+      ]
+    },
+    {
+      "name": "OROZCO GUEVARA ALEJANDRO SALVADOR",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2026-03-23",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Ricardo Haro",
+      "talentGroup": "Cloud | AWS/GCP",
+      "email": "AOROZCOGUEVARA@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": []
+    },
+    {
+      "name": "RUIZ LEDESMA JAIME ALEJANDRO",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2020-10-05",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "JAIMERUIZ@DELOITTE.COM",
+      "location": "GUADALAJARA",
+      "roles": []
+    },
+    {
+      "name": "GARCIA ROSALES JUAN PABLO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "ANALISTA",
+      "hireDate": "2024-12-16",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Ricardo Haro",
+      "talentGroup": "",
+      "email": "JGARCIAROSALES@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": [
+        {
+          "name": "KNOWLEDGE COORDINATOR - CAI TECH",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "DURAN, HECTOR"
+        }
+      ]
+    },
+    {
+      "name": "OSORIO REYES ARIEL FABIAN",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "TRAINEE",
+      "hireDate": "2026-06-29",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "Cloud | Azure & Databrics",
+      "email": "AOSORIOREYES@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": [
+        {
+          "name": "AI&Data Ambassador Coordinator",
+          "status": "INACTIVE",
+          "category": "",
+          "type": "OFFERING",
+          "evaluator": "Gutierrez, Felipe"
+        }
+      ]
+    },
+    {
+      "name": "SALAS AGUILAR MARCO ANTONIO",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2023-12-18",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "MSALASAGUILAR@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": []
+    },
+    {
+      "name": "GARCIA HURTADO ANAID JIMENA",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2017-08-14",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "",
+      "email": "ANAIDGARCIA@DELOITTE.COM",
+      "location": "HIDALGO",
+      "roles": [
+        {
+          "name": "FINANCE LEADER",
+          "status": "INACTIVE",
+          "category": "Operations",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        },
+        {
+          "name": "Demand and Supply Leader",
+          "status": "ACTIVE",
+          "category": "Operations",
+          "type": "Offering",
+          "evaluator": "VELAZCO, IVAN"
+        }
+      ]
+    },
+    {
+      "name": "PALACIOS VILLAGOMEZ ARI JACOBO",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2022-11-02",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "Oracle Analytics",
+      "email": "APALACIOSVILLAGOM@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "DAO",
+          "status": "INACTIVE",
+          "category": "Other",
+          "type": "US",
+          "evaluator": "Brijwell Machado"
+        }
+      ]
+    },
+    {
+      "name": "GARCIA CERON JUAN URIEL",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2022-05-16",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Somnath Deshmukh",
+      "talentGroup": "",
+      "email": "JGARCIACERON@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "BUDDY TRAINEES",
+          "status": "ACTIVE",
+          "category": "",
+          "type": "ADMX",
+          "evaluator": ""
+        }
+      ]
+    },
+    {
+      "name": "PAUL ABHISHEK",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2025-04-14",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Somnath Deshmukh",
+      "talentGroup": "Cloud | Azure & Databrics",
+      "email": "ABHIPAUL@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "MONITORING LEADER - NESTLE",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "MARTINEZ, LUIS"
+        }
+      ]
+    },
+    {
+      "name": "PEÑA PEREZ GERARDO",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2024-05-20",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "Data Viz & Management",
+      "email": "GPENAPEREZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": []
+    },
+    {
+      "name": "GALVAN ELVIRA MARIANA",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-05-06",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "",
+      "email": "MGALVANELVIRA@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": [
+        {
+          "name": "KNOWLEDGE LEADER ORACLE ANALYTICS - OAC",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "SANCHEZ, OMAR"
+        },
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "SANCHEZ, OMAR"
+        }
+      ]
+    },
+    {
+      "name": "PEREZ CERVANTES GERARDO",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2025-06-30",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "Oracle Analytics",
+      "email": "GPEREZCERVANTES@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": []
+    },
+    {
+      "name": "MUNIZAGA OYARZUN CRISTIAN RODRIGO",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2025-03-24",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Somnath Deshmukh",
+      "talentGroup": "Cloud | Azure & Databrics",
+      "email": "CMUNIZAGAOYARZUN@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": []
+    },
+    {
+      "name": "FLORES ALBORES DAMARIS",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2022-11-02",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "",
+      "email": "DFLORESALBORES@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "CONTRIBUTOR",
+          "status": "ACTIVE",
+          "category": "Other",
+          "type": "US",
+          "evaluator": "LYN, BAIN"
+        },
+        {
+          "name": "ON-BOARDING CHAMPION",
+          "status": "ACTIVE",
+          "category": "Onboarding",
+          "type": "PORTFOLIO",
+          "evaluator": "PIÑA, ALEJANDRA"
+        }
+      ]
+    },
+    {
+      "name": "ESPINOSA JIMENEZ LEONARDO AMARETTO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2021-11-01",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Jorge Aguilera",
+      "talentGroup": "",
+      "email": "LEONESPINOSA@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "BUDDY",
+          "status": "ACTIVE",
+          "category": "",
+          "type": "ADMX",
+          "evaluator": ""
+        },
+        {
+          "name": "SQL Initiative Coordinator",
+          "status": "INACTIVE",
+          "category": "L&D",
+          "type": "OFFERING",
+          "evaluator": "X SHASHI RANJAN"
+        },
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "AGUILERA, JORGE"
+        }
+      ]
+    },
+    {
+      "name": "ESCUDERO JUAREZ FELIPE MANUEL",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "ANALISTA",
+      "hireDate": "2025-09-22",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Jorge Aguilera",
+      "talentGroup": "Cloud | AWS/GCP",
+      "email": "FESCUDEROJUAREZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "PEOPLE AND EXPERIENCE COORDINATOR",
+          "status": "ACTIVE",
+          "category": "P&C",
+          "type": "OFFERING",
+          "evaluator": "CABANAS, MARIA IX-CHEL"
+        }
+      ]
+    },
+    {
+      "name": "TORRES FLORES LILIANA",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2024-05-25",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "LITORRESFLORES@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "KNOWLEDGE COORDINATOR - CAI DESIGN",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "LOPEZ, PABLO"
+        }
+      ]
+    },
+    {
+      "name": "ECHAVARRIA ZEPEDA ALONSO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2022-11-28",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Elías Hernández",
+      "talentGroup": "",
+      "email": "AECHAVARRIAZEPEDA@DELOITTE.COM",
+      "location": "SINALOA",
+      "roles": [
+        {
+          "name": "PROJECTS COORDINATOR - SNOWFLAKE",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "RAMIREZ, JULIO"
+        }
+      ]
+    },
+    {
+      "name": "PRASAD SHUBHAM KUMAR",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2025-06-23",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Ricardo Haro",
+      "talentGroup": "Data Eng - ETL IICS",
+      "email": "SHKUMARPRASAD@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": []
+    },
+    {
+      "name": "ROJAS GONZALEZ ALLAN EDUARDO",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "GERENTE",
+      "hireDate": "2024-05-27",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "AROJASGONZALEZ@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "MONITORING LEADER - CLOUD",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "MARTINEZ, LUIS"
+        },
+        {
+          "name": "ADMX FSI INVESTMENT MANAGEMENT AND REAL ESTATE LEADER",
+          "status": "INACTIVE",
+          "category": "Other",
+          "type": "ADMX",
+          "evaluator": "BELTRAN ORTIZ, PEDRO JAVIER"
+        }
+      ]
+    },
+    {
+      "name": "VALDEZ MENENDEZ CHRISTIAN",
+      "status": "Inactive",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2021-07-05",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "CHRIVALDEZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "MONITORING LEADER - OPERATE",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "RAMIREZ, JULIO"
+        },
+        {
+          "name": "PERSONAL/INDIVIDUAL TRAINING AND/OR MAINTENANCE FOR CERTIFICATIONS AND MARKET RELEVANT SKILL DEVELOPMENT",
+          "status": "ACTIVE",
+          "category": "L&D",
+          "type": "PORTFOLIO",
+          "evaluator": "BONILLA, FERNANDO"
+        }
+      ]
+    },
+    {
+      "name": "VELAZQUEZ BAUTISTA MARCO POLO",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2022-11-07",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "MVELAZQUEZBAUTIST@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "MONITORING LEADER",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "SANCHEZ, OMAR"
+        }
+      ]
+    },
+    {
+      "name": "DUTTA TANUSHREE",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-08-26",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Ricardo Haro",
+      "talentGroup": "Cloud | AWS/GCP",
+      "email": "TDUTTA@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": [
+        {
+          "name": "KNOWLEDGE COORDINATOR CLOUD & BIG DATA - AWS CLOUD ANALYTICS",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "BRIGHT, GEORGE"
+        },
+        {
+          "name": "Knowledge Leader - AWS",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "Offering",
+          "evaluator": "HARO, RICARDO"
+        }
+      ]
+    },
+    {
+      "name": "QUINTANILLA MORENO VINNIE MARCO ANTONIO",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-06-03",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Elías Hernández",
+      "talentGroup": "",
+      "email": "VQUINTANILLAMOREN@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "MONITORING LEADER - IMPLEMENT",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "MARTINEZ, MIGUEL ANGEL"
+        }
+      ]
+    },
+    {
+      "name": "DURAN LOPEZ VELARDE HECTOR",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2022-10-10",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Somnath Deshmukh",
+      "talentGroup": "",
+      "email": "HDURANLOPEZVELARD@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "MONITORING LEADER - DATA VISUALIZATION",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, RODOLFO"
+        },
+        {
+          "name": "KNOWLEDGE LEADER AGENTIC AI",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "GRIMALDO, DANIEL"
+        }
+      ]
+    },
+    {
+      "name": "DIAZ GOMEZ TAMARA MONTSERRAT",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2021-11-29",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "",
+      "email": "TAMADIAZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "RECRUITMENT COORDINATOR",
+          "status": "INACTIVE",
+          "category": "Operations",
+          "type": "PORTFOLIO",
+          "evaluator": "VELAZCO, IVAN"
+        },
+        {
+          "name": "BENCH CHAMPION",
+          "status": "ACTIVE",
+          "category": "Operations",
+          "type": "PORTFOLIO",
+          "evaluator": "GARCIA, ANAID"
+        }
+      ]
+    },
+    {
+      "name": "XOCUA AMADOR OSCAR",
+      "status": "Inactive",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2021-07-12",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "OSXOCUA@DELOITTE.COM",
+      "location": "PUEBLA",
+      "roles": [
+        {
+          "name": "MONITORING LEADER - ORACLE ANALYTICS",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "SANCHEZ, OMAR"
+        },
+        {
+          "name": "KNOWLEDGE LEADER ORACLE ANALYTICS - ODI",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "SANCHEZ, OMAR"
+        }
+      ]
+    },
+    {
+      "name": "DESHMUKH SOMNATH",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-03-19",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Somnath Deshmukh",
+      "talentGroup": "",
+      "email": "SOMDESHMUKH@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "KNOWLEDGE LEADER CLOUD ANALYTICS - DATABRICKS",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "MARTINEZ, LUIS"
+        },
+        {
+          "name": "TECH GROUP LEADER - DATABRICKS",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "MARTINEZ, LUIS"
+        }
+      ]
+    },
+    {
+      "name": "YARNAGULA PRAMEELA",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "GERENTE",
+      "hireDate": "2023-11-13",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "PYARNAGULA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "MONITORING LEADER - IMPLEMENT",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "MARTINEZ, MIGUEL ANGEL"
+        }
+      ]
+    },
+    {
+      "name": "RAMIREZ TAVARES ERNESTO CRISTOBAL",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-05-20",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Elías Hernández",
+      "talentGroup": "",
+      "email": "ERAMIREZTAVARES@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": []
+    },
+    {
+      "name": "DELGADO SALCIDO BRENDA ALICIA",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2023-07-03",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Elías Hernández",
+      "talentGroup": "",
+      "email": "BDELGADOSALCIDO@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "GROWTH AND DEVELOPMENT COORDINATOR",
+          "status": "ACTIVE",
+          "category": "L&D",
+          "type": "ADMX/PORTFOLIO",
+          "evaluator": "JIMENEZ ZENDEJAS, ANAHI"
+        }
+      ]
+    },
+    {
+      "name": "RAMOS GARCIA DANIEL ARTURO",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2022-09-12",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Somnath Deshmukh",
+      "talentGroup": "Data Eng - ETL IICS",
+      "email": "DRAMOSGARCIA@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "LOCATION COORDINATOR - CD/EDO MEXICO",
+          "status": "INACTIVE",
+          "category": "Hybrid Model",
+          "type": "PORTFOLIO",
+          "evaluator": "MONTES, RUTH"
+        }
+      ]
+    },
+    {
+      "name": "CRUZ DÍAZ FERNANDO SEBASTIÁN",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "ANALISTA",
+      "hireDate": "2022-05-16",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Elías Hernández",
+      "talentGroup": "",
+      "email": "FCRUZDIAZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "GROWTH AND DEVELOPMENT COORDINATOR",
+          "status": "ACTIVE",
+          "category": "L&D",
+          "type": "ADMX/PORTFOLIO",
+          "evaluator": "HERNANDEZ, ALEJANDRA"
+        }
+      ]
+    },
+    {
+      "name": "RESENDIZ RODRIGUEZ JORGE ARTURO",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2021-06-14",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "JORGRESENDIZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "BUDDY TRAINEES",
+          "status": "INACTIVE",
+          "category": "Onboarding",
+          "type": "PORTFOLIO",
+          "evaluator": "CABAÑAS MARIA IXCHEL"
+        }
+      ]
+    },
+    {
+      "name": "CORTES VAZQUEZ RAUL",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "ANALISTA",
+      "hireDate": "2022-11-02",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "",
+      "email": "RCORTESVAZQUEZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "DAO",
+          "status": "ACTIVE",
+          "category": "Other",
+          "type": "US",
+          "evaluator": "MACHADO, BRIJWELL"
+        },
+        {
+          "name": "BUDDY",
+          "status": "ACTIVE",
+          "category": "",
+          "type": "ADMX",
+          "evaluator": ""
+        }
+      ]
+    },
+    {
+      "name": "CORTES CORONA JORGE EDUARDO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2023-07-17",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "",
+      "email": "JCORTESCORONA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "BUDDY TRAINEES",
+          "status": "ACTIVE",
+          "category": "",
+          "type": "ADMX",
+          "evaluator": ""
+        }
+      ]
+    },
+    {
+      "name": "CONTRERAS CASTRO EDGAR ALBERTO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2023-08-28",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Shashi Ranjan",
+      "talentGroup": "",
+      "email": "ECONTRERASCASTRO@DELOITTE.COM",
+      "location": "GUANAJUATO",
+      "roles": [
+        {
+          "name": "BUDDY",
+          "status": "ACTIVE",
+          "category": "",
+          "type": "ADMX",
+          "evaluator": ""
+        }
+      ]
+    },
+    {
+      "name": "COGLIEVINA DIAZ DIEGO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2026-03-23",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Somnath Deshmukh",
+      "talentGroup": "Cloud | Azure & Databrics",
+      "email": "DCOGLIEVINADIAZ@DELOITTE.COM",
+      "location": "Queretaro",
+      "roles": [
+        {
+          "name": "CONTRIBUTION ROLES CHAMPION",
+          "status": "ACTIVE",
+          "category": "Operations",
+          "type": "OFFERING",
+          "evaluator": "JIMENEZ, ANAHI"
+        }
+      ]
+    },
+    {
+      "name": "RIVAS VERDUGO JAIME",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-11-19",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Elías Hernández",
+      "talentGroup": "",
+      "email": "JRIVASVERDUGO@DELOITTE.COM",
+      "location": "SINALOA",
+      "roles": [
+        {
+          "name": "KNOWLEDGE LEADER - GCP",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "MARTINEZ, LUIS"
+        }
+      ]
+    },
+    {
+      "name": "SINGH ANKUSH",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2024-10-21",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "ANKUSSINGH@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": []
+    },
+    {
+      "name": "RIVERA HERNANDEZ JESUS ENRIQUE",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-06-17",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Shashi Ranjan",
+      "talentGroup": "",
+      "email": "JRIVERAHERNANDEZ@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": []
+    },
+    {
+      "name": "CHAVARRIA GONZALEZ ERICK GERARDO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2022-03-01",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Jorge Aguilera",
+      "talentGroup": "",
+      "email": "ECHAVARRIAGONZALE@DELOITTE.COM",
+      "location": "GUADALAJARA",
+      "roles": [
+        {
+          "name": "BUSINESS SUPPORT LEAD",
+          "status": "INACTIVE",
+          "category": "Operations",
+          "type": "OFFERING",
+          "evaluator": "HERNANDEZ, GUILLERMO"
+        },
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "AGUILERA, JORGE"
+        }
+      ]
+    },
+    {
+      "name": "CASTELLANOS MORALES GABRIEL",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-09-09",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "",
+      "email": "GCASTELLANOSMORALES@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "KNOWLEDGE LEADER - TABLEAU",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "Offering",
+          "evaluator": "AGUILERA, JORGE"
+        },
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "MARTINEZ, EDGARDO"
+        }
+      ]
+    },
+    {
+      "name": "RODRIGUEZ BARRAZA HECTOR OMAR",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2022-05-02",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Shashi Ranjan",
+      "talentGroup": "",
+      "email": "HRODRIGUEZBARRAZA@DELOITTE.COM",
+      "location": "CHIHUAHUA",
+      "roles": [
+        {
+          "name": "MONITORING LEADER - REGENERON",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "MARTINEZ, MIGUEL ANGEL"
+        }
+      ]
+    },
+    {
+      "name": "CASTANEDO VARELA DAVID EDUARDO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2021-10-18",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Shashi Ranjan",
+      "talentGroup": "",
+      "email": "DCASTENEDO@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "PROJECTS MONITORING - OPERATE",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "RAMIREZ, JULIO"
+        },
+        {
+          "name": "TALENT COORDINATOR - INFORMATICA",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "RANJAN, SHASHI"
+        }
+      ]
+    },
+    {
+      "name": "CARREON ROIZ DANIELA",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2021-11-22",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "",
+      "email": "DCARREON@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "PEOPLE AND CULTURE LEADER",
+          "status": "INACTIVE",
+          "category": "P&C",
+          "type": "ADMX/PORTFOLIO",
+          "evaluator": "MARTINEZ, MIGUEL ANGEL"
+        },
+        {
+          "name": "Knowledge Leader - Looker",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "Offering",
+          "evaluator": "Aguilera, Jorge"
+        }
+      ]
+    },
+    {
+      "name": "ROMERO MEDLEG NICOLAS",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2025-05-05",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "Oracle Analytics",
+      "email": "NROMEROMEDLEG@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": []
+    },
+    {
+      "name": "ROMO RAMIREZ BRYAN ALEXIS",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2024-12-02",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "AI & Data Science",
+      "email": "BROMORAMIREZ@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": [
+        {
+          "name": "ON-BOARDING COORDINATOR",
+          "status": "INACTIVE",
+          "category": "Onboarding",
+          "type": "PORTFOLIO",
+          "evaluator": "FLORES, DAMARIS"
+        },
+        {
+          "name": "AI&DATA AMBASSADOR COORDINATOR",
+          "status": "INACTIVE",
+          "category": "",
+          "type": "OFFERING",
+          "evaluator": "REZA, RAMON"
+        }
+      ]
+    },
+    {
+      "name": "CARMONA JIMENEZ ERICK",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2021-01-11",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Shashi Ranjan",
+      "talentGroup": "",
+      "email": "ERICARMONA@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "MONITORING LEADER - IMPLEMENT",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "MARTINEZ, MIGUEL ANGEL"
+        },
+        {
+          "name": "KNOWLEDGE LEADER - INFORMATICA",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "SHASHI RANJAN"
+        }
+      ]
+    },
+    {
+      "name": "CARDENAS CISNEROS LUIS DAVID",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "ANALISTA",
+      "hireDate": "2024-04-22",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Somnath Deshmukh",
+      "talentGroup": "",
+      "email": "LCARDENASCISNEROS@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "HYBRID MODEL COORDINATOR",
+          "status": "ACTIVE",
+          "category": "Hybrid Model",
+          "type": "PORTFOLIO",
+          "evaluator": "MUNOZ, OSCAR"
+        }
+      ]
+    },
+    {
+      "name": "CANCINO MEYER BRANDON URIAN",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "ANALISTA",
+      "hireDate": "2023-07-17",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "AI & Data Science",
+      "email": "BCANCINOMEYER@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "KNOWLEDGE COORDINATOR - CAI DESIGN",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "MARTINEZ, ELEAZAR"
+        }
+      ]
+    },
+    {
+      "name": "CAMPA RUIZ JUAN FRANCISCO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2022-07-04",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Shashi Ranjan",
+      "talentGroup": "",
+      "email": "JCAMPARUIZ@DELOITTE.COM",
+      "location": "GUADALAJARA",
+      "roles": [
+        {
+          "name": "BUDDY",
+          "status": "ACTIVE",
+          "category": "",
+          "type": "ADMX",
+          "evaluator": ""
+        }
+      ]
+    },
+    {
+      "name": "SANCHEZ GOMEZ CARLOS EMILIO",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2025-04-28",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Elías Hernández",
+      "talentGroup": "Cloud | Azure & Databrics",
+      "email": "ESANCHEZGOMEZ@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": []
+    },
+    {
+      "name": "SANTES CRUZ LISSET KADHISHA",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2021-10-18",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "",
+      "email": "LISSANTES@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "BUDDIES COORDINATOR",
+          "status": "INACTIVE",
+          "category": "Onboarding",
+          "type": "PORTFOLIO",
+          "evaluator": "CABAÑAS MARIA IXCHEL"
+        }
+      ]
+    },
+    {
+      "name": "CABAÑAS ALBARRAN MARIA IXCHEL",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2017-07-03",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Shashi Ranjan",
+      "talentGroup": "",
+      "email": "MACABANAS@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "D.Trainees & BUDDIES Leader",
+          "status": "INACTIVE",
+          "category": "Onboarding",
+          "type": "PORTFOLIO",
+          "evaluator": "ESQUIVEL, PAMELA"
+        },
+        {
+          "name": "D. TRAINESS PMO 6 GEN",
+          "status": "INACTIVE",
+          "category": "Onboarding",
+          "type": "OFFERING",
+          "evaluator": "ESQUIVEL, PAMELA"
+        },
+        {
+          "name": "PEOPLE AND EXPERIENCE - LEADER",
+          "status": "ACTIVE",
+          "category": "P&C",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        }
+      ]
+    },
+    {
+      "name": "SARACHO SANDIN LUIS FERNANDO",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2022-11-14",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "",
+      "email": "LSARACHOSANDIN@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "BUDDY",
+          "status": "INACTIVE",
+          "category": "Onboarding",
+          "type": "PORTFOLIO",
+          "evaluator": "CABAÑAS MARIA IXCHEL"
+        }
+      ]
+    },
+    {
+      "name": "SENTHILKUMAR KARTHICKEAN",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2024-07-29",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Shashi Ranjan",
+      "talentGroup": "",
+      "email": "KASENTHILKUMAR@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": []
+    },
+    {
+      "name": "BRISEÑO SAFA ISAAC",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "GERENTE",
+      "hireDate": "2022-08-29",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "",
+      "email": "IBRISENOSAFA@DELOITTE.COM",
+      "location": "GUADALAJARA",
+      "roles": [
+        {
+          "name": "BUDDY",
+          "status": "INACTIVE",
+          "category": "Onboarding",
+          "type": "PORTFOLIO",
+          "evaluator": "CABAÑAS MARIA IXCHEL"
+        },
+        {
+          "name": "DEMO TEAM PRACTITIONER",
+          "status": "INACTIVE",
+          "category": "Other",
+          "type": "US",
+          "evaluator": "DEAN, MIKE"
+        },
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        },
+        {
+          "name": "ADMX Oracle FDI Bootcamp",
+          "status": "INACTIVE",
+          "category": "",
+          "type": "OFFERING",
+          "evaluator": "HERNANDEZ, GULLERMO"
+        },
+        {
+          "name": "2025-11-20 00:00:00",
+          "status": "",
+          "category": "ADMX Oracle Hackathon",
+          "type": "OFFERING",
+          "evaluator": "CONTRIBUTED / APOYO"
+        }
+      ]
+    },
+    {
+      "name": "VIVANCO VIDAL EDGAR ALEJANDRO",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2022-05-16",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "EVIVANCOVIDAL@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "PROJECTS MONITORING - CLOUD & BIG DATA",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "HARO, RICARDO"
+        }
+      ]
+    },
+    {
+      "name": "SHANMUGANANDAN SUBHASHREE",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-09-30",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Ricardo Haro",
+      "talentGroup": "",
+      "email": "SUBHASHRS@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "KNOWLEDGE COORDINATOR - INFORMATICA",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "Offering",
+          "evaluator": "X SHASHI RANJAN"
+        }
+      ]
+    },
+    {
+      "name": "BATRA SAMEER",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2025-06-23",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Ricardo Haro",
+      "talentGroup": "Cloud | AWS/GCP",
+      "email": "SAMEBATRA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "Knowledge Coordinator - AWS",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "DUTTA TANUSHREE"
+        }
+      ]
+    },
+    {
+      "name": "BARRAGAN GAMBOA ERICK",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2021-06-14",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "",
+      "email": "EBARRAGAN@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "TALENT COORDINATOR - ORACLE",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "SANCHEZ, OMAR"
+        }
+      ]
+    },
+    {
+      "name": "AYALA FUENTES ROSA ELENA",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2022-09-19",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Shashi Ranjan",
+      "talentGroup": "",
+      "email": "RAYALAFUENTES@DELOITTE.COM",
+      "location": "LEON",
+      "roles": [
+        {
+          "name": "PROJECTS COORDINATOR - INFORMATICA",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "RAMIREZ, JULIO"
+        }
+      ]
+    },
+    {
+      "name": "TORAL MANRIQUEZ HUGO",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2022-11-28",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "HTORALMANRIQUEZ@DELOITTE.COM",
+      "location": "VERACRUZ",
+      "roles": [
+        {
+          "name": "BUDDY",
+          "status": "INACTIVE",
+          "category": "Onboarding",
+          "type": "PORTFOLIO",
+          "evaluator": "CABAÑAS MARIA IXCHEL"
+        }
+      ]
+    },
+    {
+      "name": "TORRES RAMÍREZ ESDRAS JESÚS",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2022-05-16",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Somnath Deshmukh",
+      "talentGroup": "AI & Data Science",
+      "email": "ETORRESRAMIREZ@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "TALENT COORDINATOR - CLOUD & BIG DATA",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "MARTINEZ, LUIS"
+        }
+      ]
+    },
+    {
+      "name": "TREJO MONTOYA KARLA DANIELA",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2026-03-23",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "AI & Data Science",
+      "email": "KTREJOMONTOYA@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "KEI LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "JIMENEZ, ANAHI"
+        }
+      ]
+    },
+    {
+      "name": "SANTHANAKRISHNAN RAVICHANDRAN ARAVIND VIKRAM",
+      "status": "Inactive",
+      "hasRole": "NO",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-09-02",
+      "mol": "",
+      "molGroup": "",
+      "tgl": "",
+      "talentGroup": "",
+      "email": "AVIKRAMSR@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": []
+    },
+    {
+      "name": "AVILA OLMOS ADRIAN",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2020-12-21",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Jorge Aguilera",
+      "talentGroup": "Data Viz & Management",
+      "email": "ADRIAVILA@DELOITTE.COM",
+      "location": "MEXICO CITY / EDO MEX",
+      "roles": [
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "MARTINEZ, LUIS"
+        },
+        {
+          "name": "D.TRAINEES TRAINER - AZURE",
+          "status": "INACTIVE",
+          "category": "Operations",
+          "type": "OFFERING",
+          "evaluator": "MARTINEZ, LUIS"
+        },
+        {
+          "name": "KNOWLEDGE LEADER - AZURE DATA ENGINEERING",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "AGULERA, JORGE"
+        }
+      ]
+    },
+    {
+      "name": "ARREOLA GONZÁLEZ LUIS ANDRES",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR",
+      "hireDate": "2025-11-18",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Jorge Aguilera",
+      "talentGroup": "Edgardo Martínez",
+      "email": "AARREOLAGONZALEZ@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": [
+        {
+          "name": "Finance Coordinator",
+          "status": "ACTIVE",
+          "category": "Operations",
+          "type": "Offering",
+          "evaluator": "GARCIA, ANAID"
+        },
+        {
+          "name": "HYBRID MODEL COORDINATOR",
+          "status": "ACTIVE",
+          "category": "Hybrid Model",
+          "type": "OFFERING",
+          "evaluator": "PIÑA, ALEJANDRA"
+        }
+      ]
+    },
+    {
+      "name": "URIÓSTEGUI PEÑA FERNANDO",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "ANALISTA",
+      "hireDate": "2022-05-16",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Somnath Deshmukh",
+      "talentGroup": "",
+      "email": "FURIOSTEGUIPENA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "CONTRIBUTION ROLES COORDINATOR",
+          "status": "INACTIVE",
+          "category": "Operations",
+          "type": "PORTFOLIO",
+          "evaluator": "MARTINEZ, LUIS"
+        }
+      ]
+    },
+    {
+      "name": "ARCIGA LARA CAROLINA",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "ANALISTA",
+      "hireDate": "2025-09-22",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Jorge Aguilera",
+      "talentGroup": "Cloud | Azure & Databrics",
+      "email": "CARCIGALARA@DELOITTE.COM",
+      "location": "Queretaro",
+      "roles": [
+        {
+          "name": "CONTRIBUTION ROLES COORDINATOR",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "Offering",
+          "evaluator": "JIMENEZ, ANAHI"
+        }
+      ]
+    },
+    {
+      "name": "VELAZCO CASTILLO RODOLFO IVAN",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "Consultor",
+      "hireDate": "2010-11-22",
+      "mol": "Luis Martínez",
+      "molGroup": "AI & Insights",
+      "tgl": "Edgardo Martínez",
+      "talentGroup": "",
+      "email": "rovelazco@deloitte.com",
+      "location": "QUERETARO",
+      "roles": []
+    },
+    {
+      "name": "ANAYA VILLALVAZO FERNANDO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2024-01-29",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "",
+      "email": "FANAYAVILLALVAZO@DELOITTE.COM",
+      "location": "AGUASCALIENTES",
+      "roles": [
+        {
+          "name": "Monitoring Leader",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "SANCHEZ, OMAR"
+        },
+        {
+          "name": "KNOWLEDGE LEADER - ORACLE AIDP",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "SANCHEZ, OMAR"
+        }
+      ]
+    },
+    {
+      "name": "ALVAREZ VALDIVIA SANTIAGO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "ANALISTA",
+      "hireDate": "2025-01-13",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Jorge Aguilera",
+      "talentGroup": "Cloud | AWS/GCP",
+      "email": "SALVAREZVALDIVIA@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": [
+        {
+          "name": "GDL TALENT EXPERIENCE",
+          "status": "INACTIVE",
+          "category": "Other",
+          "type": "ADMX",
+          "evaluator": "YOSELIN IBARRECHE GUTIERREZ"
+        },
+        {
+          "name": "ON-BOARDING COORDINATOR",
+          "status": "ACTIVE",
+          "category": "Onboarding",
+          "type": "Offering",
+          "evaluator": "Flores, Damaris"
+        }
+      ]
+    },
+    {
+      "name": "GUERRERO GOMEZ ALFREDO",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2025-08-11",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Jorge Aguilera",
+      "talentGroup": "Data Viz & Management",
+      "email": "AGUERREROGOMEZ@DELOITTE.COM",
+      "location": "COLIMA",
+      "roles": [
+        {
+          "name": "KNOWLEDGE LEADER DATA VISUALIZATION - POWER BI",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "MARTINEZ, MIGUEL ANGEL"
+        },
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "AGUILERA, JORGE"
+        },
+        {
+          "name": "KNOWLEDGE LEADER - FABRIC AI ANALYTICS & CONSUMPTION​",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "AGULERA, JORGE"
+        }
+      ]
+    },
+    {
+      "name": "AGUILERA TORREGROSA JORGE LUIS",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "GERENTE",
+      "hireDate": "2021-11-29",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Jorge Aguilera",
+      "talentGroup": "",
+      "email": "JORAGUILERA@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "MONITORING LEADER",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "PORTFOLIO",
+          "evaluator": "VELAZCO, RODOLFO"
+        },
+        {
+          "name": "KNOWLEDGE LEADER DATA VISUALIZATION - POWER BI",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, RODOLFO"
+        },
+        {
+          "name": "TECH GROUP LEADER - AZURE",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        }
+      ]
+    },
+    {
+      "name": "AGUILAR RODRIGUEZ TOMAS",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2022-05-16",
+      "mol": "Julio Ramírez",
+      "molGroup": "Data Engineering & Analytics",
+      "tgl": "Shashi Ranjan",
+      "talentGroup": "",
+      "email": "TAGUILARRODRIGUEZ@DELOITTE.COM",
+      "location": "JALISCO",
+      "roles": [
+        {
+          "name": "B-FIT, B-YOU",
+          "status": "INACTIVE",
+          "category": "Other",
+          "type": "ADMX",
+          "evaluator": ""
+        },
+        {
+          "name": "PX AND HYBRID MODEL COORDINATOR - GUADALAJARA",
+          "status": "ACTIVE",
+          "category": "Hybrid Model",
+          "type": "OFFERING",
+          "evaluator": "VELAZCO, IVAN"
+        },
+        {
+          "name": "MONITORING LEADER - OPERATE",
+          "status": "INACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "RAMIREZ, JULIO"
+        }
+      ]
+    },
+    {
+      "name": "ZIMBRON MEJIA JUAN CARLOS",
+      "status": "Active",
+      "hasRole": "NO",
+      "sap": "CONSULTOR",
+      "hireDate": "2021-10-25",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Omar Sánchez",
+      "talentGroup": "",
+      "email": "JOZIMBRON@DELOITTE.COM",
+      "location": "QUERETARO",
+      "roles": [
+        {
+          "name": "DEMO TEAM PRACTITIONER",
+          "status": "INACTIVE",
+          "category": "Other",
+          "type": "US",
+          "evaluator": "DEAN, MIKE"
+        }
+      ]
+    },
+    {
+      "name": "GODINEZ BANUELOS, CARLOS BENJAMIN",
+      "status": "Active",
+      "hasRole": "YES",
+      "sap": "CONSULTOR SNR",
+      "hireDate": "2026-04-13",
+      "mol": "Guillermo Hernández",
+      "molGroup": "Data Ops",
+      "tgl": "Jorge Aguilera",
+      "talentGroup": "Data Viz & Management",
+      "email": "cgodinezbanuelos@deloitte.com",
+      "location": "NUEVO LEON",
+      "roles": [
+        {
+          "name": "KNOWLEDGE LEADER - AZURE AI",
+          "status": "ACTIVE",
+          "category": "Services Team",
+          "type": "OFFERING",
+          "evaluator": "AGULERA, JORGE"
+        }
+      ]
+    }
+  ],
+  "descriptions": {
+    "Marketing Offering": "Oversees AI&DATA practitioners in a technology area from onboarding to roll-off or change of Offering/Portfolio, building belonging and career growth. Covers weekly operations connects, check-ins, recognition, staffing support, recruiting, delivery-model engagement with US/USDC and administration of service opportunities. \n\nExpected results include 80% utilization, bench under 15% with aging under 8 weeks, a 3-month demand forecast and training and certification plans met.",
+    "Talent Group": "Coordinates a Talent Group and its service team: practitioner performance and experience, homogenized knowledge and methodology, project information for MySource and operational discipline. \n\nSteps in on any conflict or escalation, approves the learning paths of the group's knowledge owners and confirms that time charging in MySource and DTE is reported.",
+    "Monitoring": "Monitors the hours, schedule, work-load, onboarding and off-boarding of assigned practitioners through scheduled check-ins, DTE verification, PTO and comp-off follow-up, and on-call tracking. \n\nFirst point of contact for administrative, training and resource conflicts, and reports talent concerns and project risks. Expected results are no client escalations, no early roll-offs, DTE hours within 5% of forecast and attrition risks managed.",
+    "Talent": "Supports the practitioner talent experience by confirming that check-ins are done, compiling talent and attrition-risk information, tracking certifications and coordinating learning, On-Stage and Leadership Connects sessions. Encourages participation in P&C, wellness, social responsibility and out-of-office activities. \n\nTargets are 70% participation in Leadership Connects and 50% in service group activities.",
+    "Projects Monitoring": "Gives every practitioner the information needed to update MySource (assignments, PTOs, holidays, permits) each week and reinforces operational discipline, including mandatory learnings and independence. \n\nRuns the projects monitoring sessions, compiles risks and issues in the tracking file and checks that DTE hours are submitted every Friday morning.",
+    "Knowledge": "Drives knowledge development for one technology or skill area: a technology plan, two trainings a year, a podcast every three months and a monthly newsletter. \n\nTracks bi-weekly training progress, participation and certifications, develops learning materials and keeps the KEI current with the learning plan. Supports interviews and hiring, sandbox access, demand readiness and contact with US alliance leaders, and reports progress and risks upward.",
+    "KEI (Knowledge Exchange Intranet)": "Runs the intranet as a platform and as a project. Platform work covers vulnerability scans, access control, backups, uptime, traffic analytics, new menus and tools, and help for practitioners with access issues. \n\nProject work covers the schedule and calendar, meeting minutes, action-item tracking, the documentation repository and support-ticket triage, with regular status reports on platform health and engagement.",
+    "Operations": "Runs portfolio operations: the weekly operations meeting, the high-level yearly plan, the Teams sites, the Master DB and Talent Map, and the practitioners-and-projects DB aligned with MySource. \n\nBuilds dashboards, decks and trackers for planning sessions and US leaders, produces wrap-up project status slides and check-in reports, and answers questions on assignments, extensions and operational discipline.",
+    "Finance": "Handles the administrative side of projects and time: registering and extending projects, updating WBS, tracking incurred versus planned hours to estimate utilization, and following up on timely DTE registration.\n\nRecords vacations, PTOs and comp-offs, sends the holidays tracker and weekly DTE hour emails per service line, and forecasts utilization for the current and next three periods.",
+    "D. Trainees Trainer": "Provides logistics and administration for each new trainee group, plans the learning agenda with weekly goals, reports progress and blockers weekly, coordinates with service leaders and trainers, and tracks attendance and evaluations. \n\nThe aim is that all trainees get certified and are assigned to a client project as soon as possible.",
+    "Contribution Roles": "Documents, tracks and evaluates contribution roles for AI&DATA practitioners: maintains the contribution role database (roles, people, hours), sends assignment emails and builds tracking tools. \n\nPrepares the databases and SharePoint/MTeams folders before each snapshot period, collects practitioner evidence, sends reminders to practitioners and evaluators, and resolves questions and communication risks.",
+    "Bench Management": "Monitors key bench activities (events, trainings, snapshot completion, updated CVs, interviews) with a tracker. Runs a weekly Bench Expectations session, reviews CVs, sends weekly surveys and reminders, and delivers the skills dashboard each Monday and bench dashboards each Friday, plus a three-month trend analysis.",
+    "Interaction": "Designs and runs the Wrap UP and Catch-Up sessions: the deck, polls and surveys, content validation with the Portfolio Leader, agenda and follow-up. Records who attended, sends notes after each session, and keeps the Wrap UP history and MTeams channel updated.",
+    "Business Support": "Maps, analyzes and documents the most relevant use cases and projects built by ADMX AI&DATA resources. Updates existing business cases with project information, selects new cases, validates that results are quantitative, and keeps the case-studies file available. \n\nEvery case is updated at least every 3 months and at least one new case is added per period.",
+    "Hybrid Model": "Enables practitioners to work from the Queretaro office and supports collaboration between in-office and remote members. Sends communications for before, during and after arrival, gives office tours, records attendance (monthly statistics, daily records except Fridays), and sets up physical and virtual rooms and logistics for hybrid events and on-stage sessions.",
+    "Location (CDMX/Edo. Mexico)": "Organizes in-person activities in the location to promote integration and wellbeing, following guidelines and an approved work plan, budget and roadmap. \n\nHandles logistics, hosting, attendance records, WrapUP and MTeams materials with the P&C team, expense records in DTE, and a monthly report on participation and feedback. Target is at least 50% participation.",
+    "People and Experience (P&X)": "Drives People & Culture integration through a work plan validated with Offering Leaders, a current roadmap, and monitoring of initiatives and resources. Maintains the SCRUM backlog and P&X databases, runs communications and feedback, runs engagement programs such as Friend Finder and Fun Friday, prototypes automation, analyzes participation twice a year and manages award scoring and expenses.",
+    "Learning & Development (G&D)": "Acts as the G&D partner for the portfolio: yearly technical and professional development initiatives, skills and certification records, certification guidelines, learning plans and budget, and learning licenses (Coursera, DataCamp, English SOLO). \n\nChases mandatory courses, updates the G&D database and Hall of Fame, builds Wrap Up learning slides, publishes training reviews in Viva Engage, and trains new coordinators.",
+    "G&D Operate": "Supervises the Operate Certification Initiative: gathers information, follows course completion and certification with practitioners, updates the database, sends reinforcement messages, recognizes certified practitioners and reports status to leaders. The target is 95% of the team certified at levels 1 and 2.",
+    "Operate Data Quality": "Gathers detailed information on the Operate activities practitioners perform in their projects (work schedules, operating models, SLAs and related metrics), cleans the data and produces a report giving an overview of operating activities across the portfolio.",
+    "SQL Initiative": "Supervises the SQL initiative: launches courses by SQL level, follows completion monthly (weekly after the due date), builds and applies assessments by level and to new hires, updates compliance records and learning resources, and keeps Wrap Up slides current. Every practitioner and new hire should know their level and SQL roadmap.",
+    "GenAI Campaign": "Supervises GenAI certification: follows internal certification programs and VILT courses, monitors integration of campaigns with knowledge owners, supports participants with study-plan problems and builds weekly tracking reports for leadership. Aims to maximize certified professionals and flag possible delays early.",
+    "Buddy and D. Trainees programs": "Pairs new hires with buddies who explain how things work, reinforce operational discipline and meet weekly, with a 90-day agenda, buddy training, bi-weekly surveys and monthly follow-ups. Collects weekly reports, keeps the buddy DB and support decks, designs the trainee plan, delivers buddy and trainee dashboards twice a year and liaises with the US Academy. Results are timely discipline by new hires and a trained buddy pool.",
+    "On-Boarding": "Designs and leads the onboarding journey for new practitioners: access to DTE, MySource and learning platforms, operational discipline sessions, culture, wellness and development, the MTeams site and the WhatsApp group for virtual practitioners. Tracks every activity in the On Boarding DB, schedules induction events, sends overdue reminders and manages email templates and decks.",
+    "Hybrid Model & Location (GDL)": "Combines office integration and out-of-office activities in Guadalajara: work plan and budget validated with the Portfolio Leader, communications and tours for new arrivals, attendance statistics, On Stage and training logistics, hybrid event setup, expense records and monthly participation reports. Targets include 50% participation and punctual, well-run events."
+  },
+  "openRoles": [
+    {
+      "role": "P&C Coordinator",
+      "evaluator": "Dani",
+      "vacancies": 3,
+      "status": "Closed",
+      "comments": "Dani Tomó 3 Trainees"
+    },
+    {
+      "role": "Interaction Coordinator",
+      "evaluator": "Omar",
+      "vacancies": 1,
+      "status": "Closed",
+      "comments": "Proponer a Khaled\nEl rol es para alguien que venga a la oficina de QRO.\nSe le propuso a Omar elegir a un Trainee"
+    },
+    {
+      "role": "Wellness Coordinator",
+      "evaluator": "Cristian",
+      "vacancies": 3,
+      "status": "Open",
+      "comments": ""
+    },
+    {
+      "role": "KL - Azure",
+      "evaluator": "Somnath",
+      "vacancies": 1,
+      "status": "Closed",
+      "comments": "Role assigned to Paul"
+    },
+    {
+      "role": "KC - Azure",
+      "evaluator": "Paul",
+      "vacancies": 1,
+      "status": "Closed",
+      "comments": "Role assigned to Luis David"
+    },
+    {
+      "role": "KC - GCP",
+      "evaluator": "Jaime Rivas",
+      "vacancies": 1,
+      "status": "Open",
+      "comments": ""
+    },
+    {
+      "role": "KC - Snowflake",
+      "evaluator": "",
+      "vacancies": 1,
+      "status": "Closed",
+      "comments": "Negociar a Sebastián con Anah"
+    },
+    {
+      "role": "KL - Snowflake",
+      "evaluator": "",
+      "vacancies": 1,
+      "status": "Closed",
+      "comments": ""
+    },
+    {
+      "role": "CR Coordinator",
+      "evaluator": "Luis Martinez",
+      "vacancies": 1,
+      "status": "Closed",
+      "comments": "Negotiating with Carolina Arciga and Carolina Lucas"
+    },
+    {
+      "role": "Talent Coordinator de Somnath",
+      "evaluator": "Somnath",
+      "vacancies": 1,
+      "status": "Closed",
+      "comments": "Himanshu Kumar is the new TC"
+    },
+    {
+      "role": "Ambassador Champion",
+      "evaluator": "",
+      "vacancies": 1,
+      "status": "Closed",
+      "comments": ""
+    },
+    {
+      "role": "Ambassador Coordinator",
+      "evaluator": "",
+      "vacancies": 2,
+      "status": "Closed",
+      "comments": ""
+    },
+    {
+      "role": "Finance Coordinator",
+      "evaluator": "Judy",
+      "vacancies": 1,
+      "status": "Open",
+      "comments": ""
+    },
+    {
+      "role": "Demand Coordinator",
+      "evaluator": "Anaid",
+      "vacancies": 1,
+      "status": "Open",
+      "comments": ""
+    },
+    {
+      "role": "Projects Monitoring",
+      "evaluator": "Ricardo Haro",
+      "vacancies": 1,
+      "status": "Open",
+      "comments": "Isai Negron como propuesta"
+    }
+  ]
+}
