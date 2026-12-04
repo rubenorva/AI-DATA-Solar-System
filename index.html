@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>AI&amp;DATA Contribution Map</title>
-  <meta name="description" content="Org chart, roster and 3D solar system for the AI&amp;DATA offering, PY27.">
+  <meta name="description" content="Org chart and roster for the AI&amp;DATA offering, PY27.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -15,24 +15,25 @@
 </head>
 <body>
 
-  <header class="hud">
-    <div class="hud-brand">
-      <img class="hud-logo" src="ai_e_portfolio_admx_logo.png" alt="AI&amp;E Portfolio ADMX" width="1441" height="406">
-      <div class="hud-titles">
-        <span class="kicker">AI&amp;DATA</span>
-        <span class="hud-title">Contribution <span class="accent">Map</span></span>
+  <header class="hero">
+    <div class="hero-in">
+      <div class="logo-plate"><img src="ai_e_portfolio_admx_logo.png" alt="AI&amp;E Portfolio ADMX" width="1441" height="406"></div>
+      <div class="titles">
+        <p class="kicker">AI&amp;DATA</p>
+        <h1>Contribution <span class="accent">Map</span></h1>
       </div>
+      <div id="heroStats" class="hero-stats"></div>
     </div>
-    <nav class="tabs" aria-label="Sections">
-      <button class="tab active" data-view="summary">Summary</button>
-      <button class="tab" data-view="org">Org chart</button>
-      <button class="tab" data-view="directory">Directory</button>
-      <button class="tab" data-view="pool">Not in org chart</button>
-      <button class="tab" data-view="solar">Solar system</button>
-      <button class="tab" data-view="data">Data</button>
-    </nav>
-    <div id="heroStats"></div>
   </header>
+
+  <nav class="tabs" aria-label="Sections">
+    <button class="tab active" data-view="summary">Summary</button>
+    <button class="tab" data-view="org">Org chart</button>
+    <button class="tab" data-view="directory">Directory</button>
+    <button class="tab" data-view="pool">Not in org chart</button>
+    <button class="tab" data-view="solar">Solar system</button>
+    <button class="tab" data-view="data">Data</button>
+  </nav>
 
   <main class="wrap">
     <section id="view-summary" class="view"></section>
@@ -63,7 +64,7 @@
           <p id="solarMsg" class="solar-msg" hidden></p>
           <div id="solarTip" class="solar-tip" hidden></div>
         </div>
-        <p class="muted small">Drag to rotate, scroll to zoom, click a body to fly to it and follow it. Click empty space to let go. Inactive people are dimmed.</p>
+        <p class="muted small">Drag to rotate, scroll to zoom, click a body for details. Inactive people are dimmed.</p>
       </div>
     </section>
 
