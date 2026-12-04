@@ -431,9 +431,54 @@
       pressAt = null;
       if (moved <= 5) {
         var p = pickAt(ev);
+        if (p) focusOn(p); else stopFollow();
         if (p && opts.onSelect) opts.onSelect(p);
       }
     });
+
+    // ---------- focus & follow ----------
+    // Click a body: the camera flies to it and then keeps it at the same framing as it moves.
+    // Click empty space or press "Reset view" to let go.
+    var follow = null;
+    function findObj(p) {
+      var key = keyOf(p);
+      for (var i = 0; i < pickables.length; i++) {
+        if (keyOf(pickables[i].userData.pick) === key) return pickables[i];
+      }
+      return null;
+    }
+    function focusOn(p) {
+      var obj = findObj(p);
+      if (!obj || !controls) return;
+      var radius = (obj.geometry && obj.geometry.parameters && obj.geometry.parameters.radius) || 0.5;
+      var fromPos = camera.position.clone();
+      var fromTarget = controls.target.clone();
+      var dir = fromPos.clone().sub(fromTarget);
+      if (dir.lengthSq() < 1e-6) dir.set(0, 0.4, 1);
+      follow = {
+        obj: obj, dist: Math.max(3.5, radius * 7), t: 0,
+        fromPos: fromPos, fromTarget: fromTarget, dir: dir.normalize(), last: null
+      };
+    }
+    function stopFollow() { follow = null; }
+    function updateFollow(dt) {
+      if (!follow || !controls) return;
+      var target = new THREE.Vector3();
+      follow.obj.getWorldPosition(target);
+      if (follow.t < 1) {
+        follow.t = Math.min(1, follow.t + dt / 1.1);
+        var e = follow.t * follow.t * (3 - 2 * follow.t); // ease in and out
+        var dest = target.clone().add(follow.dir.clone().multiplyScalar(follow.dist));
+        controls.target.lerpVectors(follow.fromTarget, target, e);
+        camera.position.lerpVectors(follow.fromPos, dest, e);
+      } else {
+        // Move the camera by the same amount as the body, so the view stays on it.
+        var delta = target.clone().sub(follow.last);
+        controls.target.copy(target);
+        camera.position.add(delta);
+      }
+      follow.last = target;
+    }
 
     // ---------- animation ----------
     var running = true, active = false, speed = 1, labelsOn = true, raf = 0, last = 0;
@@ -479,9 +524,10 @@
     function frame(now) {
       raf = 0;
       if (!active) return;
-      var dt = Math.max(0, Math.min((now - last) / 1000, 0.05)) * speed;
+      var raw = Math.max(0, Math.min((now - last) / 1000, 0.05));
       last = now;
-      if (running) step(dt);
+      if (running) step(raw * speed);
+      updateFollow(raw);
       if (controls) controls.update();
       renderer.render(scene, camera);
       updateLabels();
@@ -518,7 +564,15 @@
         labelsOn = !!on;
         if (!labelsOn) labelItems.forEach(function (it) { it.el.hidden = true; });
       },
-      reset: function () { frameCamera(); },
+      reset: function () { stopFollow(); frameCamera(); },
+      focus: function (p) { if (p) focusOn(p); else stopFollow(); },
+      _state: function () {
+        return {
+          following: !!follow && follow.t >= 1,
+          camera: camera.position.clone(),
+          target: controls ? controls.target.clone() : null
+        };
+      },
       resize: resize,
       dispose: function () {
         setActive(false);
