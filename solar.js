@@ -300,7 +300,8 @@
         spin.add(body);
         orbitLine(tiltG, c._r, planet ? hue.getHex() : 0x5C7BA6, planet ? 0.5 : 0.2);
         updaters.push(function (dt) { spin.rotation.y += w * dt; });
-        if (c.person) labelItems.push({ obj: body, text: c.person.name, cls: planet ? "planet" : "moon" });
+        // Labels only on the parents: the Offering Lead (sun) and the planets (MOLs and enablers).
+        if (c.person && planet) labelItems.push({ obj: body, text: c.person.name, cls: "planet" });
         attach(body, c, hue);
       });
     }
@@ -380,7 +381,6 @@
       cometTilt.add(new THREE.Points(tGeo, new THREE.PointsMaterial({
         size: 7, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
       })));
-      labelItems.push({ obj: nuc, text: comet.name, cls: "comet" });
     }
 
     // Label elements (projected to the screen every frame).
