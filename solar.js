@@ -3,7 +3,7 @@
    - Sun = AI&Data Offering Lead.
    - Planets = MOLs and enablers (depth 1). Each planet has its own colour, its own tilted
      orbit and its own direction of spin; its children orbit around it.
-   - Orbit radii are computed from subtree sizes, so no orbit or body overlaps another.
+   - Scale, orbit radii, sizes and speeds follow the reference solar-system page.
    - Asteroid belt = active people with no contribution role. Each rock is one person.
    - Comet = an occasional visitor on a highly eccentric orbit (SOLAR_COMET in data.js).
      It is an honorary mention and is not counted in the KPIs.
@@ -12,7 +12,13 @@
 (function (root) {
   "use strict";
 
-  var SIZE_BY_DEPTH = [2.2, 1.1, 0.55, 0.32, 0.2];
+  // Reference scale (solar-system reference page): sun 24, planets on fixed orbits 95 to 390.
+  var SUN_SIZE = 24;
+  var SIZE_BY_DEPTH = [SUN_SIZE, 9.5, 6.5, 4, 3.2, 2.5];
+  var PLANET_R = [95, 140, 185, 230, 270, 310, 350, 390];
+  var PLANET_SIZE = [16, 15, 15, 9.5, 9.5, 9.5, 9.5, 9.5];
+  var PLANET_W = [0.009, 0.0075, 0.006, 0.0048, 0.0042, 0.0036, 0.0031, 0.0026];
+  var CHILD_W = [0, 0, 0.02, 0.032, 0.045, 0.05];
   var PLANET_HUES = [0x5EC8FF, 0xFFB870, 0xB38CFF, 0x6FE3A6, 0xFF7A90, 0xF4E07A, 0x7FD3FF, 0xFF9BD6, 0x9BE36B, 0xFFA94D];
   var COMET_HEX = 0xFF0088;
   var COMET_CYAN = 0x00F0FF;
@@ -54,7 +60,7 @@
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(45, 1, 0.5, 6000);
     var controls = THREE.OrbitControls ? new THREE.OrbitControls(camera, el) : null;
-    if (controls) { controls.enableDamping = true; controls.dampingFactor = 0.08; controls.minDistance = 4; controls.maxDistance = 900; }
+    if (controls) { controls.enableDamping = true; controls.dampingFactor = 0.08; controls.minDistance = 25; controls.maxDistance = 2400; }
 
     var pickables = [];
     var labelItems = [];
@@ -139,37 +145,34 @@
       return new THREE.CanvasTexture(cv.c);
     }
 
-    // ---------- layout: radii from subtree sizes, so nothing overlaps ----------
-    // Consecutive orbit radii differ by at least the two subtree extents plus a gap. Every
-    // point of one subtree is then at least `gap` away from every point of its neighbour.
-    function extentOf(n) {
-      var s = sizeOf(n.depth);
-      var kids = n.childIds.map(function (id) { return nodes[id]; });
-      n._ext = s;
-      if (!kids.length) return s;
-      var r = 0, prev = 0;
-      kids.forEach(function (c, i) {
-        var ce = extentOf(c);
-        r = i === 0 ? s + ce + 0.35 : r + prev + ce + 0.2;
-        c._r = r;
-        prev = ce;
+    // ---------- layout (reference page): planets on fixed orbits, children on short orbits ----------
+    function assignLayout(n) {
+      n.childIds.forEach(function (id, j) {
+        var c = nodes[id];
+        if (n.depth === 0) {
+          c._r = PLANET_R[j % PLANET_R.length];
+          c._size = PLANET_SIZE[j % PLANET_SIZE.length];
+          c._w = PLANET_W[j % PLANET_W.length];
+        } else {
+          var base = n.depth === 1 ? 28 : n.depth === 2 ? 16 : 12;
+          var step = n.depth === 1 ? 12 : 6;
+          c._r = base + step * j;
+          c._size = sizeOf(c.depth);
+          c._w = CHILD_W[Math.min(c.depth, CHILD_W.length - 1)];
+        }
+        assignLayout(c);
       });
-      n._ext = r + prev;
-      return n._ext;
     }
-    extentOf(nodes[0]);
-    var planetNodes = nodes[0].childIds.map(function (id) { return nodes[id]; });
-    var lastPlanet = planetNodes[planetNodes.length - 1];
-    var planetEdge = lastPlanet ? lastPlanet._r + lastPlanet._ext : 20;
-    var beltInner = planetEdge + 6;
-    var beltOuter = beltInner + 7;
-    // Comet: eccentric orbit with the Sun at one focus. Aphelion sits beyond the belt.
+    nodes[0]._size = SUN_SIZE;
+    assignLayout(nodes[0]);
+    var beltInner = 450;
+    var beltOuter = 580;
+    // Comet: eccentric orbit with the Sun at one focus, reaching out past the planets.
     var cometE = 0.6;
-    var cometA = beltOuter * 1.1;
+    var cometA = 440;
     var cometB = cometA * Math.sqrt(1 - cometE * cometE);
     var cometPeriod = 240; // seconds at speed 1: a visit every few minutes
-    // The camera frames the planets and the belt. The comet is allowed to leave the frame on its visit.
-    var sceneRadius = beltOuter * 1.05;
+    // Reference default view: camera at (0, 520, 920).
 
     // ---------- Sun ----------
     var sunNode = nodes[0];
@@ -185,8 +188,8 @@
       active: !!(sunNode.person && sunNode.person.active)
     };
     pickables.push(sun);
-    scene.add(glowSprite([[0, "rgba(255,230,160,1)"], [0.25, "rgba(255,170,60,0.7)"], [1, "rgba(255,120,20,0)"]], 16, 0.9, 0xFFFFFF));
-    scene.add(glowSprite([[0, "rgba(255,255,255,0.8)"], [1, "rgba(120,200,255,0)"]], 6, 0.6, 0xFFFFFF));
+    scene.add(glowSprite([[0, "rgba(255,230,160,1)"], [0.25, "rgba(255,170,60,0.7)"], [1, "rgba(255,120,20,0)"]], 110, 0.9, 0xFFFFFF));
+    scene.add(glowSprite([[0, "rgba(255,255,255,0.8)"], [1, "rgba(120,200,255,0)"]], 46, 0.6, 0xFFFFFF));
     scene.add(new THREE.AmbientLight(0x404a66, 0.6));
     scene.add(new THREE.PointLight(0xFFE2A8, 2.6, 0, 1.1));
     labelItems.push({ obj: sun, text: "AI&DATA Offering Lead", cls: "sun" });
@@ -196,7 +199,7 @@
     var sPos = new Float32Array(starCount * 3), sCol = new Float32Array(starCount * 3);
     var tints = [[1, 1, 1], [0.7, 0.85, 1], [1, 0.9, 0.7], [0.85, 0.7, 1]];
     for (var s = 0; s < starCount; s++) {
-      var th = rnd() * Math.PI * 2, ph = Math.acos(2 * rnd() - 1), R = 900 + rnd() * 900;
+      var th = rnd() * Math.PI * 2, ph = Math.acos(2 * rnd() - 1), R = 2600 + rnd() * 1200;
       sPos[s * 3] = R * Math.sin(ph) * Math.cos(th);
       sPos[s * 3 + 1] = R * Math.cos(ph);
       sPos[s * 3 + 2] = R * Math.sin(ph) * Math.sin(th);
@@ -208,15 +211,15 @@
     starGeo.setAttribute("position", new THREE.Float32BufferAttribute(sPos, 3));
     starGeo.setAttribute("color", new THREE.Float32BufferAttribute(sCol, 3));
     scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ size: 1.6, vertexColors: true, sizeAttenuation: false, transparent: true, opacity: 0.9 })));
-    [[0x7b3fe4, -700, 200, -500], [0x00c2ff, 600, -180, -420], [0xff3c8e, 100, 360, 700]].forEach(function (n) {
-      var sp = glowSprite([[0, "rgba(255,255,255,0.6)"], [1, "rgba(255,255,255,0)"]], 900, 0.1, n[0]);
+    [[0x7b3fe4, -2100, 600, -1500], [0x00c2ff, 1800, -540, -1260], [0xff3c8e, 300, 1080, 2100]].forEach(function (n) {
+      var sp = glowSprite([[0, "rgba(255,255,255,0.6)"], [1, "rgba(255,255,255,0)"]], 2400, 0.1, n[0]);
       sp.position.set(n[1], n[2], n[3]);
       scene.add(sp);
     });
 
     // ---------- bodies ----------
     function makeBody(n, hue, kindIndex) {
-      var size = sizeOf(n.depth);
+      var size = n._size || sizeOf(n.depth);
       var person = n.person;
       var planet = n.depth === 1;
       var mesh;
@@ -290,7 +293,7 @@
         tiltG.add(spin);
 
         var retro = planet ? (i % 3 === 2) : (rnd() < 0.2);
-        var w = (planet ? 0.55 : 1.3) / Math.sqrt(c._r) * (0.85 + rnd() * 0.3) * (retro ? -1 : 1);
+        var w = c._w * 15 * (retro ? -1 : 1);
 
         var body = makeBody(c, hue, i);
         body.position.x = c._r;
@@ -310,7 +313,7 @@
     var rockColors = [0x9C8C7A, 0x7E8492, 0xB09A80, 0x6C6F7A, 0xA7A08F];
     bench.forEach(function (p) {
       var r = beltInner + rnd() * (beltOuter - beltInner);
-      var geo = new THREE.IcosahedronGeometry(0.08 + rnd() * 0.18, 0);
+      var geo = new THREE.IcosahedronGeometry(1.1 + rnd() * 2.2, 0);
       var arr = geo.attributes.position.array;
       for (var j = 0; j < arr.length; j++) arr[j] *= 0.78 + rnd() * 0.44;
       var m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
@@ -320,18 +323,18 @@
       beltGroup.add(m);
       meshCount++;
       pickables.push(m);
-      rocks.push({ mesh: m, r: r, a: rnd() * Math.PI * 2, w: 46 / Math.pow(r, 1.5), y: (rnd() - 0.5) * 2.4 });
+      rocks.push({ mesh: m, r: r, a: rnd() * Math.PI * 2, w: 0.02 + rnd() * 0.012, y: (rnd() - 0.5) * 12 });
     });
     // Dust in the belt.
     var dustN = 1600;
     var dPos = new Float32Array(dustN * 3);
     for (var d = 0; d < dustN; d++) {
       var da = rnd() * Math.PI * 2, dr = beltInner - 1 + rnd() * (beltOuter - beltInner + 2);
-      dPos[d * 3] = Math.cos(da) * dr; dPos[d * 3 + 1] = (rnd() - 0.5) * 1.6; dPos[d * 3 + 2] = Math.sin(da) * dr;
+      dPos[d * 3] = Math.cos(da) * dr; dPos[d * 3 + 1] = (rnd() - 0.5) * 10; dPos[d * 3 + 2] = Math.sin(da) * dr;
     }
     var dustGeo = new THREE.BufferGeometry();
     dustGeo.setAttribute("position", new THREE.Float32BufferAttribute(dPos, 3));
-    scene.add(new THREE.Points(dustGeo, new THREE.PointsMaterial({ size: 0.35, color: 0xB7C2D9, transparent: true, opacity: 0.55, depthWrite: false })));
+    scene.add(new THREE.Points(dustGeo, new THREE.PointsMaterial({ size: 1.6, color: 0xB7C2D9, transparent: true, opacity: 0.55, depthWrite: false })));
 
     // ---------- comet (honorary mention) ----------
     var cometTilt = null, cometGroup = null, cometM = 0, trailPos = null, trailN = 140;
@@ -343,14 +346,14 @@
       cometGroup = new THREE.Group();
       cometTilt.add(cometGroup);
 
-      var nuc = new THREE.Mesh(new THREE.IcosahedronGeometry(0.9, 1),
+      var nuc = new THREE.Mesh(new THREE.IcosahedronGeometry(5, 1),
         new THREE.MeshStandardMaterial({ color: 0xC4CEDD, roughness: 0.9, flatShading: true, emissive: COMET_HEX, emissiveIntensity: 0.55 }));
       nuc.userData.pick = { type: "comet", label: comet.name, sub: comet.role, status: "Honorary mention", active: true };
       cometGroup.add(nuc);
       meshCount++;
       pickables.push(nuc);
-      cometGroup.add(glowSprite([[0, "rgba(255,255,255,1)"], [0.3, "rgba(255,0,136,0.8)"], [1, "rgba(255,0,136,0)"]], 9, 0.95, 0xFFFFFF));
-      cometGroup.add(glowSprite([[0, "rgba(0,240,255,0.5)"], [1, "rgba(0,240,255,0)"]], 18, 0.35, 0xFFFFFF));
+      cometGroup.add(glowSprite([[0, "rgba(255,255,255,1)"], [0.3, "rgba(255,0,136,0.8)"], [1, "rgba(255,0,136,0)"]], 50, 0.95, 0xFFFFFF));
+      cometGroup.add(glowSprite([[0, "rgba(0,240,255,0.5)"], [1, "rgba(0,240,255,0)"]], 100, 0.35, 0xFFFFFF));
 
       // Drawn orbit: the ellipse with the Sun at its focus.
       var ePts = [];
@@ -375,7 +378,7 @@
       tGeo.setAttribute("position", new THREE.BufferAttribute(trailPos, 3));
       tGeo.setAttribute("color", new THREE.BufferAttribute(trailCol, 3));
       cometTilt.add(new THREE.Points(tGeo, new THREE.PointsMaterial({
-        size: 2.4, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+        size: 7, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
       })));
       labelItems.push({ obj: nuc, text: comet.name, cls: "comet" });
     }
@@ -392,9 +395,7 @@
     });
 
     function frameCamera() {
-      // Frame the whole system from far enough away to read it at a glance (same ratio as the reference page).
-      var D = sceneRadius * 1.9;
-      camera.position.set(0, D * 0.46, D * 0.89);
+      camera.position.set(0, 520, 920);   // the reference page's default view
       camera.lookAt(0, 0, 0);
       if (controls) { controls.target.set(0, 0, 0); controls.update(); }
     }
@@ -459,7 +460,7 @@
       var dir = fromPos.clone().sub(fromTarget);
       if (dir.lengthSq() < 1e-6) dir.set(0, 0.4, 1);
       follow = {
-        obj: obj, dist: Math.max(3.5, radius * 7), t: 0,
+        obj: obj, dist: Math.max(40, radius * 6), t: 0,
         fromPos: fromPos, fromTarget: fromTarget, dir: dir.normalize(), last: null
       };
     }
