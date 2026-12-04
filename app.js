@@ -69,6 +69,14 @@
     };
     var roster = R.parseMainDb(rowsOf(mainName));
     var openRoles = R.parseOpenRoles(rowsOf("Open roles"));
+    // Save the parsed roster (never the raw sheet, so no email or location) before buildModel mutates it.
+    saveRoster({ fileName: fileName, loadedAt: new Date().toISOString(), people: roster.people,
+      duplicates: roster.duplicates, openRoles: openRoles });
+    applyRoster(roster, openRoles, fileName, new Date());
+    toast("Loaded " + plural(activePeople(STATE.model).length, "active person") + ".");
+  }
+
+  function applyRoster(roster, openRoles, fileName, loadedAt) {
     STATE.model = R.buildModel({
       structure: window.ORG_STRUCTURE,
       alias: window.ORG_ALIAS,
@@ -76,12 +84,33 @@
       openRoles: openRoles
     });
     STATE.fileName = fileName;
-    STATE.loadedAt = new Date();
+    STATE.loadedAt = loadedAt;
     STATE.error = "";
     STATE.collapsed = {};
     destroySolar();
     renderAll();
-    toast("Loaded " + plural(activePeople(STATE.model).length, "active person") + ".");
+  }
+
+  // ---------- per-browser memory (localStorage; nothing is shared between viewers) ----------
+  var STORE_KEY = "aidata-roster-v1";
+  function saveRoster(snapshot) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(snapshot)); } catch (e) { /* storage blocked: keep in memory only */ }
+  }
+  function forgetRoster() {
+    try { localStorage.removeItem(STORE_KEY); } catch (e) { /* ignore */ }
+  }
+  function restoreRoster() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return false;
+      var s = JSON.parse(raw);
+      if (!s || !Array.isArray(s.people)) return false;
+      applyRoster({ people: s.people, duplicates: s.duplicates || 0 }, s.openRoles || [], s.fileName || "saved roster", new Date(s.loadedAt));
+      toast("Restored the roster saved in this browser.");
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
 
   function loadFile(file) {
@@ -128,11 +157,12 @@
 
   function clearData() {
     destroySolar();
+    forgetRoster();
     STATE.model = null;
     STATE.fileName = "";
     STATE.loadedAt = null;
     renderAll();
-    toast("Data cleared from this screen.");
+    toast("Data cleared from this screen and from this browser.");
   }
 
   // ---------- header ----------
@@ -623,7 +653,7 @@
   function start() {
     bind();
     renderAll();
-    tryLoadBundled();
+    if (!restoreRoster()) tryLoadBundled();
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start);
