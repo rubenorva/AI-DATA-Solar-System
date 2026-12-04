@@ -1,1336 +1,2101 @@
-/* ==========================================================================
-   AI & DATA GALAXY 3D - THREE.JS INTERACTIVE SOLAR SYSTEM (PARTICLE RENDERING)
-   - Sin oscurecimiento en Zoom Out (fondo estelar nítido, sin niebla agresiva)
-   - Renderizado y texturizado estilo nube de partículas cósmicas (Point Clouds & Glow Shaders)
-   - Control dinámico de velocidad de giro orbital
-   - Inclusión de Cometa Pamela Esquivel con estela luminosa
-   - Branding oficial KEI (Knowledge Exchange Intranet)
-   ========================================================================== */
+/* AI & DATA Offering - KEI Solar System (app). Datos en data.json. */
 
-document.addEventListener('DOMContentLoaded', () => {
-  const data = window.OFFERING_DATA;
-  if (!data || !data.solar3d) {
-    console.error("OFFERING_DATA.solar3d no encontrado");
-    return;
-  }
+    // ==========================================
+    // AUDIO ENGINE (SYNTHESIZED WEB AUDIO API)
+    // ==========================================
+    class SpaceAudio {
+      constructor() {
+        this.ctx = null;
+        this.enabled = false;
+        this.ambientGain = null;
+        this.osc = null;
+      }
 
-  // Inicializar Lucide Icons
-  if (window.lucide) {
-    window.lucide.createIcons();
-  }
+      init() {
+        if (this.ctx) return;
+        try {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioContext();
+          this.ambientGain = this.ctx.createGain();
+          this.ambientGain.gain.setValueAtTime(0.015, this.ctx.currentTime);
+          this.ambientGain.connect(this.ctx.destination);
+        } catch(e) {
+          console.warn("AudioContext not supported", e);
+        }
+      }
 
-  // Variables de Estado 3D y UI
-  let currentView = 'solar3d';
-  let isRotating = true;
-  let showOrbits = true;
-  let showLabels = true;
-  let speedMultiplier = 0.5; // Velocidad pausada por defecto
-  let selectedNode = null;
-  let soundEnabled = false;
+      toggle() {
+        this.init();
+        if (!this.ctx) return false;
+        if (this.ctx.state === "suspended") this.ctx.resume();
+        this.enabled = !this.enabled;
 
-  const container = document.getElementById('webgl-container');
-  let width = window.innerWidth;
-  let height = window.innerHeight;
+        if (this.enabled) {
+          this.startAmbient();
+        } else {
+          this.stopAmbient();
+        }
+        return this.enabled;
+      }
 
-  // ==========================================================================
-  // 1. ESCENA, CÁMARA Y RENDERER (SIN OSCURECIMIENTO AL HACER ZOOM OUT)
-  // ==========================================================================
-  const scene = new THREE.Scene();
-  // SIN NIEBLA OSCURA: Mantenemos el espacio brillante, claro y con visibilidad total
-  scene.fog = null;
+      startAmbient() {
+        if (!this.ctx || this.osc) return;
+        try {
+          this.osc = this.ctx.createOscillator();
+          this.osc.type = "sine";
+          this.osc.frequency.setValueAtTime(65, this.ctx.currentTime);
+          this.osc.connect(this.ambientGain);
+          this.osc.start();
+        } catch(e) {}
+      }
 
-  const camera = new THREE.PerspectiveCamera(45, width / height, 1, 12000);
-  camera.position.set(0, 360, 720);
+      stopAmbient() {
+        if (this.osc) {
+          try {
+            this.osc.stop();
+            this.osc.disconnect();
+          } catch(e) {}
+          this.osc = null;
+        }
+      }
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setSize(width, height);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.35;
-  container.appendChild(renderer.domElement);
+      playHover() {
+        if (!this.enabled || !this.ctx) return;
+        try {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(380, this.ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(580, this.ctx.currentTime + 0.08);
+          gain.gain.setValueAtTime(0.02, this.ctx.currentTime);
+          gain.gain.linearRampToValueAtTime(0.001, this.ctx.currentTime + 0.08);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + 0.08);
+        } catch(e) {}
+      }
 
-  // OrbitControls 3D
-  const controls = new THREE.OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.05;
-  controls.maxDistance = 4500;
-  controls.minDistance = 60;
-  controls.target.set(0, 0, 0);
-
-  // Iluminación Cósmica
-  const ambientLight = new THREE.AmbientLight(0x475569, 1.8);
-  scene.add(ambientLight);
-
-  const sunLight = new THREE.PointLight(0xfff7ed, 4.0, 4500, 0.4);
-  sunLight.position.set(0, 0, 0);
-  scene.add(sunLight);
-
-  const sunGlowLight = new THREE.PointLight(0xfacc15, 2.5, 2000, 0.8);
-  sunGlowLight.position.set(0, 0, 0);
-  scene.add(sunGlowLight);
-
-  // ==========================================================================
-  // 2. TEXTURIZADOR PROCEDURAL DE PARTÍCULAS (CANVAS TEXTURE GLOW)
-  // ==========================================================================
-  // Genera un mapa circular con gradiente suave para que cada partícula sea una esfera de luz
-  function generateParticleTexture() {
-    const canvas = document.createElement('canvas');
-    canvas.width = 64;
-    canvas.height = 64;
-    const ctx = canvas.getContext('2d');
-    const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-    grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-    grad.addColorStop(0.3, 'rgba(255, 255, 255, 0.8)');
-    grad.addColorStop(0.6, 'rgba(255, 255, 255, 0.3)');
-    grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 64, 64);
-    return new THREE.CanvasTexture(canvas);
-  }
-
-  const particleTexture = generateParticleTexture();
-
-  // Helper para construir un astro como Nube de Partículas Celestes
-  function createParticlePlanet(radius, colorHex, particleCount = 600, pointSize = 3.5) {
-    const group = new THREE.Group();
-
-    // 1. Núcleo sólido interior semitransparente
-    const coreGeo = new THREE.SphereGeometry(radius * 0.75, 32, 32);
-    const coreMat = new THREE.MeshBasicMaterial({
-      color: new THREE.Color(colorHex),
-      transparent: true,
-      opacity: 0.35
-    });
-    const coreMesh = new THREE.Mesh(coreGeo, coreMat);
-    group.add(coreMesh);
-
-    // 2. Nube esférica de partículas superficiales (Point Cloud)
-    const pointsGeo = new THREE.BufferGeometry();
-    const positions = new Float32Array(particleCount * 3);
-    const colors = new Float32Array(particleCount * 3);
-    const baseColor = new THREE.Color(colorHex);
-
-    for (let i = 0; i < particleCount; i++) {
-      // Distribución Fibonacci en la superficie de la esfera con ligera variación de radio
-      const phi = Math.acos(-1 + (2 * i) / particleCount);
-      const theta = Math.sqrt(particleCount * Math.PI) * phi;
-      const r = radius * (0.9 + Math.random() * 0.2);
-
-      positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      positions[i * 3 + 1] = r * Math.cos(phi);
-      positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
-
-      // Variación sutil de color
-      const c = baseColor.clone().offsetHSL(0, 0, (Math.random() - 0.5) * 0.2);
-      colors[i * 3] = c.r;
-      colors[i * 3 + 1] = c.g;
-      colors[i * 3 + 2] = c.b;
+      playSelect() {
+        if (!this.enabled || !this.ctx) return;
+        try {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, this.ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(840, this.ctx.currentTime + 0.16);
+          gain.gain.setValueAtTime(0.06, this.ctx.currentTime);
+          gain.gain.linearRampToValueAtTime(0.001, this.ctx.currentTime + 0.16);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + 0.16);
+        } catch(e) {}
+      }
     }
+    window.spaceAudio = new SpaceAudio();
 
-    pointsGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    pointsGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    // ==========================================
+    // 3D SOLAR SYSTEM ENGINE (THREE.JS)
+    // Default Labels: ONLY Sun, the 3 MOLs, and Strategy Enablers
+    // Continuous Camera Orbit Tracking
+    // Generous Hitboxes on ALL Bodies
+    // ==========================================
+    class SolarSystem3D {
+      constructor(containerId) {
+        this.container = document.getElementById(containerId);
+        this.scene = null;
+        this.camera = null;
+        this.renderer = null;
+        this.controls = null;
+        this.clock = new THREE.Clock();
 
-    const pointsMat = new THREE.PointsMaterial({
-      size: pointSize,
-      map: particleTexture,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.85,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
+        this.celestialObjects = [];
+        this.orbitGroup = null;
+        this.labelsGroup = null;
+        this.asteroidGroup = null;
+        this.cometGroup = null;
 
-    const pointsMesh = new THREE.Points(pointsGeo, pointsMat);
-    group.add(pointsMesh);
+        this.speedMultiplier = 0.35;
+        this.isPaused = false;
+        this.showLabels = true;
+        this.showOrbits = true;
 
-    // 3. Esfera de colisión invisible para clics exactos de raycasting
-    const hitGeo = new THREE.SphereGeometry(radius * 1.25, 16, 16);
-    const hitMat = new THREE.MeshBasicMaterial({ visible: false });
-    const hitMesh = new THREE.Mesh(hitGeo, hitMat);
-    group.add(hitMesh);
+        this.raycaster = new THREE.Raycaster();
+        this.mouse = new THREE.Vector2();
+        this.hoveredObject = null;
 
-    return { group, pointsMesh, hitMesh };
-  }
+        // Camera Orbit Tracking System
+        this.trackedObject = null;
+        this.isFollowingTarget = false;
+        this.isFlyingToTarget = false;
+        this.flyStartTime = 0;
+        this.flyDuration = 1200;
+        this.flyStartTarget = new THREE.Vector3();
+        this.flyStartCam = new THREE.Vector3();
+        this.followOffset = new THREE.Vector3(60, 40, 80);
+        this.lastTargetPos = new THREE.Vector3();
 
-  // ==========================================================================
-  // 3. FONDO ESTELAR PROFUNDO (3500 ESTRELLAS BRILLANTES)
-  // ==========================================================================
-  function createDeepStarfield() {
-    const starCount = 3800;
-    const geometry = new THREE.BufferGeometry();
-    const positions = new Float32Array(starCount * 3);
-    const colors = new Float32Array(starCount * 3);
+        // 3D Tooltip DOM
+        this.tooltip = document.getElementById("solar-3d-tooltip");
+        this.ttName = document.getElementById("tt-name");
+        this.ttRole = document.getElementById("tt-role");
+        this.ttPillar = document.getElementById("tt-pillar");
 
-    const palette = [
-      new THREE.Color(0xffffff),
-      new THREE.Color(0x38bdf8),
-      new THREE.Color(0xa7f3d0),
-      new THREE.Color(0xfef08a),
-      new THREE.Color(0xfbcfe8)
-    ];
+        this.trackingStatusPill = document.getElementById("tracking-status-pill");
+        this.trackedNameSpan = document.getElementById("tracked-object-name");
 
-    for (let i = 0; i < starCount; i++) {
-      const r = THREE.MathUtils.randFloat(900, 4800);
-      const theta = THREE.MathUtils.randFloat(0, Math.PI * 2);
-      const phi = THREE.MathUtils.randFloat(0, Math.PI);
+        this.onPointerMove = this.onPointerMove.bind(this);
+        this.onPointerDown = this.onPointerDown.bind(this);
+        this.onWindowResize = this.onWindowResize.bind(this);
+      }
 
-      positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-      positions[i * 3 + 2] = r * Math.cos(phi);
+      init() {
+        const width = this.container.clientWidth || window.innerWidth;
+        const height = this.container.clientHeight || window.innerHeight;
 
-      const col = palette[Math.floor(Math.random() * palette.length)];
-      colors[i * 3] = col.r;
-      colors[i * 3 + 1] = col.g;
-      colors[i * 3 + 2] = col.b;
-    }
+        this.scene = new THREE.Scene();
+        this.scene.fog = new THREE.FogExp2(0x020617, 0.00045);
 
-    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        this.camera = new THREE.PerspectiveCamera(45, width / height, 1, 6000);
+        this.camera.position.set(0, 520, 920);
 
-    const material = new THREE.PointsMaterial({
-      size: 3.5,
-      map: particleTexture,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.9,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
+        this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+        this.renderer.setSize(width, height);
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        this.renderer.toneMappingExposure = 1.25;
+        this.container.appendChild(this.renderer.domElement);
 
-    const starfield = new THREE.Points(geometry, material);
-    scene.add(starfield);
-    return starfield;
-  }
+        this.controls = new THREE.OrbitControls(this.camera, this.renderer.domElement);
+        this.controls.enableDamping = true;
+        this.controls.dampingFactor = 0.05;
+        this.controls.maxDistance = 2400;
+        this.controls.minDistance = 25;
+        this.controls.maxPolarAngle = Math.PI / 2 + 0.15;
 
-  const starfield = createDeepStarfield();
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.45);
+        this.scene.add(ambientLight);
 
-  // ==========================================================================
-  // 4. SOL CENTRAL (IVAN VELAZCO) EN NUBE DE PARTÍCULAS DORADAS
-  // ==========================================================================
-  const interactiveObjects = [];
-  const celestialNodesMap = new Map();
-  const allLabels = [];
+        const sunPointLight = new THREE.PointLight(0xfffae0, 2.8, 3000, 0.85);
+        sunPointLight.position.set(0, 0, 0);
+        this.scene.add(sunPointLight);
 
-  const sunData = data.solar3d;
-  const sunRadius = sunData.size || 44;
+        this.orbitGroup = new THREE.Group();
+        this.scene.add(this.orbitGroup);
 
-  const { group: sunGroup, pointsMesh: sunPoints, hitMesh: sunHit } = createParticlePlanet(
-    sunRadius,
-    '#facc15',
-    1800,
-    5.5
-  );
-  scene.add(sunGroup);
+        this.labelsGroup = new THREE.Group();
+        this.scene.add(this.labelsGroup);
 
-  // Corona / Halo solar expansivo
-  const sunCoronaGeo = new THREE.SphereGeometry(sunRadius * 1.5, 32, 32);
-  const sunCoronaMat = new THREE.MeshBasicMaterial({
-    color: 0xf59e0b,
-    transparent: true,
-    opacity: 0.18,
-    side: THREE.BackSide,
-    blending: THREE.AdditiveBlending
-  });
-  const sunCoronaMesh = new THREE.Mesh(sunCoronaGeo, sunCoronaMat);
-  sunGroup.add(sunCoronaMesh);
+        this.createStarfield();
+        this.createSolarHierarchy();
+        this.createAsteroidBelt();
+        this.setupComet();
 
-  // Metadata y raycast
-  sunHit.userData = { ...sunData, group: sunGroup, isSun: true };
-  interactiveObjects.push(sunHit);
-  celestialNodesMap.set(sunData.id, sunHit);
+        this.container.addEventListener("pointermove", this.onPointerMove);
+        this.container.addEventListener("pointerdown", this.onPointerDown);
+        window.addEventListener("resize", this.onWindowResize);
 
-  // ==========================================================================
-  // 5. HELPER PARA ETIQUETAS DE TEXTO HUD (SPRITES DE ALTA RESOLUCIÓN)
-  // ==========================================================================
-  function createPillSprite(badgeCode, name, title, borderColorHex) {
-    const canvas = document.createElement('canvas');
-    canvas.width = 512;
-    canvas.height = 160;
-    const ctx = canvas.getContext('2d');
+        this.animate = this.animate.bind(this);
+        requestAnimationFrame(this.animate);
+      }
 
-    // Fondo estilo pill translúcido
-    ctx.fillStyle = 'rgba(7, 13, 30, 0.88)';
-    ctx.roundRect(14, 18, 484, 124, 26);
-    ctx.fill();
-    ctx.lineWidth = 4;
-    ctx.strokeStyle = borderColorHex || '#00a3e0';
-    ctx.stroke();
+      createBillboardLabel(mainText, subText, accentColor, scaleX = 40, scaleY = 12.5) {
+        const canvas = document.createElement("canvas");
+        canvas.width = 512;
+        canvas.height = 160;
+        const ctx = canvas.getContext("2d");
 
-    // Badge circular a la izquierda
-    ctx.beginPath();
-    ctx.arc(60, 80, 32, 0, Math.PI * 2);
-    ctx.fillStyle = borderColorHex || '#00a3e0';
-    ctx.fill();
+        // Rounded pill background
+        ctx.fillStyle = "rgba(4, 10, 26, 0.94)";
+        const x = 12, y = 12, w = 488, h = 136, r = 24;
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+        ctx.fill();
 
-    // Texto del badge
-    ctx.fillStyle = '#000000';
-    ctx.font = 'bold 24px "Space Grotesk", monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText(badgeCode || 'RO', 60, 88);
+        // Glowing border
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = accentColor || "#86BC25";
+        ctx.stroke();
 
-    // Nombre principal
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 34px "Plus Jakarta Sans", sans-serif';
-    ctx.textAlign = 'left';
-    ctx.fillText(name, 110, 68);
+        // Accent indicator dot
+        ctx.fillStyle = accentColor || "#86BC25";
+        ctx.beginPath();
+        ctx.arc(52, 60, 14, 0, Math.PI * 2);
+        ctx.fill();
 
-    // Rol / Subtítulo
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
-    const sub = title.length > 28 ? title.substring(0, 26) + '...' : title;
-    ctx.fillText(sub, 110, 110);
+        // Main Name text
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = 'bold 30px "Plus Jakarta Sans", sans-serif';
+        ctx.textBaseline = "middle";
+        ctx.fillText(mainText, 80, 58);
 
-    const texture = new THREE.CanvasTexture(canvas);
-    const spriteMat = new THREE.SpriteMaterial({
-      map: texture,
-      transparent: true,
-      depthTest: false,
-      depthWrite: false
-    });
-    const sprite = new THREE.Sprite(spriteMat);
-    sprite.scale.set(44, 13.8, 1);
-    allLabels.push(sprite);
-    return sprite;
-  }
+        // Subtitle / Role
+        ctx.fillStyle = accentColor || "#86BC25";
+        ctx.font = '600 20px "Inter", sans-serif';
+        ctx.fillText(subText, 80, 100);
 
-  // Label del Sol
-  const sunSprite = createPillSprite(sunData.code, 'Ivan Velazco', 'AI&Data Offering Lead', '#facc15');
-  sunSprite.position.set(0, sunRadius + 22, 0);
-  sunGroup.add(sunSprite);
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.minFilter = THREE.LinearFilter;
+        texture.generateMipmaps = false;
 
-  // ==========================================================================
-  // 6. GENERACIÓN DE ÓRBITAS, PLANETAS GIGANTES Y LÍDERES FUNCIONALES
-  // ==========================================================================
-  const orbitPivots = [];
-  const orbitRingsGroup = new THREE.Group();
-  scene.add(orbitRingsGroup);
-
-  function createOrbitRingLine(radius, colorHex = '#ffffff', opacity = 0.16) {
-    const segments = 160;
-    const ringGeo = new THREE.BufferGeometry();
-    const positions = new Float32Array((segments + 1) * 3);
-
-    for (let i = 0; i <= segments; i++) {
-      const theta = (i / segments) * Math.PI * 2;
-      positions[i * 3] = Math.cos(theta) * radius;
-      positions[i * 3 + 1] = 0;
-      positions[i * 3 + 2] = Math.sin(theta) * radius;
-    }
-
-    ringGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    const ringMat = new THREE.LineBasicMaterial({
-      color: new THREE.Color(colorHex),
-      transparent: true,
-      opacity: opacity
-    });
-    const line = new THREE.Line(ringGeo, ringMat);
-    orbitRingsGroup.add(line);
-    return line;
-  }
-
-  // Anillos de partículas estilo Saturno
-  function createParticleRing(parentGroup, innerR, outerR, colorHex, particleCount = 450) {
-    const geo = new THREE.BufferGeometry();
-    const pos = new Float32Array(particleCount * 3);
-    const col = new Float32Array(particleCount * 3);
-    const baseColor = new THREE.Color(colorHex);
-
-    for (let i = 0; i < particleCount; i++) {
-      const theta = Math.random() * Math.PI * 2;
-      const r = THREE.MathUtils.randFloat(innerR, outerR);
-      pos[i * 3] = Math.cos(theta) * r;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 2;
-      pos[i * 3 + 2] = Math.sin(theta) * r;
-
-      col[i * 3] = baseColor.r;
-      col[i * 3 + 1] = baseColor.g;
-      col[i * 3 + 2] = baseColor.b;
-    }
-
-    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-
-    const mat = new THREE.PointsMaterial({
-      size: 2.8,
-      map: particleTexture,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.65,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
-
-    const ringPoints = new THREE.Points(geo, mat);
-    ringPoints.rotation.x = Math.PI / 2.3;
-    parentGroup.add(ringPoints);
-  }
-
-  // Helper para construir un Planeta en el Universo
-  function buildParticleSystemPlanet(node, isMajorGiant = false) {
-    const pivot = new THREE.Group();
-    scene.add(pivot);
-
-    // Trazar línea de órbita concéntrica alrededor del Sol
-    createOrbitRingLine(node.orbitDist, node.color, isMajorGiant ? 0.25 : 0.14);
-
-    // Construir planeta con nube de partículas
-    const pRadius = node.size || 20;
-    const pCount = isMajorGiant ? 1000 : 500;
-    const { group: planetGroup, pointsMesh: pPoints, hitMesh: pHit } = createParticlePlanet(
-      pRadius,
-      node.color,
-      pCount,
-      isMajorGiant ? 4.2 : 3.2
-    );
-
-    // Posición inicial desfasada en ángulo
-    const startAngle = Math.random() * Math.PI * 2;
-    planetGroup.position.set(
-      Math.cos(startAngle) * node.orbitDist,
-      (Math.random() - 0.5) * 12,
-      Math.sin(startAngle) * node.orbitDist
-    );
-    pivot.add(planetGroup);
-
-    // Anillo si es un MOL gigante
-    if (node.ring) {
-      createParticleRing(planetGroup, pRadius * 1.35, pRadius * 2.2, node.color, 500);
-    }
-
-    // Label flotante
-    const sprite = createPillSprite(node.code, node.name, node.title, node.color);
-    sprite.position.set(0, pRadius + 18, 0);
-    planetGroup.add(sprite);
-
-    // Metadata y raycast
-    pHit.userData = { ...node, group: planetGroup, isMajorGiant };
-    interactiveObjects.push(pHit);
-    celestialNodesMap.set(node.id, pHit);
-
-    orbitPivots.push({
-      group: pivot,
-      baseSpeed: node.orbitSpeed || 0.005,
-      planetGroup: planetGroup
-    });
-
-    // ------------------------------------------------------------------------
-    // CONSTRUIR SATÉLITES / LUNAS QUE ORBITAN A ESTE PLANETA
-    // ------------------------------------------------------------------------
-    const satellites = node.satellites || [];
-    satellites.forEach((sat, sIdx) => {
-      const satPivot = new THREE.Group();
-      planetGroup.add(satPivot);
-
-      const satDist = pRadius * 1.3 + (sIdx + 1) * 16;
-      const sRadius = sat.size || 8;
-      const { group: satGroup, hitMesh: sHit } = createParticlePlanet(sRadius, sat.color || '#38bdf8', 250, 2.5);
-
-      const satAngle = (sIdx / satellites.length) * Math.PI * 2;
-      satGroup.position.set(
-        Math.cos(satAngle) * satDist,
-        (Math.random() - 0.5) * 6,
-        Math.sin(satAngle) * satDist
-      );
-      satPivot.add(satGroup);
-
-      // Label satélite
-      const sSprite = createPillSprite(sat.code, sat.name, sat.title, sat.color);
-      sSprite.scale.set(30, 9.5, 1);
-      sSprite.position.set(0, sRadius + 12, 0);
-      satGroup.add(sSprite);
-
-      sHit.userData = { ...sat, group: satGroup, parentPlanet: node };
-      interactiveObjects.push(sHit);
-      celestialNodesMap.set(sat.id, sHit);
-
-      orbitPivots.push({
-        group: satPivot,
-        baseSpeed: 0.015 + sIdx * 0.004,
-        planetGroup: satGroup
-      });
-
-      // Lunas menores de nivel 3 (Coordinadores / KLs)
-      const moons = sat.moons || [];
-      moons.forEach((moon, mIdx) => {
-        const moonPivot = new THREE.Group();
-        satGroup.add(moonPivot);
-
-        const moonDist = sRadius * 1.2 + (mIdx + 1) * 8;
-        const mRadius = moon.size || 5;
-        const { group: moonGroup, hitMesh: mHit } = createParticlePlanet(mRadius, moon.color || '#ade8f4', 120, 2.0);
-
-        const moonAngle = (mIdx / moons.length) * Math.PI * 2;
-        moonGroup.position.set(Math.cos(moonAngle) * moonDist, 0, Math.sin(moonAngle) * moonDist);
-        moonPivot.add(moonGroup);
-
-        mHit.userData = { ...moon, group: moonGroup, parentSatellite: sat };
-        interactiveObjects.push(mHit);
-        celestialNodesMap.set(moon.id, mHit);
-
-        orbitPivots.push({
-          group: moonPivot,
-          baseSpeed: 0.03 + mIdx * 0.008,
-          planetGroup: moonGroup
+        const spriteMat = new THREE.SpriteMaterial({
+          map: texture,
+          transparent: true,
+          depthTest: false,
+          depthWrite: false
         });
-      });
-    });
-  }
+        const sprite = new THREE.Sprite(spriteMat);
+        sprite.scale.set(scaleX, scaleY, 1);
+        return sprite;
+      }
 
-  // Construir los 3 PLANETAS GIGANTES (MOLs)
-  data.solar3d.majorPlanets.forEach(mol => buildParticleSystemPlanet(mol, true));
+      createNoiseTexture(baseHex, ringHex) {
+        const canvas = document.createElement("canvas");
+        canvas.width = 256;
+        canvas.height = 256;
+        const ctx = canvas.getContext("2d");
 
-  // Construir los 5 LÍDERES FUNCIONALES DIRECTOS
-  data.solar3d.functionalPlanets.forEach(func => buildParticleSystemPlanet(func, false));
+        const grad = ctx.createLinearGradient(0, 0, 256, 256);
+        grad.addColorStop(0, baseHex);
+        grad.addColorStop(0.5, ringHex);
+        grad.addColorStop(1, baseHex);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 256, 256);
 
-  // ==========================================================================
-  // 7. COMETA ELÍPTICO: PAMELA ESQUIVEL (EVALUATOR & PARTNER STRATEGIC)
-  // ==========================================================================
-  // Tal como se observa en la referencia visual, un cometa luminoso con estela
-  const cometPivot = new THREE.Group();
-  scene.add(cometPivot);
-
-  const cometRadius = 13;
-  const { group: cometGroup, hitMesh: cometHit } = createParticlePlanet(
-    cometRadius,
-    '#f43f5e',
-    650,
-    3.8
-  );
-
-  // Label del Cometa con estilo vibrante magenta
-  const cometSprite = createPillSprite('PE', 'Pamela Esquivel', 'Cometa - Evaluator & Partner', '#f43f5e');
-  cometSprite.position.set(0, cometRadius + 16, 0);
-  cometGroup.add(cometSprite);
-
-  // Estela de partículas luminosas del cometa (Tail)
-  const tailCount = 200;
-  const tailGeo = new THREE.BufferGeometry();
-  const tailPos = new Float32Array(tailCount * 3);
-  const tailCol = new Float32Array(tailCount * 3);
-  const tailBaseCol = new THREE.Color('#fb7185');
-
-  for (let i = 0; i < tailCount; i++) {
-    const t = i / tailCount;
-    tailPos[i * 3] = -t * 140; // Estela hacia atrás
-    tailPos[i * 3 + 1] = (Math.random() - 0.5) * 6;
-    tailPos[i * 3 + 2] = (Math.random() - 0.5) * 10;
-
-    tailCol[i * 3] = tailBaseCol.r;
-    tailCol[i * 3 + 1] = tailBaseCol.g;
-    tailCol[i * 3 + 2] = tailBaseCol.b;
-  }
-  tailGeo.setAttribute('position', new THREE.BufferAttribute(tailPos, 3));
-  tailGeo.setAttribute('color', new THREE.BufferAttribute(tailCol, 3));
-
-  const tailMat = new THREE.PointsMaterial({
-    size: 4.5,
-    map: particleTexture,
-    vertexColors: true,
-    transparent: true,
-    opacity: 0.75,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false
-  });
-  const cometTail = new THREE.Points(tailGeo, tailMat);
-  cometGroup.add(cometTail);
-
-  cometPivot.add(cometGroup);
-
-  // Datos de Pamela Esquivel para Raycast & Drawer
-  cometHit.userData = {
-    id: 'comet_pamela',
-    name: 'Pamela Esquivel',
-    title: 'Evaluator & Strategic Partner',
-    tierName: 'Cometa Especial',
-    code: 'PE',
-    color: '#f43f5e',
-    email: 'paesquivel@deloitte.com',
-    location: 'ADMX Core',
-    sapCategory: 'Gerente / Partner',
-    desc: 'Líder clave y evaluadora estratégica histórica en la evolución de los roles de contribución, coaching y gobernanza de talento de AI&DATA.',
-    allRoles: [
-      { name: 'Evaluator & Partner', status: 'ACTIVE', type: 'Leadership', evaluator: 'Offering Board' },
-      { name: 'G&D Strategy Partner', status: 'ACTIVE', type: 'Portfolio', evaluator: 'Ivan Velazco' }
-    ],
-    group: cometGroup
-  };
-  interactiveObjects.push(cometHit);
-  celestialNodesMap.set('comet_pamela', cometHit);
-
-  // Órbita elíptica del cometa
-  let cometAngle = 0;
-
-  // ==========================================================================
-  // 8. BUCLE DE ANIMACIÓN Y RENDERIZADO 3D (CON VELOCIDAD CONTROLABLE)
-  // ==========================================================================
-  function animate() {
-    requestAnimationFrame(animate);
-
-    // Rotación del Sol y corona
-    sunGroup.rotation.y += 0.003 * speedMultiplier;
-    sunCoronaMesh.rotation.y -= 0.002 * speedMultiplier;
-
-    // Deriva estelar suave
-    starfield.rotation.y += 0.00015;
-
-    // Rotación de los sistemas planetarios con velocidad ajustable
-    if (isRotating && speedMultiplier > 0) {
-      orbitPivots.forEach(p => {
-        p.group.rotation.y += p.baseSpeed * speedMultiplier;
-        if (p.planetGroup) {
-          p.planetGroup.rotation.y += 0.006 * speedMultiplier;
+        ctx.fillStyle = "rgba(255, 255, 255, 0.06)";
+        for (let i = 0; i < 40; i++) {
+          ctx.fillRect(0, Math.random() * 256, 256, Math.random() * 12);
         }
-      });
-
-      // Movimiento elíptico especial del Cometa Pamela Esquivel
-      cometAngle += 0.005 * speedMultiplier;
-      const cometA = 270; // Semieje mayor
-      const cometB = 140; // Semieje menor
-      cometGroup.position.set(
-        Math.cos(cometAngle) * cometA,
-        Math.sin(cometAngle * 2) * 18,
-        Math.sin(cometAngle) * cometB
-      );
-      // Orientar estela hacia la tangente opuesta
-      cometGroup.rotation.y = -cometAngle + Math.PI / 2;
-    }
-
-    controls.update();
-    renderer.render(scene, camera);
-  }
-
-  animate();
-
-  // ==========================================================================
-  // 9. CONTROLES DE VELOCIDAD, ROTACIÓN Y ETIQUETAS
-  // ==========================================================================
-  const speedSlider = document.getElementById('speed-slider');
-  const speedValText = document.getElementById('speed-val');
-
-  speedSlider.addEventListener('input', (e) => {
-    speedMultiplier = parseFloat(e.target.value);
-    speedValText.textContent = `${speedMultiplier.toFixed(1)}x`;
-  });
-
-  const toggleOrbitBtn = document.getElementById('toggle-orbit-anim');
-  toggleOrbitBtn.addEventListener('click', () => {
-    isRotating = !isRotating;
-    toggleOrbitBtn.classList.toggle('active', isRotating);
-    toggleOrbitBtn.querySelector('span').textContent = isRotating ? 'Giro' : 'Pausa';
-    playSound('toggle');
-  });
-
-  const toggleRingsBtn = document.getElementById('toggle-rings');
-  toggleRingsBtn.addEventListener('click', () => {
-    showOrbits = !showOrbits;
-    orbitRingsGroup.visible = showOrbits;
-    toggleRingsBtn.classList.toggle('active', showOrbits);
-    playSound('toggle');
-  });
-
-  const toggleLabelsBtn = document.getElementById('toggle-labels');
-  toggleLabelsBtn.addEventListener('click', () => {
-    showLabels = !showLabels;
-    allLabels.forEach(lbl => lbl.visible = showLabels);
-    toggleLabelsBtn.classList.toggle('active', showLabels);
-    playSound('toggle');
-  });
-
-  document.getElementById('reset-cam-btn').addEventListener('click', () => {
-    camera.position.set(0, 360, 720);
-    controls.target.set(0, 0, 0);
-    playSound('whoosh');
-  });
-
-  // ==========================================================================
-  // 10. INTERACCIÓN DE CLICS (RAYCASTING 3D CON VIAJE DE CÁMARA)
-  // ==========================================================================
-  const raycaster = new THREE.Raycaster();
-  const mouse = new THREE.Vector2();
-
-  function onPointerDown(event) {
-    if (event.target.closest('.glass-header, .system-filter-bar, .glass-drawer, .modal-backdrop, .solar-hud')) {
-      return;
-    }
-
-    mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
-    mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
-
-    raycaster.setFromCamera(mouse, camera);
-    const intersects = raycaster.intersectObjects(interactiveObjects, false);
-
-    if (intersects.length > 0) {
-      const targetMesh = intersects[0].object;
-      const nodeData = targetMesh.userData;
-      if (nodeData) {
-        openNodeDrawer(nodeData);
-        travelCameraToTarget(nodeData.group || targetMesh);
-        playSound('click');
+        return new THREE.CanvasTexture(canvas);
       }
-    }
-  }
 
-  window.addEventListener('pointerdown', onPointerDown);
+      createStarfield() {
+        const starGeo = new THREE.BufferGeometry();
+        const starCount = 3800;
+        const starPositions = new Float32Array(starCount * 3);
+        const starColors = new Float32Array(starCount * 3);
 
-  function travelCameraToTarget(object3D) {
-    const worldPos = new THREE.Vector3();
-    object3D.getWorldPosition(worldPos);
+        const palette = [
+          new THREE.Color(0xffffff),
+          new THREE.Color(0x86bc25),
+          new THREE.Color(0x00f0ff),
+          new THREE.Color(0x0066ff),
+          new THREE.Color(0xffb800)
+        ];
 
-    const targetCamPos = new THREE.Vector3()
-      .copy(worldPos)
-      .add(new THREE.Vector3(60, 45, 120));
+        for (let i = 0; i < starCount * 3; i += 3) {
+          const r = 1800 + Math.random() * 2200;
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.acos(Math.random() * 2 - 1);
 
-    const startTime = performance.now();
-    const duration = 1200;
-    const initialCamPos = camera.position.clone();
-    const initialControlsTarget = controls.target.clone();
+          starPositions[i] = r * Math.sin(phi) * Math.cos(theta);
+          starPositions[i + 1] = r * Math.sin(phi) * Math.sin(theta);
+          starPositions[i + 2] = r * Math.cos(phi);
 
-    function updateCamera(now) {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const ease = 1 - Math.pow(1 - progress, 3);
+          const c = palette[Math.floor(Math.random() * palette.length)];
+          starColors[i] = c.r;
+          starColors[i + 1] = c.g;
+          starColors[i + 2] = c.b;
+        }
 
-      camera.position.lerpVectors(initialCamPos, targetCamPos, ease);
-      controls.target.lerpVectors(initialControlsTarget, worldPos, ease);
+        starGeo.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
+        starGeo.setAttribute("color", new THREE.BufferAttribute(starColors, 3));
 
-      if (progress < 1) {
-        requestAnimationFrame(updateCamera);
+        const starMat = new THREE.PointsMaterial({
+          size: 2.2,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.85
+        });
+
+        this.scene.add(new THREE.Points(starGeo, starMat));
       }
-    }
 
-    requestAnimationFrame(updateCamera);
-    playSound('whoosh');
-  }
+      createSolarHierarchy() {
+        const nodes = window.SOLAR_SYSTEM_DATA || [];
+        const objMap = {};
 
-  // ==========================================================================
-  // 11. QUICK JUMP CHIPS
-  // ==========================================================================
-  document.querySelectorAll('#quick-jump-chips .chip').forEach(chip => {
-    chip.addEventListener('click', () => {
-      document.querySelectorAll('#quick-jump-chips .chip').forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
+        // 1. Sun and Level 1 Major Planets
+        nodes.forEach(node => {
+          if (node.tier === 0) {
+            // Sun: Ivan Velazco
+            const sunGeo = new THREE.SphereGeometry(node.size, 48, 48);
+            const sunMat = new THREE.MeshStandardMaterial({
+              color: 0xffb800,
+              emissive: 0xffa500,
+              emissiveIntensity: 1.8,
+              roughness: 0.2
+            });
+            const sunMesh = new THREE.Mesh(sunGeo, sunMat);
+            this.scene.add(sunMesh);
 
-      const targetId = chip.getAttribute('data-target');
-      if (targetId === 'sun') {
-        travelCameraToTarget(sunGroup);
-      } else if (targetId === 'all_functional') {
-        camera.position.set(0, 560, 720);
-        controls.target.set(0, 0, 0);
-      } else {
-        const hit = celestialNodesMap.get(targetId);
-        if (hit && hit.userData.group) {
-          travelCameraToTarget(hit.userData.group);
+            // Sun Golden Concentric Waves
+            for (let w = 1; w <= 3; w++) {
+              const ringGeo = new THREE.RingGeometry(node.size * (1 + w * 0.45), node.size * (1 + w * 0.45) + 1.8, 64);
+              const ringMat = new THREE.MeshBasicMaterial({
+                color: 0xffc700,
+                side: THREE.DoubleSide,
+                transparent: true,
+                opacity: 0.35 - (w * 0.08)
+              });
+              const waveMesh = new THREE.Mesh(ringGeo, ringMat);
+              waveMesh.rotation.x = Math.PI / 2;
+              this.scene.add(waveMesh);
+            }
+
+            const coronaGeo = new THREE.SphereGeometry(node.size * 1.35, 32, 32);
+            const coronaMat = new THREE.MeshBasicMaterial({
+              color: 0xffd700,
+              transparent: true,
+              opacity: 0.22,
+              blending: THREE.AdditiveBlending
+            });
+            this.scene.add(new THREE.Mesh(coronaGeo, coronaMat));
+
+            // Default Visible Label for Sun
+            const sunLabel = this.createBillboardLabel("☀️ Ivan Velazco", "AI & DATA Offering Leader", "#FFB800", 52, 16.25);
+            sunLabel.position.set(0, node.size + 18, 0);
+            sunMesh.add(sunLabel);
+            this.labelsGroup.add(sunLabel);
+
+            // Generous hit box
+            const hitMesh = new THREE.Mesh(
+              new THREE.SphereGeometry(node.size * 1.6, 12, 12),
+              new THREE.MeshBasicMaterial({ visible: false })
+            );
+            sunMesh.add(hitMesh);
+
+            const ref = {
+              id: node.id,
+              mesh: sunMesh,
+              nodeData: node,
+              type: "sun",
+              parentObj: null,
+              orbitRadius: 0,
+              orbitSpeed: 0,
+              angle: 0
+            };
+            this.celestialObjects.push(ref);
+            objMap[node.id] = ref;
+            sunMesh.userData = ref;
+            hitMesh.userData = ref;
+
+          } else if (node.tier === 1) {
+            // Major Planets: The 3 MOLs and the 5 Strategy Enablers
+            const pTexture = this.createNoiseTexture(node.color, "#030a1c");
+            const pGeo = new THREE.SphereGeometry(node.size, 36, 36);
+            const pMat = new THREE.MeshStandardMaterial({
+              map: pTexture,
+              roughness: 0.6,
+              metalness: 0.2
+            });
+            const pMesh = new THREE.Mesh(pGeo, pMat);
+
+            const atmoGeo = new THREE.SphereGeometry(node.size * 1.15, 32, 32);
+            const atmoMat = new THREE.MeshBasicMaterial({
+              color: new THREE.Color(node.color),
+              transparent: true,
+              opacity: 0.25,
+              blending: THREE.AdditiveBlending
+            });
+            pMesh.add(new THREE.Mesh(atmoGeo, atmoMat));
+
+            // Orbital Path Line around Sun
+            const curve = new THREE.EllipseCurve(0, 0, node.orbitRadius, node.orbitRadius, 0, 2 * Math.PI, false, 0);
+            const pts = curve.getPoints(128);
+            const oGeo = new THREE.BufferGeometry().setFromPoints(pts);
+            const oMat = new THREE.LineBasicMaterial({
+              color: new THREE.Color(node.color),
+              transparent: true,
+              opacity: 0.22
+            });
+            const oLine = new THREE.Line(oGeo, oMat);
+            oLine.rotation.x = Math.PI / 2;
+            this.orbitGroup.add(oLine);
+
+            this.scene.add(pMesh);
+
+            // DEFAULT VISIBLE LABEL: Exactly one per major planet (MOLs & Enablers)!
+            const isMOL = node.id.startsWith("mol-");
+            const labelScaleX = isMOL ? 42 : 36;
+            const labelScaleY = isMOL ? 13.1 : 11.25;
+            const pLabel = this.createBillboardLabel(node.name, node.role, node.color, labelScaleX, labelScaleY);
+            pLabel.position.set(0, node.size + 14, 0);
+            pMesh.add(pLabel);
+            this.labelsGroup.add(pLabel);
+
+            // Generous hit box
+            const hitMesh = new THREE.Mesh(
+              new THREE.SphereGeometry(Math.max(node.size * 1.8, 18), 12, 12),
+              new THREE.MeshBasicMaterial({ visible: false })
+            );
+            pMesh.add(hitMesh);
+
+            const ref = {
+              id: node.id,
+              mesh: pMesh,
+              nodeData: node,
+              type: "planet",
+              parentObj: objMap["ivan-velazco"],
+              orbitRadius: node.orbitRadius,
+              orbitSpeed: node.orbitSpeed,
+              angle: Math.random() * Math.PI * 2,
+              childrenRefs: []
+            };
+            this.celestialObjects.push(ref);
+            objMap[node.id] = ref;
+            pMesh.userData = ref;
+            hitMesh.userData = ref;
+          }
+        });
+
+        // 2. Second pass: Level 2 (TGLs, Managers, Champions)
+        nodes.forEach(node => {
+          if (node.tier === 2) {
+            const parent = objMap[node.parentId] || objMap["mol-luis-martinez"];
+            const tglGeo = new THREE.SphereGeometry(node.size, 24, 24);
+            const tglMat = new THREE.MeshStandardMaterial({
+              color: new THREE.Color(node.color),
+              roughness: 0.5,
+              metalness: 0.3
+            });
+            const tglMesh = new THREE.Mesh(tglGeo, tglMat);
+            this.scene.add(tglMesh);
+
+            // Glowing atmosphere
+            const glowGeo = new THREE.SphereGeometry(node.size * 1.3, 16, 16);
+            const glowMat = new THREE.MeshBasicMaterial({
+              color: new THREE.Color(node.color),
+              transparent: true,
+              opacity: 0.35,
+              blending: THREE.AdditiveBlending
+            });
+            tglMesh.add(new THREE.Mesh(glowGeo, glowMat));
+
+            // Generous hit box
+            const hitMesh = new THREE.Mesh(
+              new THREE.SphereGeometry(Math.max(node.size * 2.2, 12), 10, 10),
+              new THREE.MeshBasicMaterial({ visible: false })
+            );
+            tglMesh.add(hitMesh);
+
+            const ref = {
+              id: node.id,
+              mesh: tglMesh,
+              nodeData: node,
+              type: "tgl",
+              parentObj: parent,
+              orbitRadius: node.orbitRadius || 35,
+              orbitSpeed: node.orbitSpeed || 0.02,
+              angle: Math.random() * Math.PI * 2,
+              childrenRefs: []
+            };
+            this.celestialObjects.push(ref);
+            objMap[node.id] = ref;
+            tglMesh.userData = ref;
+            hitMesh.userData = ref;
+            if (parent && parent.childrenRefs) parent.childrenRefs.push(ref);
+          }
+        });
+
+        // 3. Third pass: Level 3 & 4 (Knowledge Leads, Coordinators, Specialists)
+        nodes.forEach(node => {
+          if (node.tier >= 3 && node.tier !== "comet") {
+            const parent = objMap[node.parentId] || objMap["tgl-ricardo-haro"] || objMap["mol-luis-martinez"];
+            const satGeo = new THREE.SphereGeometry(node.size || 3.2, 16, 16);
+            const satMat = new THREE.MeshStandardMaterial({
+              color: new THREE.Color(node.color),
+              roughness: 0.6
+            });
+            const satMesh = new THREE.Mesh(satGeo, satMat);
+            this.scene.add(satMesh);
+
+            // Generous hit box
+            const hitMesh = new THREE.Mesh(
+              new THREE.SphereGeometry(Math.max((node.size || 3.2) * 2.5, 9), 8, 8),
+              new THREE.MeshBasicMaterial({ visible: false })
+            );
+            satMesh.add(hitMesh);
+
+            const ref = {
+              id: node.id,
+              mesh: satMesh,
+              nodeData: node,
+              type: "moon",
+              parentObj: parent,
+              orbitRadius: node.orbitRadius || 18,
+              orbitSpeed: node.orbitSpeed || 0.035,
+              angle: Math.random() * Math.PI * 2
+            };
+            this.celestialObjects.push(ref);
+            objMap[node.id] = ref;
+            satMesh.userData = ref;
+            hitMesh.userData = ref;
+            if (parent && parent.childrenRefs) parent.childrenRefs.push(ref);
+          }
+        });
+      }
+
+      createAsteroidBelt() {
+        const pool = window.MASTER_WITHOUT_ROLE || [];
+        if (pool.length === 0) return;
+
+        this.asteroidGroup = new THREE.Group();
+        this.scene.add(this.asteroidGroup);
+
+        const beltInnerR = 450;
+        const beltOuterR = 580;
+        const count = pool.length;
+
+        const astTexture = this.createNoiseTexture("#64748b", "#94a3b8");
+
+        pool.forEach((person, idx) => {
+          const angle = (idx / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.12;
+          const dist = beltInnerR + Math.random() * (beltOuterR - beltInnerR);
+          const yOff = (Math.random() - 0.5) * 45;
+
+          const size = 1.8 + Math.random() * 2.2;
+          const astGeo = new THREE.DodecahedronGeometry(size, 1);
+
+          const pos = astGeo.attributes.position;
+          for (let i = 0; i < pos.count; i++) {
+            const vx = pos.getX(i);
+            const vy = pos.getY(i);
+            const vz = pos.getZ(i);
+            const factor = 0.82 + Math.random() * 0.36;
+            pos.setXYZ(i, vx * factor, vy * factor, vz * factor);
+          }
+          astGeo.computeVertexNormals();
+
+          const astMat = new THREE.MeshStandardMaterial({
+            map: astTexture,
+            roughness: 0.9,
+            metalness: 0.1,
+            color: 0x94a3b8
+          });
+
+          const astMesh = new THREE.Mesh(astGeo, astMat);
+          astMesh.position.set(Math.cos(angle) * dist, yOff, Math.sin(angle) * dist);
+          astMesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
+
+          this.asteroidGroup.add(astMesh);
+
+          // Generous hit box for clicking asteroid
+          const hitMesh = new THREE.Mesh(
+            new THREE.SphereGeometry(Math.max(size * 2.8, 8), 8, 8),
+            new THREE.MeshBasicMaterial({ visible: false })
+          );
+          astMesh.add(hitMesh);
+
+          const objRef = {
+            id: `asteroid-${idx}`,
+            mesh: astMesh,
+            nodeData: {
+              id: `asteroid-${idx}`,
+              name: person.name,
+              role: "Talent Pool (Available for Assignment)",
+              acronym: "AST",
+              pillarId: "asteroid-belt",
+              pillarName: "Talent Pool (Asteroid Belt)",
+              tier: "asteroid",
+              color: "#94a3b8",
+              size: size,
+              sap: person.sap,
+              email: person.email,
+              location: person.location,
+              tech: [person.sap, person.location, "AI&DATA Talent Pool"],
+              bio: `${person.name} is an active practitioner in the AI&DATA Offering currently available in the talent pool for client engagements, skill certifications, and upcoming contribution roles in PY27.`,
+              responsibilities: [
+                "Participation in core client project delivery and sprint milestones",
+                "Available for application to open PY27 contribution opportunities",
+                "Ongoing skills acquisition, cloud certifications, and offering community events"
+              ],
+              hasRole: "NO"
+            },
+            type: "asteroid",
+            orbitRadius: dist,
+            orbitSpeed: 0.0016 + (Math.random() - 0.5) * 0.0005,
+            angle: angle
+          };
+
+          this.celestialObjects.push(objRef);
+          astMesh.userData = objRef;
+          hitMesh.userData = objRef;
+        });
+
+        const ringGeo = new THREE.RingGeometry(beltInnerR - 4, beltOuterR + 4, 128);
+        const ringMat = new THREE.MeshBasicMaterial({
+          color: 0x475569,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.08
+        });
+        const beltPlane = new THREE.Mesh(ringGeo, ringMat);
+        beltPlane.rotation.x = Math.PI / 2;
+        this.scene.add(beltPlane);
+      }
+
+      setupComet() {
+        const cometNode = (window.SOLAR_SYSTEM_DATA || []).find(n => n.id === "comet-pamela-esquivel");
+        if (!cometNode) return;
+
+        this.cometGroup = new THREE.Group();
+
+        const nucGeo = new THREE.SphereGeometry(3.8, 24, 24);
+        const nucMat = new THREE.MeshStandardMaterial({
+          color: 0xff0088,
+          emissive: 0xff0066,
+          emissiveIntensity: 1.8,
+          roughness: 0.2
+        });
+        const nucMesh = new THREE.Mesh(nucGeo, nucMat);
+        this.cometGroup.add(nucMesh);
+
+        // Comet Glowing Halo
+        const haloGeo = new THREE.SphereGeometry(5.2, 16, 16);
+        const haloMat = new THREE.MeshBasicMaterial({
+          color: 0xff33aa,
+          transparent: true,
+          opacity: 0.45,
+          blending: THREE.AdditiveBlending
+        });
+        this.cometGroup.add(new THREE.Mesh(haloGeo, haloMat));
+
+        // Billboard Label for Comet
+        const cometLabel = this.createBillboardLabel("☄️ Pamela Esquivel", "AI&DATA Offering Coordinator", "#FF0088", 38, 11.8);
+        cometLabel.position.set(0, 10, 0);
+        this.cometGroup.add(cometLabel);
+        this.labelsGroup.add(cometLabel);
+
+        // Generous hit box
+        const hitMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(12, 10, 10),
+          new THREE.MeshBasicMaterial({ visible: false })
+        );
+        nucMesh.add(hitMesh);
+
+        this.cometRef = {
+          id: cometNode.id,
+          mesh: this.cometGroup,
+          nodeData: cometNode,
+          type: "comet",
+          angle: 0
+        };
+        this.celestialObjects.push(this.cometRef);
+        nucMesh.userData = this.cometRef;
+        hitMesh.userData = this.cometRef;
+
+        this.scene.add(this.cometGroup);
+
+        // --- AUTHENTIC COMET DUST PARTICLES TRAIL (RASTRO DE POLVO) ---
+        this.trailLength = 110;
+        this.trailPositions = new Float32Array(this.trailLength * 3);
+        this.trailColors = new Float32Array(this.trailLength * 3);
+        this.cometHistory = [];
+
+        const trailGeo = new THREE.BufferGeometry();
+        trailGeo.setAttribute("position", new THREE.BufferAttribute(this.trailPositions, 3));
+        trailGeo.setAttribute("color", new THREE.BufferAttribute(this.trailColors, 3));
+
+        // Create glowing dust particle sprite texture
+        const dustCanvas = document.createElement("canvas");
+        dustCanvas.width = 64;
+        dustCanvas.height = 64;
+        const dctx = dustCanvas.getContext("2d");
+        const dgrad = dctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+        dgrad.addColorStop(0, "rgba(255, 255, 255, 1)");
+        dgrad.addColorStop(0.2, "rgba(255, 0, 136, 0.95)");
+        dgrad.addColorStop(0.55, "rgba(0, 240, 255, 0.45)");
+        dgrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+        dctx.fillStyle = dgrad;
+        dctx.fillRect(0, 0, 64, 64);
+        const dustTexture = new THREE.CanvasTexture(dustCanvas);
+
+        const trailMat = new THREE.PointsMaterial({
+          size: 8.5,
+          vertexColors: true,
+          map: dustTexture,
+          transparent: true,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+
+        this.cometTrailPoints = new THREE.Points(trailGeo, trailMat);
+        this.scene.add(this.cometTrailPoints);
+      }
+
+      updateComet(delta) {
+        if (!this.cometRef) return;
+        this.cometRef.angle += 0.012 * delta * 15;
+        const a = 420;
+        const b = 180;
+        const x = Math.cos(this.cometRef.angle) * a;
+        const z = Math.sin(this.cometRef.angle) * b;
+        const y = Math.sin(this.cometRef.angle * 2) * 60;
+        this.cometGroup.position.set(x, y, z);
+
+        // Update dust trail history
+        this.cometHistory.unshift({ x, y, z });
+        if (this.cometHistory.length > this.trailLength) {
+          this.cometHistory.pop();
+        }
+
+        if (this.cometTrailPoints) {
+          const posAttr = this.cometTrailPoints.geometry.attributes.position;
+          const colAttr = this.cometTrailPoints.geometry.attributes.color;
+
+          for (let i = 0; i < this.trailLength; i++) {
+            if (i < this.cometHistory.length) {
+              const h = this.cometHistory[i];
+              // Disperse dust particles slightly outward as they age
+              const dispersion = (i / this.trailLength) * 5.2;
+              const jitterX = (Math.sin(i * 1.7 + this.cometRef.angle * 5) - 0.5) * dispersion;
+              const jitterY = (Math.cos(i * 2.3 + this.cometRef.angle * 5) - 0.5) * dispersion;
+              const jitterZ = (Math.sin(i * 3.1 + this.cometRef.angle * 5) - 0.5) * dispersion;
+
+              posAttr.setXYZ(i, h.x + jitterX, h.y + jitterY, h.z + jitterZ);
+
+              // Color fades from hot magenta (#FF0088) to bright cyan to space
+              const life = 1 - (i / this.trailLength);
+              const r = life > 0.35 ? 1.0 * life : 0.2 * life;
+              const g = life > 0.65 ? 0.25 * life : (1 - life) * 0.9 * life;
+              const b_col = (1 - life) * 1.0 * life + 0.6 * life;
+              colAttr.setXYZ(i, r, g, b_col);
+            } else {
+              posAttr.setXYZ(i, x, y, z);
+              colAttr.setXYZ(i, 0, 0, 0);
+            }
+          }
+          posAttr.needsUpdate = true;
+          colAttr.needsUpdate = true;
         }
       }
-      playSound('toggle');
-    });
-  });
 
-  // ==========================================================================
-  // 12. DRAWER LATERAL DE DETALLES
-  // ==========================================================================
-  const drawer = document.getElementById('node-drawer');
-  const closeDrawerBtn = document.getElementById('close-drawer-btn');
+      onThemeChange(theme) {
+        if (!this.renderer) return;
+        if (theme === "light") {
+          this.renderer.setClearColor(0x0a1128, 1);
+        } else {
+          this.renderer.setClearColor(0x020617, 1);
+        }
+      }
 
-  closeDrawerBtn.addEventListener('click', () => drawer.classList.remove('open'));
+      animate() {
+        requestAnimationFrame(this.animate);
 
-  function openNodeDrawer(node) {
-    selectedNode = node;
-    drawer.classList.add('open');
+        const delta = Math.min(this.clock.getDelta(), 0.1);
+        const effectiveSpeed = this.isPaused ? 0 : this.speedMultiplier;
 
-    document.getElementById('drawer-name').textContent = node.name;
-    document.getElementById('drawer-title').textContent = node.title;
-    document.getElementById('drawer-code-badge').textContent = node.code || 'RO';
-    document.getElementById('drawer-type-badge').textContent = node.tierName || 'LÍDER';
-    document.getElementById('drawer-orbit-level').textContent = node.isSun ? 'Sol Central del Universo' : (node.tierName || 'Astro en Órbita');
+        // 1. Orbital position updates
+        this.celestialObjects.forEach(obj => {
+          if (obj.type === "planet") {
+            obj.angle += obj.orbitSpeed * delta * effectiveSpeed * 15;
+            obj.mesh.position.x = Math.cos(obj.angle) * obj.orbitRadius;
+            obj.mesh.position.z = Math.sin(obj.angle) * obj.orbitRadius;
+            obj.mesh.rotation.y += 0.012;
+          } else if (obj.type === "tgl" && obj.parentObj) {
+            obj.angle += obj.orbitSpeed * delta * effectiveSpeed * 15;
+            obj.mesh.position.x = obj.parentObj.mesh.position.x + Math.cos(obj.angle) * obj.orbitRadius;
+            obj.mesh.position.z = obj.parentObj.mesh.position.z + Math.sin(obj.angle) * obj.orbitRadius;
+            obj.mesh.position.y = obj.parentObj.mesh.position.y + Math.sin(obj.angle * 2) * 4;
+            obj.mesh.rotation.y += 0.018;
+          } else if (obj.type === "moon" && obj.parentObj) {
+            obj.angle += obj.orbitSpeed * delta * effectiveSpeed * 15;
+            obj.mesh.position.x = obj.parentObj.mesh.position.x + Math.cos(obj.angle) * obj.orbitRadius;
+            obj.mesh.position.z = obj.parentObj.mesh.position.z + Math.sin(obj.angle) * obj.orbitRadius;
+            obj.mesh.position.y = obj.parentObj.mesh.position.y + Math.sin(obj.angle * 2) * 2;
+            obj.mesh.rotation.y += 0.02;
+          } else if (obj.type === "asteroid") {
+            obj.angle += obj.orbitSpeed * delta * effectiveSpeed * 15;
+            obj.mesh.position.x = Math.cos(obj.angle) * obj.orbitRadius;
+            obj.mesh.position.z = Math.sin(obj.angle) * obj.orbitRadius;
+            obj.mesh.rotation.y += 0.01;
+          }
+        });
 
-    const sphere = document.getElementById('drawer-planet-sphere');
-    sphere.style.background = `radial-gradient(circle at 35% 35%, #fff 0%, ${node.color || '#00a3e0'} 65%, #0369a1 100%)`;
-    sphere.style.boxShadow = `0 0 25px ${node.color || '#00a3e0'}`;
+        this.updateComet(effectiveSpeed * delta);
 
-    document.getElementById('drawer-email').textContent = node.email || 'No disponible';
-    document.getElementById('drawer-location').textContent = node.location || 'ADMX';
-    document.getElementById('drawer-sap').textContent = node.sapCategory || 'Consultor / Líder';
-    document.getElementById('drawer-tier').textContent = node.tierName || 'Offering Core';
+        // 2. Real-time Camera Orbit Tracking
+        if (this.trackedObject && this.trackedObject.mesh) {
+          const currentTargetPos = new THREE.Vector3();
+          this.trackedObject.mesh.getWorldPosition(currentTargetPos);
 
-    const descBox = document.getElementById('drawer-desc');
-    if (node.desc) {
-      descBox.textContent = node.desc;
-    } else {
-      const matchedDescKey = Object.keys(data.descriptions).find(k => 
-        node.title.toLowerCase().includes(k.toLowerCase()) || 
-        (node.allRoles && node.allRoles.some(r => r.name.toLowerCase().includes(k.toLowerCase())))
-      );
-      if (matchedDescKey) {
-        descBox.textContent = data.descriptions[matchedDescKey];
-      } else {
-        descBox.textContent = `Responsable clave en el Offering de AI&DATA en el rol de ${node.title}, impulsando excelencia técnica y metodológica en ADMX.`;
+          if (this.isFlyingToTarget) {
+            const elapsed = performance.now() - this.flyStartTime;
+            const progress = Math.min(1, elapsed / this.flyDuration);
+            const ease = 1 - Math.pow(1 - progress, 3);
+
+            this.controls.target.lerpVectors(this.flyStartTarget, currentTargetPos, ease);
+            const desiredCamPos = currentTargetPos.clone().add(this.followOffset);
+            this.camera.position.lerpVectors(this.flyStartCam, desiredCamPos, ease);
+
+            if (progress >= 1) {
+              this.isFlyingToTarget = false;
+              this.isFollowingTarget = true;
+              this.lastTargetPos.copy(currentTargetPos);
+            }
+          } else if (this.isFollowingTarget) {
+            // Continually move camera with target as it orbits!
+            const deltaMove = currentTargetPos.clone().sub(this.lastTargetPos);
+            this.camera.position.add(deltaMove);
+            this.controls.target.copy(currentTargetPos);
+            this.lastTargetPos.copy(currentTargetPos);
+          }
+        }
+
+        this.controls.update();
+        this.renderer.render(this.scene, this.camera);
+      }
+
+      findNodeDataObject(obj) {
+        let cur = obj;
+        while (cur) {
+          if (cur.userData && cur.userData.nodeData) return cur.userData;
+          cur = cur.parent;
+        }
+        return null;
+      }
+
+      onPointerMove(e) {
+        const rect = this.renderer.domElement.getBoundingClientRect();
+        this.mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        this.mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+        this.raycaster.setFromCamera(this.mouse, this.camera);
+        const meshes = this.celestialObjects.map(o => o.mesh);
+        const intersects = this.raycaster.intersectObjects(meshes, true);
+
+        if (intersects.length > 0) {
+          const hitObj = this.findNodeDataObject(intersects[0].object);
+          if (hitObj && hitObj.nodeData) {
+            if (this.hoveredObject !== hitObj) {
+              this.hoveredObject = hitObj;
+              this.container.style.cursor = "pointer";
+              if (window.spaceAudio) window.spaceAudio.playHover();
+            }
+
+            // Update Tooltip
+            if (this.tooltip) {
+              this.ttName.textContent = hitObj.nodeData.name;
+              this.ttRole.textContent = hitObj.nodeData.role;
+              this.ttPillar.textContent = hitObj.nodeData.pillarName || "AI & DATA Offering";
+              this.tooltip.style.left = `${e.clientX}px`;
+              this.tooltip.style.top = `${e.clientY}px`;
+              this.tooltip.style.display = "flex";
+            }
+            return;
+          }
+        }
+
+        if (this.hoveredObject) {
+          this.hoveredObject = null;
+          this.container.style.cursor = "default";
+          if (this.tooltip) this.tooltip.style.display = "none";
+        }
+      }
+
+      onPointerDown(e) {
+        const rect = this.renderer.domElement.getBoundingClientRect();
+        this.mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        this.mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+        this.raycaster.setFromCamera(this.mouse, this.camera);
+        const meshes = this.celestialObjects.map(o => o.mesh);
+        const intersects = this.raycaster.intersectObjects(meshes, true);
+
+        if (intersects.length > 0) {
+          const hitObj = this.findNodeDataObject(intersects[0].object);
+          if (hitObj && hitObj.nodeData) {
+            if (window.spaceAudio) window.spaceAudio.playSelect();
+            window.solarApp.openDrawer(hitObj.nodeData);
+            this.focusCelestialObject(hitObj);
+          }
+        }
+      }
+
+      focusCelestialObject(obj) {
+        if (!obj || !obj.mesh) return;
+        this.trackedObject = obj;
+        this.isFlyingToTarget = true;
+        this.flyStartTime = performance.now();
+        this.flyDuration = 1200;
+
+        const targetPos = new THREE.Vector3();
+        obj.mesh.getWorldPosition(targetPos);
+
+        this.flyStartTarget = this.controls.target.clone();
+        this.flyStartCam = this.camera.position.clone();
+
+        const dist = obj.type === "sun" ? 140 : (obj.type === "planet" ? 85 : (obj.type === "tgl" ? 48 : 28));
+        this.followOffset = new THREE.Vector3(dist * 0.65, dist * 0.45, dist * 0.85);
+
+        this.lastTargetPos.copy(targetPos);
+        this.isFollowingTarget = false;
+
+        // Show HUD status pill
+        if (this.trackingStatusPill) {
+          this.trackedNameSpan.textContent = obj.nodeData.name;
+          this.trackingStatusPill.style.display = "flex";
+        }
+      }
+
+      untrack() {
+        this.trackedObject = null;
+        this.isFlyingToTarget = false;
+        this.isFollowingTarget = false;
+        if (this.trackingStatusPill) {
+          this.trackingStatusPill.style.display = "none";
+        }
+      }
+
+      focusNodeById(nodeId) {
+        const obj = this.celestialObjects.find(o => o.id === nodeId);
+        if (obj) {
+          this.focusCelestialObject(obj);
+          window.solarApp.openDrawer(obj.nodeData);
+        }
+      }
+
+      focusAsteroids() {
+        this.untrack();
+        if (!this.asteroidGroup) return;
+        const targetPos = new THREE.Vector3(480, 0, 0);
+        const endCamPos = new THREE.Vector3(560, 160, 240);
+        this.camera.position.set(endCamPos.x, endCamPos.y, endCamPos.z);
+        this.controls.target.set(targetPos.x, targetPos.y, targetPos.z);
+        if (window.MASTER_WITHOUT_ROLE && window.MASTER_WITHOUT_ROLE[0]) {
+          const sample = window.MASTER_WITHOUT_ROLE[0];
+          window.solarApp.openDrawer({
+            name: sample.name,
+            role: "Talent Pool (Asteroid Belt)",
+            sap: sample.sap,
+            email: sample.email,
+            location: sample.location,
+            pillarName: "Talent Pool (Asteroid Belt)",
+            bio: `${sample.name} is part of the 118 AI&DATA practitioners in the Talent Pool awaiting or preparing for PY27 contribution assignments.`
+          });
+        }
+      }
+
+      resetCamera() {
+        this.untrack();
+        this.camera.position.set(0, 520, 920);
+        this.controls.target.set(0, 0, 0);
+        if (window.spaceAudio) window.spaceAudio.playSelect();
+      }
+
+      setSpeed(val) {
+        this.speedMultiplier = parseFloat(val);
+      }
+
+      togglePause() {
+        this.isPaused = !this.isPaused;
+        return this.isPaused;
+      }
+
+      toggleLabels() {
+        this.showLabels = !this.showLabels;
+        this.labelsGroup.visible = this.showLabels;
+        return this.showLabels;
+      }
+
+      toggleOrbits() {
+        this.showOrbits = !this.showOrbits;
+        this.orbitGroup.visible = this.showOrbits;
+        return this.showOrbits;
+      }
+
+      onWindowResize() {
+        const w = this.container.clientWidth || window.innerWidth;
+        const h = this.container.clientHeight || window.innerHeight;
+        this.camera.aspect = w / h;
+        this.camera.updateProjectionMatrix();
+        this.renderer.setSize(w, h);
       }
     }
 
-    // Satélites directos
-    const teamList = document.getElementById('drawer-team-list');
-    teamList.innerHTML = '';
-    const satellites = node.satellites || node.majorPlanets || node.moons || [];
-    document.getElementById('team-count').textContent = satellites.length;
+    // ==========================================
+    // COLLAPSIBLE HORIZONTAL ORG EXPLORER (D3.JS)
+    // Bulletproof branch-by-branch hierarchy
+    // Guaranteed Zero Overlap with generous node sizing
+    // ==========================================
+    class CollapsibleOrgExplorer {
+      constructor(containerId) {
+        this.container = document.getElementById(containerId);
+        this.svg = d3.select("#diagram-svg");
+        this.g = null;
+        this.zoom = null;
+        this.root = null;
+        this.i = 0;
+        this.duration = 450;
+        this.cardWidth = 270;
+        this.cardHeight = 64;
+        this.pillarFilter = "ALL";
+        this.isInitialized = false;
+      }
 
-    if (satellites.length === 0) {
-      teamList.innerHTML = `<p style="font-size:12px; color:#94a3b8; text-align:center; padding:20px;">No tiene satélites directos subordinados en esta órbita.</p>`;
-    } else {
-      satellites.forEach(c => {
-        const card = document.createElement('div');
-        card.className = 'team-card';
-        card.innerHTML = `
-          <div class="team-card-info">
-            <span class="team-card-dot" style="background:${c.color || '#00a3e0'}; color:${c.color || '#00a3e0'};"></span>
-            <div>
-              <div class="team-card-name">${c.name}</div>
-              <div class="team-card-role">${c.title}</div>
+      init() {
+        if (this.isInitialized) return;
+        this.isInitialized = true;
+
+        this.g = this.svg.append("g").attr("class", "org-explorer-group");
+
+        this.zoom = d3.zoom()
+          .scaleExtent([0.15, 3.0])
+          .on("zoom", (event) => {
+            this.g.attr("transform", event.transform);
+          });
+
+        this.svg.call(this.zoom);
+
+        this.buildTreeData();
+        this.update(this.root);
+        this.ensureVisibleAndCentered(true);
+      }
+
+      ensureVisibleAndCentered(immediate = false) {
+        if (!this.isInitialized) {
+          this.init();
+          return;
+        }
+
+        const runFit = () => {
+          if (!this.container || !this.g) return;
+          const containerRect = this.container.getBoundingClientRect();
+          if (containerRect.width < 50 || containerRect.height < 50) return;
+
+          try {
+            const bounds = this.g.node().getBBox();
+            const fullWidth = containerRect.width;
+            const fullHeight = containerRect.height;
+
+            if (!bounds || bounds.width === 0 || bounds.height === 0) {
+              const defaultTransform = d3.zoomIdentity
+                .translate(80, fullHeight / 2)
+                .scale(0.85);
+              this.svg.call(this.zoom.transform, defaultTransform);
+              return;
+            }
+
+            const width = Math.max(bounds.width, 350);
+            const height = Math.max(bounds.height, 250);
+
+            const midX = bounds.x + width / 2;
+            const midY = bounds.y + height / 2;
+
+            const scale = Math.min(1.05, Math.max(0.35, 0.88 / Math.max(width / fullWidth, height / fullHeight)));
+            const tx = fullWidth / 2 - scale * midX;
+            const ty = fullHeight / 2 - scale * midY;
+
+            if (immediate) {
+              this.svg.call(this.zoom.transform, d3.zoomIdentity.translate(tx, ty).scale(scale));
+            } else {
+              this.svg.transition().duration(400).call(
+                this.zoom.transform,
+                d3.zoomIdentity.translate(tx, ty).scale(scale)
+              );
+            }
+          } catch(e) {
+            console.warn("Auto-center fit calculation failed:", e);
+          }
+        };
+
+        runFit();
+        requestAnimationFrame(() => {
+          runFit();
+          setTimeout(runFit, 50);
+          setTimeout(runFit, 200);
+        });
+      }
+
+      buildTreeData() {
+        const allNodes = window.SOLAR_SYSTEM_DATA || [];
+        const nodeMap = {};
+        allNodes.forEach(n => {
+          nodeMap[n.id] = { ...n, children: [] };
+        });
+
+        let rootItem = null;
+        allNodes.forEach(n => {
+          if (!n.parentId) {
+            rootItem = nodeMap[n.id];
+          } else if (nodeMap[n.parentId]) {
+            nodeMap[n.parentId].children.push(nodeMap[n.id]);
+          }
+        });
+
+        this.root = d3.hierarchy(rootItem, d => d.children);
+        this.root.x0 = (this.container.clientHeight || window.innerHeight) / 2;
+        this.root.y0 = 60;
+
+        // Default: Root Level 0 and Level 1 (MOLs & Enablers) are expanded.
+        // All children of Level 1 start collapsed!
+        if (this.root.children) {
+          this.root.children.forEach(c => this.collapseNode(c));
+        }
+      }
+
+      collapseNode(d) {
+        if (d.children) {
+          d._children = d.children;
+          d._children.forEach(c => this.collapseNode(c));
+          d.children = null;
+        }
+      }
+
+      expandNode(d) {
+        if (d._children) {
+          d.children = d._children;
+          d.children.forEach(c => this.expandNode(c));
+          d._children = null;
+        }
+      }
+
+      update(source) {
+        // Guaranteed spacious layout so NOTHING ever overlaps:
+        // 96px vertical distance between card centers (64px card + 32px clear gap)
+        // 350px horizontal level spacing (270px card + 80px connecting curve gap)
+        const treeLayout = d3.tree().nodeSize([96, 350]);
+        treeLayout.separation((a, b) => (a.parent === b.parent ? 1.08 : 1.25));
+
+        const treeData = treeLayout(this.root);
+
+        const nodes = treeData.descendants().filter(d => {
+          if (this.pillarFilter === "ALL") return true;
+          if (d.depth === 0) return true;
+          let cur = d;
+          while (cur) {
+            if (cur.data && cur.data.pillarId === this.pillarFilter) return true;
+            cur = cur.parent;
+          }
+          return false;
+        });
+
+        const links = treeData.links().filter(l => {
+          return nodes.includes(l.source) && nodes.includes(l.target);
+        });
+
+        // Assign persistent unique id to each node
+        nodes.forEach(d => {
+          if (!d.uniqueId) d.uniqueId = ++this.i;
+        });
+
+        // ---------------------------------------------
+        // 1. LINKS SELECTION
+        // ---------------------------------------------
+        const link = this.g.selectAll("path.tree-link")
+          .data(links, d => d.target.uniqueId);
+
+        const linkEnter = link.enter().insert("path", "g")
+          .attr("class", "tree-link")
+          .attr("fill", "none")
+          .attr("stroke", d => d.target.data.color || "#86BC25")
+          .attr("stroke-opacity", 0.45)
+          .attr("stroke-width", 2)
+          .attr("d", d => {
+            const o = { x: source.x0 !== undefined ? source.x0 : source.x, y: source.y0 !== undefined ? source.y0 : source.y };
+            return d3.linkHorizontal().x(d => d.y).y(d => d.x)({ source: o, target: o });
+          });
+
+        const linkUpdate = linkEnter.merge(link);
+        linkUpdate.transition().duration(this.duration)
+          .attr("stroke", d => d.target.data.color || "#86BC25")
+          .attr("stroke-opacity", 0.45)
+          .attr("stroke-width", 2)
+          .attr("d", d3.linkHorizontal().x(d => d.y).y(d => d.x));
+
+        link.exit().transition().duration(this.duration)
+          .attr("d", d => {
+            const o = { x: source.x, y: source.y };
+            return d3.linkHorizontal().x(d => d.y).y(d => d.x)({ source: o, target: o });
+          })
+          .remove();
+
+        // ---------------------------------------------
+        // 2. NODES SELECTION
+        // ---------------------------------------------
+        const node = this.g.selectAll("g.tree-card-node")
+          .data(nodes, d => d.uniqueId);
+
+        const nodeEnter = node.enter().append("g")
+          .attr("class", "tree-card-node")
+          .attr("transform", d => `translate(${source.y0 !== undefined ? source.y0 : source.y},${source.x0 !== undefined ? source.x0 : source.x})`)
+          .style("opacity", 0)
+          .style("cursor", "pointer")
+          .on("click", (event, d) => {
+            event.stopPropagation();
+            this.toggle(d);
+          });
+
+        // Card background rect
+        nodeEnter.append("rect")
+          .attr("class", "tree-card-rect")
+          .attr("x", 0)
+          .attr("y", -this.cardHeight / 2)
+          .attr("width", this.cardWidth)
+          .attr("height", this.cardHeight)
+          .attr("rx", 10)
+          .attr("fill", "rgba(6, 14, 34, 0.94)")
+          .attr("stroke", d => d.data.color || "#86BC25")
+          .attr("stroke-width", 1.5)
+          .attr("filter", "drop-shadow(0 4px 16px rgba(0,0,0,0.65))");
+
+        // Left Colored Accent Stripe
+        nodeEnter.append("rect")
+          .attr("x", 0)
+          .attr("y", -this.cardHeight / 2)
+          .attr("width", 5)
+          .attr("height", this.cardHeight)
+          .attr("rx", 2)
+          .attr("fill", d => d.data.color || "#86BC25");
+
+        // Avatar Circle
+        nodeEnter.append("circle")
+          .attr("cx", 26)
+          .attr("cy", 0)
+          .attr("r", 15)
+          .attr("fill", d => d.data.color || "#86BC25");
+
+        nodeEnter.append("text")
+          .attr("x", 26)
+          .attr("y", 4)
+          .attr("text-anchor", "middle")
+          .attr("fill", "#fff")
+          .attr("font-size", "10px")
+          .attr("font-weight", "800")
+          .attr("font-family", "Inter, sans-serif")
+          .text(d => d.data.acronym || (d.data.name || "").substring(0, 2).toUpperCase());
+
+        // Name text (strictly truncated)
+        nodeEnter.append("text")
+          .attr("class", "node-text-name")
+          .attr("x", 48)
+          .attr("y", -8)
+          .attr("fill", "#fff")
+          .attr("font-size", "12px")
+          .attr("font-weight", "700")
+          .attr("font-family", "Plus Jakarta Sans, sans-serif")
+          .text(d => {
+            const n = d.data.name || "";
+            return n.length > 22 ? n.substring(0, 20) + "..." : n;
+          });
+
+        // Role text (strictly truncated)
+        nodeEnter.append("text")
+          .attr("class", "node-text-role")
+          .attr("x", 48)
+          .attr("y", 8)
+          .attr("fill", d => d.data.color || "#86BC25")
+          .attr("font-size", "10px")
+          .attr("font-weight", "600")
+          .attr("font-family", "Inter, sans-serif")
+          .text(d => {
+            const r = d.data.role || "";
+            return r.length > 26 ? r.substring(0, 24) + "..." : r;
+          });
+
+        // Subtitle info
+        nodeEnter.append("text")
+          .attr("x", 48)
+          .attr("y", 22)
+          .attr("class", "node-text-meta")
+          .attr("fill", "#94A3B8")
+          .attr("font-size", "9px")
+          .attr("font-family", "Inter, sans-serif")
+          .text(d => `${d.data.sap ? d.data.sap.split('/')[0].trim() : 'Practitioner'} • ${d.data.location ? d.data.location.split(',')[0].trim() : 'ADMX'}`);
+
+        // Expand/Collapse Badge on Right Edge
+        const badgeGroup = nodeEnter.append("g")
+          .attr("class", "node-badge-group")
+          .attr("transform", `translate(${this.cardWidth - 24}, 0)`);
+
+        badgeGroup.append("circle")
+          .attr("r", 12)
+          .attr("class", "node-badge-circle")
+          .attr("fill", d => (d._children ? (d.data.color || "#FFB800") : "rgba(255,255,255,0.14)"))
+          .attr("stroke", "#fff")
+          .attr("stroke-width", 1);
+
+        badgeGroup.append("text")
+          .attr("class", "node-badge-text")
+          .attr("text-anchor", "middle")
+          .attr("dy", 3.5)
+          .attr("font-size", "9px")
+          .attr("font-weight", "800")
+          .attr("fill", d => (d._children ? "#000" : "#fff"))
+          .text(d => {
+            if (d._children) return `+${d._children.length}`;
+            if (d.children) return "−";
+            return "";
+          });
+
+        // UPDATE PHASE
+        const nodeUpdate = nodeEnter.merge(node);
+        nodeUpdate.transition().duration(this.duration)
+          .attr("transform", d => `translate(${d.y},${d.x})`)
+          .style("opacity", 1);
+
+        // Update badge visibility & contents
+        nodeUpdate.select(".node-badge-group")
+          .style("display", d => (d.children || d._children ? "block" : "none"));
+
+        nodeUpdate.select(".node-badge-circle")
+          .attr("fill", d => (d._children ? (d.data.color || "#FFB800") : "rgba(255,255,255,0.14)"));
+
+        nodeUpdate.select(".node-badge-text")
+          .attr("fill", d => (d._children ? "#000" : "#fff"))
+          .text(d => {
+            if (d._children) return `+${d._children.length}`;
+            if (d.children) return "−";
+            return "";
+          });
+
+        // EXIT PHASE
+        node.exit().transition().duration(this.duration)
+          .attr("transform", d => `translate(${source.y},${source.x})`)
+          .style("opacity", 0)
+          .remove();
+
+        // Save positions for next transition
+        nodes.forEach(d => {
+          d.x0 = d.x;
+          d.y0 = d.y;
+        });
+      }
+
+      toggle(d) {
+        if (d.children) {
+          d._children = d.children;
+          d.children = null;
+        } else if (d._children) {
+          d.children = d._children;
+          d._children = null;
+        }
+        if (window.spaceAudio) window.spaceAudio.playSelect();
+        window.solarApp.openDrawer(d.data);
+        this.update(d);
+      }
+
+      collapseToCore() {
+        if (this.root.children) {
+          this.root.children.forEach(c => this.collapseNode(c));
+        }
+        this.update(this.root);
+        this.zoomFit();
+      }
+
+      expandMOLs() {
+        // Expand Level 1 & 2 (MOLs, Enablers and their direct reports)
+        if (this.root._children) {
+          this.root.children = this.root._children;
+          this.root._children = null;
+        }
+        if (this.root.children) {
+          this.root.children.forEach(c => {
+            if (c._children) {
+              c.children = c._children;
+              c._children = null;
+            }
+            if (c.children) {
+              c.children.forEach(gc => this.collapseNode(gc));
+            }
+          });
+        }
+        this.update(this.root);
+        this.zoomFit();
+      }
+
+      expandAll() {
+        const expandAllNodes = (d) => {
+          if (d._children) {
+            d.children = d._children;
+            d._children = null;
+          }
+          if (d.children) d.children.forEach(expandAllNodes);
+        };
+        expandAllNodes(this.root);
+        this.update(this.root);
+        this.zoomFit();
+      }
+
+      searchAndFocus(query) {
+        if (!query) return;
+        const q = query.toLowerCase().trim();
+
+        let matched = null;
+        const search = (d) => {
+          if (matched) return;
+          const name = (d.data.name || "").toLowerCase();
+          const role = (d.data.role || "").toLowerCase();
+          if (name.includes(q) || role.includes(q)) {
+            matched = d;
+            return;
+          }
+          const list = d.children || d._children || [];
+          for (let c of list) search(c);
+        };
+        search(this.root);
+
+        if (matched) {
+          // Expand all parent nodes up to root
+          let cur = matched;
+          while (cur.parent) {
+            if (cur.parent._children) {
+              cur.parent.children = cur.parent._children;
+              cur.parent._children = null;
+            }
+            cur = cur.parent;
+          }
+          this.update(this.root);
+
+          const width = this.container.clientWidth || window.innerWidth;
+          const height = this.container.clientHeight || window.innerHeight;
+          const scale = 1.0;
+          const x = width / 2 - matched.y;
+          const y = height / 2 - matched.x;
+
+          this.svg.transition().duration(750).call(
+            this.zoom.transform,
+            d3.zoomIdentity.translate(x, y).scale(scale)
+          );
+
+          window.solarApp.openDrawer(matched.data);
+        }
+      }
+
+      setFilter(pillarId) {
+        this.pillarFilter = pillarId;
+        this.update(this.root);
+        this.zoomFit();
+      }
+
+      zoomFit() {
+        this.ensureVisibleAndCentered(false);
+      }
+
+      zoomIn() {
+        this.svg.transition().duration(300).call(this.zoom.scaleBy, 1.3);
+      }
+
+      zoomOut() {
+        this.svg.transition().duration(300).call(this.zoom.scaleBy, 0.77);
+      }
+    }
+
+    // ==========================================
+    // TALENT DIRECTORY (MASTER DB - 254 PRACTITIONERS)
+    // ==========================================
+    class TalentDirectory {
+      constructor(containerId) {
+        this.container = document.getElementById(containerId);
+        this.allData = window.MASTER_ALL_PEOPLE || [];
+        this.filteredData = [...this.allData];
+        this.viewMode = "grid";
+        this.currentPage = 1;
+        this.pageSize = 24;
+        this.searchQuery = "";
+        this.statusFilter = "ALL";
+        this.sapFilter = "ALL";
+        this.locationFilter = "ALL";
+      }
+
+      init() {
+        this.applyFilters();
+      }
+
+      onSearch(query) {
+        this.searchQuery = (query || "").toLowerCase().trim();
+        this.currentPage = 1;
+        this.applyFilters();
+      }
+
+      onFilterChange() {
+        this.statusFilter = document.getElementById("dir-status-filter").value;
+        this.sapFilter = document.getElementById("dir-sap-filter").value;
+        this.locationFilter = document.getElementById("dir-location-filter").value;
+        this.currentPage = 1;
+        this.applyFilters();
+      }
+
+      setViewMode(mode) {
+        this.viewMode = mode;
+        document.getElementById("btn-view-grid").classList.toggle("active", mode === "grid");
+        document.getElementById("btn-view-table").classList.toggle("active", mode === "table");
+        this.renderContent();
+      }
+
+      applyFilters() {
+        this.filteredData = this.allData.filter(p => {
+          if (this.searchQuery) {
+            const matchName = (p.name || "").toLowerCase().includes(this.searchQuery);
+            const matchRole = (p.primaryRole || "").toLowerCase().includes(this.searchQuery);
+            const matchEmail = (p.email || "").toLowerCase().includes(this.searchQuery);
+            const matchTg = (p.talentGroup || "").toLowerCase().includes(this.searchQuery);
+            const matchSap = (p.sap || "").toLowerCase().includes(this.searchQuery);
+            if (!matchName && !matchRole && !matchEmail && !matchTg && !matchSap) return false;
+          }
+
+          if (this.statusFilter === "WITH_ROLE" && p.hasRole !== "YES") return false;
+          if (this.statusFilter === "POOL" && p.hasRole !== "NO") return false;
+          if (this.sapFilter !== "ALL" && p.sap !== this.sapFilter) return false;
+          if (this.locationFilter !== "ALL" && !(p.location || "").includes(this.locationFilter)) return false;
+
+          return true;
+        });
+
+        this.renderContent();
+        this.renderPagination();
+      }
+
+      renderContent() {
+        const target = document.getElementById("directory-content-target");
+        if (!target) return;
+
+        const startIdx = (this.currentPage - 1) * this.pageSize;
+        const pageItems = this.filteredData.slice(startIdx, startIdx + this.pageSize);
+
+        if (pageItems.length === 0) {
+          target.innerHTML = `
+            <div style="text-align:center; padding:60px 20px; color:var(--text-muted);">
+              <div style="font-size:36px; margin-bottom:12px;">🔍</div>
+              <div style="font-size:16px; font-weight:700; color:#fff;">No practitioners found</div>
+              <div style="font-size:13px; margin-top:4px;">Try clearing search filters or selecting 'All Practitioners'</div>
+            </div>`;
+          return;
+        }
+
+        if (this.viewMode === "grid") {
+          let html = '<div class="dir-grid">';
+          pageItems.forEach(p => {
+            const isAssigned = p.hasRole === "YES";
+            const color = isAssigned ? "var(--deloitte-green)" : "#94A3B8";
+            const initials = p.name.split(" ").slice(0, 2).map(w => w[0]).join("").toUpperCase();
+
+            html += `
+              <div class="dir-talent-card" style="--card-accent: ${color};" onclick="window.solarApp.openDrawerByPersonName('${encodeURIComponent(p.name)}')">
+                <div class="dir-card-header">
+                  <div class="dir-card-avatar" style="background:${color};">${initials}</div>
+                  <div class="dir-card-names">
+                    <div class="dir-card-name">${p.name}</div>
+                    <div class="dir-card-role">${p.primaryRole}</div>
+                  </div>
+                </div>
+                <div style="font-size:11px; color:var(--text-secondary); margin-bottom:6px;">
+                  <span>💼 ${p.sap}</span> • <span>📍 ${p.location}</span>
+                </div>
+                <div style="font-size:11px; color:var(--text-muted); margin-bottom:12px;">
+                  Group: ${p.talentGroup || 'General Delivery'}
+                </div>
+                <div class="dir-card-tags">
+                  <span class="dir-pill-tag" style="background:${isAssigned ? 'rgba(134,188,37,0.15); color:var(--deloitte-green);' : 'rgba(148,163,184,0.15); color:#94A3B8;'}">
+                    ${isAssigned ? '✓ Assigned Role' : '🪨 Talent Pool'}
+                  </span>
+                  <span class="dir-pill-tag">${p.molGroup || 'Offering'}</span>
+                  ${p.email ? `<span class="dir-pill-tag" style="margin-left:auto;">${p.email.split('@')[0]}</span>` : ''}
+                </div>
+              </div>`;
+          });
+          html += '</div>';
+          target.innerHTML = html;
+        } else {
+          let html = `
+            <div class="dir-table-wrap">
+              <table class="dir-table">
+                <thead>
+                  <tr>
+                    <th>Practitioner Name</th>
+                    <th>Contribution Role</th>
+                    <th>SAP Grade</th>
+                    <th>Talent Group</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Contact</th>
+                  </tr>
+                </thead>
+                <tbody>`;
+          pageItems.forEach(p => {
+            const isAssigned = p.hasRole === "YES";
+            html += `
+              <tr onclick="window.solarApp.openDrawerByPersonName('${encodeURIComponent(p.name)}')">
+                <td style="font-weight:700; color:#fff;">${p.name}</td>
+                <td>${p.primaryRole}</td>
+                <td>${p.sap}</td>
+                <td>${p.talentGroup || '-'}</td>
+                <td>${p.location}</td>
+                <td>
+                  <span class="dir-pill-tag" style="background:${isAssigned ? 'rgba(134,188,37,0.15); color:var(--deloitte-green);' : 'rgba(148,163,184,0.15); color:#94A3B8;'}">
+                    ${isAssigned ? 'Assigned' : 'Talent Pool'}
+                  </span>
+                </td>
+                <td style="font-family:monospace; font-size:11px;">${escHtml(p.email)}</td>
+              </tr>`;
+          });
+          html += `</tbody></table></div>`;
+          target.innerHTML = html;
+        }
+      }
+
+      renderPagination() {
+        const target = document.getElementById("dir-pagination-target");
+        if (!target) return;
+
+        const totalPages = Math.ceil(this.filteredData.length / this.pageSize);
+        if (totalPages <= 1) {
+          target.innerHTML = '';
+          return;
+        }
+
+        let html = '';
+        html += `<button class="dir-page-btn" ${this.currentPage === 1 ? 'disabled' : ''} onclick="window.solarApp.directoryView.goToPage(${this.currentPage - 1})">Previous</button>`;
+        
+        for (let i = 1; i <= Math.min(totalPages, 8); i++) {
+          html += `<button class="dir-page-btn ${this.currentPage === i ? 'active' : ''}" onclick="window.solarApp.directoryView.goToPage(${i})">${i}</button>`;
+        }
+
+        if (totalPages > 8) {
+          html += `<span style="color:var(--text-muted); padding:0 4px;">...</span>`;
+          html += `<button class="dir-page-btn ${this.currentPage === totalPages ? 'active' : ''}" onclick="window.solarApp.directoryView.goToPage(${totalPages})">${totalPages}</button>`;
+        }
+
+        html += `<button class="dir-page-btn" ${this.currentPage === totalPages ? 'disabled' : ''} onclick="window.solarApp.directoryView.goToPage(${this.currentPage + 1})">Next</button>`;
+
+        target.innerHTML = html;
+      }
+
+      goToPage(page) {
+        this.currentPage = page;
+        this.renderContent();
+        this.renderPagination();
+        const viewDir = document.getElementById("view-directory");
+        if (viewDir) viewDir.scrollTop = 0;
+      }
+
+      exportCSV() {
+        const headers = ["Name", "Status", "Has Role", "SAP Grade", "Offering Group", "TGL", "Talent Group", "Email", "Location", "Primary Contribution Role", "Evaluator"];
+        const rows = this.filteredData.map(p => [
+          `"${p.name.replace(/"/g, '""')}"`,
+          `"${p.status}"`,
+          `"${p.hasRole}"`,
+          `"${p.sap}"`,
+          `"${p.molGroup || ''}"`,
+          `"${p.tgl || ''}"`,
+          `"${p.talentGroup || ''}"`,
+          `"${p.email || ''}"`,
+          `"${p.location || ''}"`,
+          `"${p.primaryRole.replace(/"/g, '""')}"`,
+          `"${p.evaluator || ''}"`
+        ]);
+
+        const csvContent = "\uFEFF" + [headers.join(",")].concat(rows.map(r => r.join(","))).join("\r\n");
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.setAttribute("href", url);
+        link.setAttribute("download", "Deloitte_AI_DATA_Talent_Directory.csv");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+    }
+
+    // ==========================================
+    // MAIN APP CONTROLLER
+    // ==========================================
+    class SolarApp {
+      constructor() {
+        this.currentView = "solar-3d";
+        this.solar3D = null;
+        this.diagramView = null;
+        this.directoryView = null;
+        this.selectedNode = null;
+      }
+
+      init() {
+        console.log("🌌 Booting KEI Enterprise Experience...");
+
+        this.solar3D = new SolarSystem3D("solar-3d-canvas-container");
+        this.solar3D.init();
+
+        this.directoryView = new TalentDirectory("directory-content-target");
+        this.directoryView.init();
+
+        this.setupSearch();
+        this.initTheme();
+
+        document.addEventListener("click", (e) => {
+          const dropdown = document.getElementById("search-results-dropdown");
+          const searchInput = document.getElementById("global-search-input");
+          if (dropdown && !dropdown.contains(e.target) && e.target !== searchInput) {
+            dropdown.classList.remove("visible");
+          }
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
+            e.preventDefault();
+            const input = document.getElementById("global-search-input");
+            if (input) {
+              input.focus();
+              input.select();
+            }
+          }
+          if (e.key === "Escape") {
+            this.closeDrawer();
+            this.closeStatsModal();
+            this.closeExcelModal();
+          }
+        });
+      }
+
+      switchView(viewMode) {
+        if (this.currentView === viewMode) return;
+        this.currentView = viewMode;
+
+        if (window.spaceAudio) window.spaceAudio.playSelect();
+
+        document.querySelectorAll(".nav-tab-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.view === viewMode);
+        });
+
+        const views = {
+          "solar-3d": document.getElementById("view-solar-3d"),
+          "diagram": document.getElementById("view-diagram"),
+          "directory": document.getElementById("view-directory"),
+          "pillars-tech": document.getElementById("view-pillars-tech")
+        };
+
+        Object.keys(views).forEach(k => {
+          if (views[k]) {
+            views[k].classList.toggle("active-view", k === viewMode);
+          }
+        });
+
+        if (viewMode === "diagram") {
+          if (!this.diagramView) {
+            this.diagramView = new CollapsibleOrgExplorer("diagram-container");
+            this.diagramView.init();
+          }
+          // Zero-delay auto centering and fit
+          this.diagramView.ensureVisibleAndCentered(true);
+        }
+
+        if (viewMode === "directory") {
+          if (this.directoryView) {
+            this.directoryView.renderContent();
+          }
+        }
+      }
+
+      // Diagram View Helpers
+      onDiagramPillarFilter(pillarId) {
+        if (this.diagramView) this.diagramView.setFilter(pillarId);
+      }
+      onDiagramSearch(query) {
+        if (this.diagramView) this.diagramView.searchAndFocus(query);
+      }
+      diagramZoomFit() {
+        if (this.diagramView) this.diagramView.zoomFit();
+      }
+      diagramCollapseToCore() {
+        if (this.diagramView) this.diagramView.collapseToCore();
+      }
+      diagramExpandMOLs() {
+        if (this.diagramView) this.diagramView.expandMOLs();
+      }
+      diagramExpandAll() {
+        if (this.diagramView) this.diagramView.expandAll();
+      }
+      diagramZoomIn() {
+        if (this.diagramView) this.diagramView.zoomIn();
+      }
+      diagramZoomOut() {
+        if (this.diagramView) this.diagramView.zoomOut();
+      }
+
+      setupSearch() {
+        const input = document.getElementById("global-search-input");
+        const dropdown = document.getElementById("search-results-dropdown");
+        if (!input || !dropdown) return;
+
+        input.addEventListener("input", (e) => {
+          const q = (e.target.value || "").toLowerCase().trim();
+          if (!q) {
+            dropdown.classList.remove("visible");
+            dropdown.innerHTML = "";
+            return;
+          }
+
+          const matches = (window.MASTER_ALL_PEOPLE || []).filter(p => 
+            p.name.toLowerCase().includes(q) ||
+            p.primaryRole.toLowerCase().includes(q) ||
+            (p.talentGroup || "").toLowerCase().includes(q)
+          ).slice(0, 8);
+
+          if (matches.length === 0) {
+            dropdown.innerHTML = `<div class="search-item empty" style="color:var(--text-muted); font-size:12px; padding:10px;">No results matching "${escHtml(q)}"</div>`;
+          } else {
+            let html = "";
+            matches.forEach(p => {
+              const initials = p.name.split(" ").slice(0, 2).map(w => w[0]).join("").toUpperCase();
+              html += `
+                <div class="search-item" onclick="window.solarApp.openDrawerByPersonName('${encodeURIComponent(p.name)}')">
+                  <div class="search-acronym" style="background:${p.hasRole === 'YES' ? 'var(--deloitte-green)' : '#94A3B8'}">${initials}</div>
+                  <div class="search-info">
+                    <div class="search-name">${p.name}</div>
+                    <div class="search-role">${p.primaryRole} • ${p.sap}</div>
+                  </div>
+                </div>`;
+            });
+            dropdown.innerHTML = html;
+          }
+          dropdown.classList.add("visible");
+        });
+      }
+
+      openDrawer(nodeData) {
+        this.selectedNode = nodeData;
+        const drawer = document.getElementById("node-detail-drawer");
+        if (!drawer) return;
+
+        const color = nodeData.color || (nodeData.hasRole === "YES" ? "var(--deloitte-green)" : "#94A3B8");
+        const initials = nodeData.acronym || (nodeData.name || "").split(" ").slice(0, 2).map(w => w[0]).join("").toUpperCase() || "TM";
+
+        const avatar = document.getElementById("drawer-avatar");
+        avatar.textContent = initials;
+        avatar.style.background = color;
+
+        document.getElementById("drawer-name").textContent = nodeData.name;
+        document.getElementById("drawer-role").textContent = nodeData.role || nodeData.primaryRole;
+        document.getElementById("drawer-role").style.color = color;
+
+        document.getElementById("drawer-sap").textContent = nodeData.sap || "-";
+        document.getElementById("drawer-pillar").textContent = nodeData.pillarName || nodeData.molGroup || "Offering Operations";
+        document.getElementById("drawer-location").textContent = nodeData.location || "ADMX Delivery Center";
+        document.getElementById("drawer-evaluator").textContent = nodeData.evaluator || "Offering Leadership";
+
+        document.getElementById("drawer-bio").textContent = nodeData.bio || `${nodeData.name} is a key contributor to the Deloitte AI & DATA Offering for PY27.`;
+
+        // Responsibilities
+        const respList = document.getElementById("drawer-responsibilities");
+        respList.innerHTML = "";
+        const resps = nodeData.responsibilities || [
+          "Leadership in offering community events and active practitioner mentoring",
+          "Contribution to strategic client pursuits and alliance enablement",
+          "Adherence to offering quality benchmarks and technical rigor"
+        ];
+        resps.forEach(r => {
+          const li = document.createElement("li");
+          li.textContent = r;
+          respList.appendChild(li);
+        });
+
+        // Tech stack tags
+        const techBox = document.getElementById("drawer-tech-tags");
+        techBox.innerHTML = "";
+        const techs = nodeData.tech || ["Cloud Data Architecture", "Deloitte Methodologies", "Enterprise AI"];
+        techs.forEach(t => {
+          const span = document.createElement("span");
+          span.className = "dir-pill-tag";
+          span.textContent = t;
+          techBox.appendChild(span);
+        });
+
+        drawer.classList.add("open");
+      }
+
+      openDrawerByPersonName(encodedName) {
+        const name = decodeURIComponent(encodedName);
+        const person = (window.MASTER_ALL_PEOPLE || []).find(p => p.name === name);
+        if (person) {
+          const node = (window.SOLAR_SYSTEM_DATA || []).find(n => n.name.toLowerCase() === name.toLowerCase()) || {
+            name: person.name,
+            role: person.primaryRole,
+            acronym: person.name.split(" ").slice(0, 2).map(w => w[0]).join("").toUpperCase(),
+            sap: person.sap,
+            email: person.email,
+            location: person.location,
+            pillarName: person.molGroup || "AI&DATA Talent Pool",
+            evaluator: person.evaluator,
+            hasRole: person.hasRole,
+            bio: `${person.name} is an active practitioner at Deloitte ADMX specializing in ${person.primaryRole}.`,
+            color: person.hasRole === "YES" ? "var(--deloitte-green)" : "#94A3B8"
+          };
+          this.openDrawer(node);
+        }
+      }
+
+      closeDrawer() {
+        const drawer = document.getElementById("node-detail-drawer");
+        if (drawer) drawer.classList.remove("open");
+      }
+
+      flyToCurrentDrawerNode() {
+        if (!this.selectedNode) return;
+        this.switchView("solar-3d");
+        this.closeDrawer();
+
+        const match = this.solar3D.celestialObjects.find(o => 
+          o.nodeData && (o.nodeData.id === this.selectedNode.id || o.nodeData.name.toLowerCase() === this.selectedNode.name.toLowerCase())
+        );
+
+        if (match) {
+          this.solar3D.focusCelestialObject(match);
+        } else {
+          this.solar3D.focusAsteroids();
+        }
+      }
+
+      copyCurrentEmail() {
+        if (!this.selectedNode) return;
+        let email = this.selectedNode.email;
+        if (!email) {
+          const p = (window.MASTER_ALL_PEOPLE || []).find(x => x.name.toLowerCase() === this.selectedNode.name.toLowerCase());
+          if (p) email = p.email;
+        }
+        if (email) {
+          navigator.clipboard.writeText(email);
+          const btn = document.getElementById("drawer-btn-copy-email");
+          const original = btn.textContent;
+          btn.textContent = "✓ Copied!";
+          setTimeout(() => btn.textContent = original, 1800);
+        }
+      }
+
+      // Solar 3D Controls
+      focusNode(nodeId) {
+        if (this.currentView !== "solar-3d") this.switchView("solar-3d");
+        this.solar3D.focusNodeById(nodeId);
+      }
+      focusAsteroids() {
+        if (this.currentView !== "solar-3d") this.switchView("solar-3d");
+        this.solar3D.focusAsteroids();
+      }
+      resetCamera() {
+        this.solar3D.resetCamera();
+      }
+      togglePause() {
+        const isPaused = this.solar3D.togglePause();
+        const btn = document.getElementById("btn-pause-orbit");
+        if (btn) btn.textContent = isPaused ? "▶ Resume" : "⏸ Pause";
+      }
+      setOrbitSpeed(val) {
+        this.solar3D.setSpeed(val);
+        const lbl = document.getElementById("speed-val-label");
+        if (lbl) lbl.textContent = `${val}x`;
+      }
+      toggleLabels() {
+        this.solar3D.toggleLabels();
+      }
+      toggleOrbits() {
+        this.solar3D.toggleOrbits();
+      }
+      triggerComet() {
+        if (this.solar3D.cometRef) {
+          this.focusNode(this.solar3D.cometRef.id);
+        }
+      }
+
+      // Audio
+      toggleAudio() {
+        const enabled = window.spaceAudio.toggle();
+        const btn = document.getElementById("btn-audio-toggle");
+        if (btn) {
+          btn.innerHTML = enabled ? `
+            <div class="audio-visualizer-bar">
+              <div class="audio-bar" style="animation-delay:0s"></div>
+              <div class="audio-bar" style="animation-delay:0.2s"></div>
+              <div class="audio-bar" style="animation-delay:0.4s"></div>
             </div>
-          </div>
-          <i data-lucide="send" style="width:14px; color:#64748b;"></i>
-        `;
-        card.addEventListener('click', () => {
-          openNodeDrawer(c);
-          const hit = celestialNodesMap.get(c.id);
-          if (hit && hit.userData.group) travelCameraToTarget(hit.userData.group);
-        });
-        teamList.appendChild(card);
-      });
-      if (window.lucide) window.lucide.createIcons();
-    }
-
-    // Historial Master DB
-    const rolesList = document.getElementById('drawer-roles-timeline');
-    rolesList.innerHTML = '';
-    const roles = node.allRoles || [];
-
-    if (roles.length === 0) {
-      rolesList.innerHTML = `<p style="font-size:12px; color:#94a3b8; text-align:center; padding:20px;">Sin registros adicionales en el catálogo oficial de Contribution Roles.</p>`;
-    } else {
-      roles.forEach(r => {
-        const item = document.createElement('div');
-        item.className = 'role-entry';
-        item.innerHTML = `
-          <div class="role-entry-title">${r.name}</div>
-          <div class="role-entry-meta">
-            <span><strong>Estado:</strong> ${r.status}</span>
-            <span><strong>Tipo:</strong> ${r.type || 'Contribución'}</span>
-          </div>
-          <div class="role-entry-eval">Evaluador: ${r.evaluator || 'N/A'}</div>
-        `;
-        rolesList.appendChild(item);
-      });
-    }
-
-    switchDrawerTab('profile');
-  }
-
-  document.getElementById('travel-to-node-btn').addEventListener('click', () => {
-    if (selectedNode) {
-      const hit = celestialNodesMap.get(selectedNode.id);
-      if (hit && hit.userData.group) travelCameraToTarget(hit.userData.group);
-    }
-  });
-
-  document.querySelectorAll('.drawer-tab').forEach(tab => {
-    tab.addEventListener('click', () => switchDrawerTab(tab.getAttribute('data-tab')));
-  });
-
-  function switchDrawerTab(tabTarget) {
-    document.querySelectorAll('.drawer-tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-    
-    const activeBtn = document.querySelector(`.drawer-tab[data-tab="${tabTarget}"]`);
-    const activePane = document.getElementById(`tab-${tabTarget}`);
-    if (activeBtn) activeBtn.classList.add('active');
-    if (activePane) activePane.classList.add('active');
-  }
-
-  // ==========================================================================
-  // 13. VISTA 2: ÁRBOL JERÁRQUICO (D3 TREE)
-  // ==========================================================================
-  let hierarchyInitialized = false;
-
-  function initHierarchyView() {
-    if (hierarchyInitialized) return;
-    hierarchyInitialized = true;
-
-    function transformToTree(root) {
-      const node = { name: root.name, title: root.title, color: root.color, id: root.id, children: [] };
-
-      (root.majorPlanets || []).forEach(p => {
-        const pNode = { name: p.name, title: p.title, color: p.color, id: p.id, children: [] };
-        (p.satellites || []).forEach(s => {
-          const sNode = { name: s.name, title: s.title, color: s.color, id: s.id, children: [] };
-          (s.moons || []).forEach(m => sNode.children.push({ name: m.name, title: m.title, color: m.color, id: m.id }));
-          pNode.children.push(sNode);
-        });
-        node.children.push(pNode);
-      });
-
-      (root.functionalPlanets || []).forEach(f => {
-        const fNode = { name: f.name, title: f.title, color: f.color, id: f.id, children: [] };
-        (f.satellites || []).forEach(s => {
-          const sNode = { name: s.name, title: s.title, color: s.color, id: s.id, children: [] };
-          (s.moons || []).forEach(m => sNode.children.push({ name: m.name, title: m.title, color: m.color, id: m.id }));
-          fNode.children.push(sNode);
-        });
-        node.children.push(fNode);
-      });
-
-      // Agregar a Pamela Esquivel
-      node.children.push({
-        name: 'Pamela Esquivel',
-        title: 'Evaluator & Strategic Partner',
-        color: '#f43f5e',
-        id: 'comet_pamela'
-      });
-
-      return node;
-    }
-
-    const treeData = transformToTree(data.solar3d);
-    const wrapper = document.getElementById('tree-canvas-wrapper');
-    const w = wrapper.clientWidth || 1200;
-    const h = wrapper.clientHeight || 750;
-
-    const hierSvg = d3.select('#hierarchy-svg');
-    const hierG = hierSvg.append('g').attr('class', 'hierarchy-root');
-
-    const hierZoom = d3.zoom()
-      .scaleExtent([0.2, 3])
-      .on('zoom', (e) => hierG.attr('transform', e.transform));
-
-    hierSvg.call(hierZoom);
-
-    const rootHierarchy = d3.hierarchy(treeData);
-    const treeLayout = d3.tree().nodeSize([45, 230]);
-    treeLayout(rootHierarchy);
-
-    hierSvg.call(hierZoom.transform, d3.zoomIdentity.translate(140, h / 2).scale(0.8));
-
-    hierG.selectAll('.tree-link')
-      .data(rootHierarchy.links())
-      .enter()
-      .append('path')
-      .attr('class', 'tree-link')
-      .attr('fill', 'none')
-      .attr('stroke', d => d.target.data.color || 'rgba(0, 163, 224, 0.4)')
-      .attr('stroke-width', 1.5)
-      .attr('d', d3.linkHorizontal().x(d => d.y).y(d => d.x));
-
-    const treeNodes = hierG.selectAll('.tree-node')
-      .data(rootHierarchy.descendants())
-      .enter()
-      .append('g')
-      .attr('class', 'tree-node')
-      .attr('transform', d => `translate(${d.y}, ${d.x})`)
-      .style('cursor', 'pointer')
-      .on('click', (event, d) => {
-        const hit = celestialNodesMap.get(d.data.id);
-        if (hit) {
-          openNodeDrawer(hit.userData);
-          if (hit.userData.group) travelCameraToTarget(hit.userData.group);
+            Audio On` : `🔇 Audio`;
         }
-        playSound('click');
-      });
-
-    treeNodes.append('circle')
-      .attr('r', d => d.depth === 0 ? 16 : d.depth === 1 ? 12 : d.depth === 2 ? 8 : 6)
-      .attr('fill', d => d.data.color || '#00a3e0')
-      .attr('stroke', '#fff')
-      .attr('stroke-width', 1.5);
-
-    treeNodes.append('text')
-      .attr('x', d => d.children ? -12 : 12)
-      .attr('dy', -2)
-      .attr('text-anchor', d => d.children ? 'end' : 'start')
-      .attr('fill', '#fff')
-      .attr('font-size', '11px')
-      .attr('font-weight', '700')
-      .text(d => d.data.name);
-
-    treeNodes.append('text')
-      .attr('x', d => d.children ? -12 : 12)
-      .attr('dy', 12)
-      .attr('text-anchor', d => d.children ? 'end' : 'start')
-      .attr('fill', '#94a3b8')
-      .attr('font-size', '9.5px')
-      .text(d => d.data.title);
-  }
-
-  // ==========================================================================
-  // 14. VISTA 3: DIRECTORIO MASTER DB
-  // ==========================================================================
-  let filteredPeople = [...data.allPeople];
-  let currentPage = 1;
-  const pageSize = 15;
-
-  function renderDirectoryTable() {
-    const tbody = document.getElementById('directory-tbody');
-    tbody.innerHTML = '';
-
-    const start = (currentPage - 1) * pageSize;
-    const end = start + pageSize;
-    const pageItems = filteredPeople.slice(start, end);
-
-    if (pageItems.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:30px; color:#94a3b8;">No se encontraron personas con los filtros seleccionados.</td></tr>`;
-      return;
-    }
-
-    pageItems.forEach(p => {
-      const tr = document.createElement('tr');
-      const statusClass = p.status.toLowerCase() === 'active' ? 'active' : 'inactive';
-      
-      const rolesBadges = p.roles.map(r => {
-        const isCurrent = r.status.toUpperCase() === 'ACTIVE';
-        return `<span class="role-tag-pill" style="${isCurrent ? '' : 'opacity:0.5; border-style:dashed;'}">${r.name}</span>`;
-      }).join('') || '<span style="color:#64748b; font-size:11px;">Sin rol de contribución</span>';
-
-      tr.innerHTML = `
-        <td><strong>${p.name}</strong><br><span style="color:#64748b; font-size:10.5px;">${p.email || 'Sin correo registrado'}</span></td>
-        <td><span class="badge-status ${statusClass}">${p.status}</span></td>
-        <td>${p.sap || '-'}</td>
-        <td>${p.location || '-'}</td>
-        <td>${p.marketingGroup || p.marketingLeader || '-'}</td>
-        <td>${p.techGrowthLeader || '-'}</td>
-        <td>${rolesBadges}</td>
-        <td>
-          <button class="table-btn" data-person-name="${p.name}"><i data-lucide="eye"></i> Ver</button>
-        </td>
-      `;
-      tbody.appendChild(tr);
-    });
-
-    if (window.lucide) window.lucide.createIcons();
-
-    tbody.querySelectorAll('.table-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const pName = btn.getAttribute('data-person-name');
-        const pObj = data.allPeople.find(x => x.name === pName);
-        if (pObj) {
-          openPersonDrawerFromDB(pObj);
-          playSound('click');
-        }
-      });
-    });
-
-    renderPagination();
-  }
-
-  function renderPagination() {
-    const container = document.getElementById('directory-pagination');
-    const totalPages = Math.ceil(filteredPeople.length / pageSize) || 1;
-    container.innerHTML = `
-      <span>Mostrando ${Math.min(filteredPeople.length, (currentPage - 1) * pageSize + 1)} - ${Math.min(filteredPeople.length, currentPage * pageSize)} de ${filteredPeople.length} practitioners</span>
-      <div style="display:flex; gap:6px;">
-        <button id="prev-page" class="table-btn" ${currentPage === 1 ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''}>Anterior</button>
-        <span style="padding:4px 8px; font-weight:700;">${currentPage} / ${totalPages}</span>
-        <button id="next-page" class="table-btn" ${currentPage === totalPages ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''}>Siguiente</button>
-      </div>
-    `;
-
-    const prevBtn = document.getElementById('prev-page');
-    const nextBtn = document.getElementById('next-page');
-
-    if (prevBtn && currentPage > 1) {
-      prevBtn.addEventListener('click', () => { currentPage--; renderDirectoryTable(); });
-    }
-    if (nextBtn && currentPage < totalPages) {
-      nextBtn.addEventListener('click', () => { currentPage++; renderDirectoryTable(); });
-    }
-  }
-
-  function openPersonDrawerFromDB(person) {
-    const mockNode = {
-      name: person.name,
-      title: person.roles.length > 0 ? person.roles[0].name : 'Practitioner AI&DATA',
-      code: 'DB',
-      tierName: 'Practitioner',
-      color: '#00a3e0',
-      email: person.email,
-      location: person.location,
-      sapCategory: person.sap,
-      marketingGroup: person.marketingGroup,
-      allRoles: person.roles,
-      satellites: []
-    };
-    openNodeDrawer(mockNode);
-  }
-
-  function applyTableFilters() {
-    const sapVal = document.getElementById('filter-sap').value;
-    const statusVal = document.getElementById('filter-status').value;
-    const roleHasVal = document.getElementById('filter-role-has').value;
-
-    filteredPeople = data.allPeople.filter(p => {
-      if (sapVal && p.sap !== sapVal) return false;
-      if (statusVal && p.status !== statusVal) return false;
-      if (roleHasVal === 'YES' && p.roles.length === 0) return false;
-      if (roleHasVal === 'NO' && p.roles.length > 0) return false;
-      return true;
-    });
-
-    currentPage = 1;
-    renderDirectoryTable();
-  }
-
-  document.getElementById('filter-sap').addEventListener('change', applyTableFilters);
-  document.getElementById('filter-status').addEventListener('change', applyTableFilters);
-  document.getElementById('filter-role-has').addEventListener('change', applyTableFilters);
-
-  // ==========================================================================
-  // 15. BÚSQUEDA GLOBAL
-  // ==========================================================================
-  const searchInput = document.getElementById('global-search');
-  const searchDropdown = document.getElementById('search-dropdown');
-  const clearSearchBtn = document.getElementById('clear-search');
-
-  searchInput.addEventListener('input', (e) => {
-    const q = e.target.value.toLowerCase().trim();
-    if (!q) {
-      searchDropdown.style.display = 'none';
-      clearSearchBtn.style.display = 'none';
-      return;
-    }
-
-    clearSearchBtn.style.display = 'block';
-
-    const matchedAstros = interactiveObjects.filter(mesh => {
-      const d = mesh.userData;
-      return d.name && (d.name.toLowerCase().includes(q) || d.title.toLowerCase().includes(q));
-    }).slice(0, 6);
-
-    const matchedPeople = data.allPeople.filter(p => 
-      p.name.toLowerCase().includes(q) || 
-      p.roles.some(r => r.name.toLowerCase().includes(q))
-    ).slice(0, 6);
-
-    searchDropdown.innerHTML = '';
-
-    if (matchedAstros.length === 0 && matchedPeople.length === 0) {
-      searchDropdown.innerHTML = `<div style="padding:12px; font-size:12px; color:#94a3b8; text-align:center;">No se encontraron resultados para "${q}"</div>`;
-      searchDropdown.style.display = 'block';
-      return;
-    }
-
-    if (matchedAstros.length > 0) {
-      const header = document.createElement('div');
-      header.style = 'font-size:10px; font-weight:800; color:#00a3e0; text-transform:uppercase; padding:6px 10px; letter-spacing:1px;';
-      header.textContent = 'Astros en el Universo 3D';
-      searchDropdown.appendChild(header);
-
-      matchedAstros.forEach(mesh => {
-        const d = mesh.userData;
-        const item = document.createElement('div');
-        item.className = 'search-item';
-        item.innerHTML = `
-          <div class="search-item-top">
-            <span class="search-item-name">${d.name}</span>
-            <span class="search-item-code">${d.code || 'RO'}</span>
-          </div>
-          <div class="search-item-role">${d.title}</div>
-        `;
-        item.addEventListener('click', () => {
-          openNodeDrawer(d);
-          if (d.group) travelCameraToTarget(d.group);
-          searchDropdown.style.display = 'none';
-        });
-        searchDropdown.appendChild(item);
-      });
-    }
-
-    if (matchedPeople.length > 0) {
-      const header = document.createElement('div');
-      header.style = 'font-size:10px; font-weight:800; color:#a855f7; text-transform:uppercase; padding:6px 10px 4px; letter-spacing:1px; border-top:1px solid rgba(255,255,255,0.06); margin-top:4px;';
-      header.textContent = 'Practitioners Master DB';
-      searchDropdown.appendChild(header);
-
-      matchedPeople.forEach(p => {
-        const item = document.createElement('div');
-        item.className = 'search-item';
-        item.innerHTML = `
-          <div class="search-item-top">
-            <span class="search-item-name">${p.name}</span>
-            <span class="search-item-code" style="background:rgba(168, 85, 247, 0.2); color:#c084fc;">${p.sap || 'DB'}</span>
-          </div>
-          <div class="search-item-role">${p.roles[0]?.name || 'Practitioner'} • ${p.location}</div>
-        `;
-        item.addEventListener('click', () => {
-          openPersonDrawerFromDB(p);
-          searchDropdown.style.display = 'none';
-        });
-        searchDropdown.appendChild(item);
-      });
-    }
-
-    searchDropdown.style.display = 'block';
-  });
-
-  clearSearchBtn.addEventListener('click', () => {
-    searchInput.value = '';
-    searchDropdown.style.display = 'none';
-    clearSearchBtn.style.display = 'none';
-  });
-
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('.search-box')) searchDropdown.style.display = 'none';
-  });
-
-  // ==========================================================================
-  // 16. SWITCH DE VISTAS (SOLAR 3D / ÁRBOL / DIRECTORIO)
-  // ==========================================================================
-  document.querySelectorAll('.toggle-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const viewTarget = btn.getAttribute('data-view');
-      switchView(viewTarget);
-      playSound('toggle');
-    });
-  });
-
-  function switchView(viewName) {
-    currentView = viewName;
-
-    document.querySelectorAll('.toggle-btn').forEach(b => {
-      b.classList.toggle('active', b.getAttribute('data-view') === viewName);
-    });
-
-    document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
-    const activePanel = document.getElementById(`${viewName}-view`);
-    if (activePanel) activePanel.classList.add('active');
-
-    container.style.opacity = (viewName === 'solar3d') ? '1' : '0.12';
-    container.style.pointerEvents = (viewName === 'solar3d') ? 'auto' : 'none';
-
-    if (viewName === 'hierarchy') {
-      initHierarchyView();
-    } else if (viewName === 'directory') {
-      renderDirectoryTable();
-    }
-  }
-
-  // ==========================================================================
-  // 17. MODAL DICCIONARIO DE ROLES & VACANTES
-  // ==========================================================================
-  const modal = document.getElementById('roles-modal');
-  const openModalBtn = document.getElementById('open-descriptions-btn');
-  const closeModalBtn = document.getElementById('close-modal-btn');
-
-  openModalBtn.addEventListener('click', () => {
-    modal.classList.add('open');
-    renderDescriptionsModal();
-    playSound('modal');
-  });
-
-  closeModalBtn.addEventListener('click', () => modal.classList.remove('open'));
-  modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
-
-  function renderDescriptionsModal() {
-    const descContainer = document.getElementById('descriptions-container');
-    const vacanciesContainer = document.getElementById('vacancies-container');
-    
-    descContainer.innerHTML = '';
-    Object.entries(data.descriptions).forEach(([groupName, desc]) => {
-      const card = document.createElement('div');
-      card.className = 'desc-card';
-      card.innerHTML = `
-        <div class="desc-card-title"><i data-lucide="compass" style="width:16px;"></i> ${groupName}</div>
-        <div class="desc-card-body">${desc}</div>
-      `;
-      descContainer.appendChild(card);
-    });
-
-    vacanciesContainer.innerHTML = '';
-    data.openRoles.forEach(v => {
-      const card = document.createElement('div');
-      card.className = 'vacancy-card';
-      card.innerHTML = `
-        <div class="vacancy-role">${v.role}</div>
-        <div class="vacancy-meta">
-          <span>Evaluador: <strong>${v.evaluator || 'Liderazgo'}</strong></span>
-          <span>Vacantes: <strong>${v.vacancies || 1}</strong></span>
-        </div>
-        ${v.comments ? `<div class="vacancy-comment">"${v.comments}"</div>` : ''}
-      `;
-      vacanciesContainer.appendChild(card);
-    });
-
-    if (window.lucide) window.lucide.createIcons();
-
-    const searchModal = document.getElementById('modal-role-search');
-    searchModal.addEventListener('input', (e) => {
-      const term = e.target.value.toLowerCase();
-      document.querySelectorAll('.desc-card').forEach(c => {
-        const title = c.querySelector('.desc-card-title').textContent.toLowerCase();
-        const body = c.querySelector('.desc-card-body').textContent.toLowerCase();
-        c.style.display = (title.includes(term) || body.includes(term)) ? 'flex' : 'none';
-      });
-    });
-  }
-
-  // ==========================================================================
-  // 18. AUDIO SINTETIZADO (WEB AUDIO API)
-  // ==========================================================================
-  const audioBtn = document.getElementById('audio-toggle');
-  let audioCtx = null;
-
-  audioBtn.addEventListener('click', () => {
-    soundEnabled = !soundEnabled;
-    audioBtn.classList.toggle('active', soundEnabled);
-    if (soundEnabled && !audioCtx) {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-  });
-
-  function playSound(type) {
-    if (!soundEnabled || !audioCtx) return;
-    try {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      const now = audioCtx.currentTime;
-
-      if (type === 'click') {
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(520, now);
-        osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
-        gain.gain.setValueAtTime(0.08, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-        osc.start(now);
-        osc.stop(now + 0.08);
-      } else if (type === 'whoosh') {
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(180, now);
-        osc.frequency.exponentialRampToValueAtTime(60, now + 0.3);
-        gain.gain.setValueAtTime(0.07, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
-        osc.start(now);
-        osc.stop(now + 0.3);
-      } else if (type === 'toggle') {
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(600, now);
-        osc.frequency.setValueAtTime(750, now + 0.05);
-        gain.gain.setValueAtTime(0.05, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-        osc.start(now);
-        osc.stop(now + 0.1);
       }
-    } catch (e) {}
-  }
 
-  // ==========================================================================
-  // 19. RESPONSIVE RESIZE THREE.JS
-  // ==========================================================================
-  window.addEventListener('resize', () => {
-    width = window.innerWidth;
-    height = window.innerHeight;
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-    renderer.setSize(width, height);
-  });
+      // Modals
+      openStatsModal() {
+        document.getElementById("modal-stats").classList.add("open");
+      }
+      closeStatsModal() {
+        document.getElementById("modal-stats").classList.remove("open");
+      }
+      openExcelModal() {
+        document.getElementById("modal-excel").classList.add("open");
+      }
+      toggleTheme() {
+        const html = document.documentElement;
+        const currentTheme = html.getAttribute("data-theme") || "dark";
+        const newTheme = currentTheme === "dark" ? "light" : "dark";
+        html.setAttribute("data-theme", newTheme);
+        localStorage.setItem("kei-theme-preference", newTheme);
 
-  console.log("KEI AI & DATA GALAXY 3D inicializado con éxito.");
-});
+        const btn = document.getElementById("btn-theme-toggle");
+        if (btn) {
+          btn.innerHTML = newTheme === "light" ? "☀️ Light Mode" : "🌙 Dark Mode";
+        }
+
+        if (this.solar3D && this.solar3D.onThemeChange) {
+          this.solar3D.onThemeChange(newTheme);
+        }
+      }
+
+      initTheme() {
+        const savedTheme = localStorage.getItem("kei-theme-preference") || "dark";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+        const btn = document.getElementById("btn-theme-toggle");
+        if (btn) {
+          btn.innerHTML = savedTheme === "light" ? "☀️ Light Mode" : "🌙 Dark Mode";
+        }
+        if (this.solar3D && this.solar3D.onThemeChange) {
+          this.solar3D.onThemeChange(savedTheme);
+        }
+      }
+
+      closeExcelModal() {
+        document.getElementById("modal-excel").classList.remove("open");
+      }
+      resetToDefaultData() {
+        localStorage.clear();
+        location.reload();
+      }
+      takeScreenshot() {
+        try {
+          const canvas = this.solar3D.renderer.domElement;
+          const img = canvas.toDataURL("image/png");
+          const link = document.createElement("a");
+          link.download = `Deloitte_AI_DATA_Solar_PY27_${new Date().toISOString().split('T')[0]}.png`;
+          link.href = img;
+          link.click();
+        } catch(e) {
+          window.print();
+        }
+      }
+    }
+
+    // Launch Application
+    // Escapa texto de usuario o de datos antes de insertarlo con innerHTML
+function escHtml(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]);
+}
+
+// Launch Application (el loader de index.html inyecta este archivo tras cargar data.json)
+function launchSolarApp() {
+  window.solarApp = new SolarApp();
+  window.solarApp.init();
+}
+if (document.readyState === "loading") {
+  window.addEventListener("DOMContentLoaded", launchSolarApp);
+} else {
+  launchSolarApp();
+}
+
+
