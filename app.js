@@ -1,4 +1,4 @@
-/* AI & DATA Offering - KEI Solar System (app). Datos en data.json. */
+/* AI & DATA Offering - KEI Solar System (app). Datos en data.js. */
 
     // ==========================================
     // AUDIO ENGINE (SYNTHESIZED WEB AUDIO API)
@@ -2087,7 +2087,7 @@ function escHtml(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]);
 }
 
-// Launch Application (el loader de index.html inyecta este archivo tras cargar data.json)
+// Launch Application (se carga desde index.html tras data.js)
 function launchSolarApp() {
   window.solarApp = new SolarApp();
   window.solarApp.init();
