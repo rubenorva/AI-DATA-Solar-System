@@ -536,12 +536,8 @@
     renderDirectory();
     renderPool();
     renderDatos();
-    var hasData = !!STATE.model;
-    $$(".tab[data-view]").forEach(function (b) {
-      if (b.getAttribute("data-view") !== "data") b.disabled = !hasData;
-    });
-    if (!hasData && STATE.view !== "data") setView("data");
-    else if (STATE.view === "solar") ensureSolar();
+    // Tabs stay clickable; each view shows an empty state until the Excel is loaded.
+    if (STATE.view === "solar") ensureSolar();
   }
 
   // ---------- events ----------
