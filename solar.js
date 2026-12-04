@@ -52,7 +52,7 @@
     container.appendChild(labelLayer);
 
     var scene = new THREE.Scene();
-    var camera = new THREE.PerspectiveCamera(50, 1, 0.1, 5000);
+    var camera = new THREE.PerspectiveCamera(45, 1, 0.5, 6000);
     var controls = THREE.OrbitControls ? new THREE.OrbitControls(camera, el) : null;
     if (controls) { controls.enableDamping = true; controls.dampingFactor = 0.08; controls.minDistance = 4; controls.maxDistance = 900; }
 
@@ -391,7 +391,9 @@
     });
 
     function frameCamera() {
-      camera.position.set(0, sceneRadius * 0.6, sceneRadius * 1.05);
+      // Frame the whole system from far enough away to read it at a glance (same ratio as the reference page).
+      var D = sceneRadius * 1.9;
+      camera.position.set(0, D * 0.46, D * 0.89);
       camera.lookAt(0, 0, 0);
       if (controls) { controls.target.set(0, 0, 0); controls.update(); }
     }
