@@ -12,7 +12,7 @@
 (function (root) {
   "use strict";
 
-  var SIZE_BY_DEPTH = [1.9, 0.95, 0.5, 0.3, 0.2];
+  var SIZE_BY_DEPTH = [2.2, 1.1, 0.55, 0.32, 0.2];
   var PLANET_HUES = [0x5EC8FF, 0xFFB870, 0xB38CFF, 0x6FE3A6, 0xFF7A90, 0xF4E07A, 0x7FD3FF, 0xFF9BD6, 0x9BE36B, 0xFFA94D];
   var COMET_HEX = 0xFF0088;
   var COMET_CYAN = 0x00F0FF;
@@ -150,7 +150,7 @@
       var r = 0, prev = 0;
       kids.forEach(function (c, i) {
         var ce = extentOf(c);
-        r = i === 0 ? s + ce + 0.6 : r + prev + ce + 0.35;
+        r = i === 0 ? s + ce + 0.35 : r + prev + ce + 0.2;
         c._r = r;
         prev = ce;
       });
@@ -164,11 +164,12 @@
     var beltInner = planetEdge + 6;
     var beltOuter = beltInner + 7;
     // Comet: eccentric orbit with the Sun at one focus. Aphelion sits beyond the belt.
-    var cometE = 0.8;
-    var cometA = beltOuter * 1.45;
+    var cometE = 0.6;
+    var cometA = beltOuter * 1.1;
     var cometB = cometA * Math.sqrt(1 - cometE * cometE);
     var cometPeriod = 240; // seconds at speed 1: a visit every few minutes
-    var sceneRadius = (comet ? cometA * (1 + cometE) : beltOuter) * 1.05;
+    // The camera frames the planets and the belt. The comet is allowed to leave the frame on its visit.
+    var sceneRadius = beltOuter * 1.05;
 
     // ---------- Sun ----------
     var sunNode = nodes[0];
