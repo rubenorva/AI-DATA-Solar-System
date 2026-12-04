@@ -293,13 +293,6 @@
               <option value="Business Analyst">Business Analyst</option>
             </select>
 
-            <select id="dir-location-filter" class="dir-select" onchange="window.solarApp.directoryView.onFilterChange()">
-              <option value="ALL">All Delivery Centers</option>
-              <option value="Mexico City">Mexico City</option>
-              <option value="Queretaro">Queretaro</option>
-              <option value="Monterrey">Monterrey</option>
-              <option value="Guadalajara">Guadalajara</option>
-            </select>
           </div>
 
           <div style="display:flex; align-items:center; gap:10px;">
@@ -558,9 +551,6 @@
           <button id="drawer-btn-fly" class="dock-btn" style="flex:1; justify-content:center;" onclick="window.solarApp.flyToCurrentDrawerNode()">
             🪐 Fly & Track in 3D
           </button>
-          <button id="drawer-btn-copy-email" class="dock-btn" style="justify-content:center;" onclick="window.solarApp.copyCurrentEmail()">
-            📋 Copy Email
-          </button>
         </div>
 
         <!-- Properties Grid -->
@@ -573,10 +563,6 @@
           <div class="drawer-prop-card">
             <span class="drawer-prop-label">Offering Pillar</span>
             <span id="drawer-pillar" class="drawer-prop-val">-</span>
-          </div>
-          <div class="drawer-prop-card">
-            <span class="drawer-prop-label">Delivery Location</span>
-            <span id="drawer-location" class="drawer-prop-val">-</span>
           </div>
           <div class="drawer-prop-card">
             <span class="drawer-prop-label">Evaluator / Leader</span>

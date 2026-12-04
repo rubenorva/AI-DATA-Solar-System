@@ -612,9 +612,7 @@
               color: "#94a3b8",
               size: size,
               sap: person.sap,
-              email: person.email,
-              location: person.location,
-              tech: [person.sap, person.location, "AI&DATA Talent Pool"],
+              tech: [person.sap, "AI&DATA Talent Pool"],
               bio: `${person.name} is an active practitioner in the AI&DATA Offering currently available in the talent pool for client engagements, skill certifications, and upcoming contribution roles in PY27.`,
               responsibilities: [
                 "Participation in core client project delivery and sprint milestones",
@@ -980,8 +978,6 @@
             name: sample.name,
             role: "Talent Pool (Asteroid Belt)",
             sap: sample.sap,
-            email: sample.email,
-            location: sample.location,
             pillarName: "Talent Pool (Asteroid Belt)",
             bio: `${sample.name} is part of the 118 AI&DATA practitioners in the Talent Pool awaiting or preparing for PY27 contribution assignments.`
           });
@@ -1313,7 +1309,7 @@
           .attr("fill", "#94A3B8")
           .attr("font-size", "9px")
           .attr("font-family", "Inter, sans-serif")
-          .text(d => `${d.data.sap ? d.data.sap.split('/')[0].trim() : 'Practitioner'} • ${d.data.location ? d.data.location.split(',')[0].trim() : 'ADMX'}`);
+          .text(d => `${d.data.sap ? d.data.sap.split('/')[0].trim() : 'Practitioner'}`);
 
         // Expand/Collapse Badge on Right Edge
         const badgeGroup = nodeEnter.append("g")
@@ -1507,7 +1503,6 @@
         this.searchQuery = "";
         this.statusFilter = "ALL";
         this.sapFilter = "ALL";
-        this.locationFilter = "ALL";
       }
 
       init() {
@@ -1523,7 +1518,6 @@
       onFilterChange() {
         this.statusFilter = document.getElementById("dir-status-filter").value;
         this.sapFilter = document.getElementById("dir-sap-filter").value;
-        this.locationFilter = document.getElementById("dir-location-filter").value;
         this.currentPage = 1;
         this.applyFilters();
       }
@@ -1540,16 +1534,14 @@
           if (this.searchQuery) {
             const matchName = (p.name || "").toLowerCase().includes(this.searchQuery);
             const matchRole = (p.primaryRole || "").toLowerCase().includes(this.searchQuery);
-            const matchEmail = (p.email || "").toLowerCase().includes(this.searchQuery);
             const matchTg = (p.talentGroup || "").toLowerCase().includes(this.searchQuery);
             const matchSap = (p.sap || "").toLowerCase().includes(this.searchQuery);
-            if (!matchName && !matchRole && !matchEmail && !matchTg && !matchSap) return false;
+            if (!matchName && !matchRole && !matchTg && !matchSap) return false;
           }
 
           if (this.statusFilter === "WITH_ROLE" && p.hasRole !== "YES") return false;
           if (this.statusFilter === "POOL" && p.hasRole !== "NO") return false;
           if (this.sapFilter !== "ALL" && p.sap !== this.sapFilter) return false;
-          if (this.locationFilter !== "ALL" && !(p.location || "").includes(this.locationFilter)) return false;
 
           return true;
         });
@@ -1592,7 +1584,7 @@
                   </div>
                 </div>
                 <div style="font-size:11px; color:var(--text-secondary); margin-bottom:6px;">
-                  <span>💼 ${p.sap}</span> • <span>📍 ${p.location}</span>
+                  <span>💼 ${p.sap}</span>
                 </div>
                 <div style="font-size:11px; color:var(--text-muted); margin-bottom:12px;">
                   Group: ${p.talentGroup || 'General Delivery'}
@@ -1602,7 +1594,6 @@
                     ${isAssigned ? '✓ Assigned Role' : '🪨 Talent Pool'}
                   </span>
                   <span class="dir-pill-tag">${p.molGroup || 'Offering'}</span>
-                  ${p.email ? `<span class="dir-pill-tag" style="margin-left:auto;">${p.email.split('@')[0]}</span>` : ''}
                 </div>
               </div>`;
           });
@@ -1618,9 +1609,7 @@
                     <th>Contribution Role</th>
                     <th>SAP Grade</th>
                     <th>Talent Group</th>
-                    <th>Location</th>
                     <th>Status</th>
-                    <th>Contact</th>
                   </tr>
                 </thead>
                 <tbody>`;
@@ -1632,13 +1621,11 @@
                 <td>${p.primaryRole}</td>
                 <td>${p.sap}</td>
                 <td>${p.talentGroup || '-'}</td>
-                <td>${p.location}</td>
                 <td>
                   <span class="dir-pill-tag" style="background:${isAssigned ? 'rgba(134,188,37,0.15); color:var(--deloitte-green);' : 'rgba(148,163,184,0.15); color:#94A3B8;'}">
                     ${isAssigned ? 'Assigned' : 'Talent Pool'}
                   </span>
                 </td>
-                <td style="font-family:monospace; font-size:11px;">${escHtml(p.email)}</td>
               </tr>`;
           });
           html += `</tbody></table></div>`;
@@ -1682,7 +1669,7 @@
       }
 
       exportCSV() {
-        const headers = ["Name", "Status", "Has Role", "SAP Grade", "Offering Group", "TGL", "Talent Group", "Email", "Location", "Primary Contribution Role", "Evaluator"];
+        const headers = ["Name", "Status", "Has Role", "SAP Grade", "Offering Group", "TGL", "Talent Group", "Primary Contribution Role", "Evaluator"];
         const rows = this.filteredData.map(p => [
           `"${p.name.replace(/"/g, '""')}"`,
           `"${p.status}"`,
@@ -1691,8 +1678,6 @@
           `"${p.molGroup || ''}"`,
           `"${p.tgl || ''}"`,
           `"${p.talentGroup || ''}"`,
-          `"${p.email || ''}"`,
-          `"${p.location || ''}"`,
           `"${p.primaryRole.replace(/"/g, '""')}"`,
           `"${p.evaluator || ''}"`
         ]);
@@ -1881,7 +1866,6 @@
 
         document.getElementById("drawer-sap").textContent = nodeData.sap || "-";
         document.getElementById("drawer-pillar").textContent = nodeData.pillarName || nodeData.molGroup || "Offering Operations";
-        document.getElementById("drawer-location").textContent = nodeData.location || "ADMX Delivery Center";
         document.getElementById("drawer-evaluator").textContent = nodeData.evaluator || "Offering Leadership";
 
         document.getElementById("drawer-bio").textContent = nodeData.bio || `${nodeData.name} is a key contributor to the Deloitte AI & DATA Offering for PY27.`;
@@ -1923,8 +1907,6 @@
             role: person.primaryRole,
             acronym: person.name.split(" ").slice(0, 2).map(w => w[0]).join("").toUpperCase(),
             sap: person.sap,
-            email: person.email,
-            location: person.location,
             pillarName: person.molGroup || "AI&DATA Talent Pool",
             evaluator: person.evaluator,
             hasRole: person.hasRole,
@@ -1953,22 +1935,6 @@
           this.solar3D.focusCelestialObject(match);
         } else {
           this.solar3D.focusAsteroids();
-        }
-      }
-
-      copyCurrentEmail() {
-        if (!this.selectedNode) return;
-        let email = this.selectedNode.email;
-        if (!email) {
-          const p = (window.MASTER_ALL_PEOPLE || []).find(x => x.name.toLowerCase() === this.selectedNode.name.toLowerCase());
-          if (p) email = p.email;
-        }
-        if (email) {
-          navigator.clipboard.writeText(email);
-          const btn = document.getElementById("drawer-btn-copy-email");
-          const original = btn.textContent;
-          btn.textContent = "✓ Copied!";
-          setTimeout(() => btn.textContent = original, 1800);
         }
       }
 
