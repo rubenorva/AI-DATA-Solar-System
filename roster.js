@@ -38,7 +38,7 @@
   function parseMainDb(rows) {
     var h = findHeaderRow(rows);
     if (h < 0) {
-      throw new Error("No encuentro el encabezado (Name / Status) en la hoja Main DB.");
+      throw new Error("Could not find the header row (Name / Status) in the Main DB sheet.");
     }
     var hdr = (rows[h] || []).map(clean);
     var lower = hdr.map(function (x) { return x.toLowerCase(); });
@@ -113,7 +113,7 @@
       people.push({
         key: key,
         name: titleCase(name),
-        status: clean(r[C.status]) || "Sin estado",
+        status: clean(r[C.status]) || "No status",
         active: /^active$/i.test(clean(r[C.status])),
         hasRole: /^yes$/i.test(clean(r[C.hasRole])),
         sap: clean(r[C.sap]),
@@ -188,7 +188,7 @@
       if (byKey[k]) return byKey[k];
       if (leaderNames[k]) {
         var virtual = { key: k, name: titleCase(leaderNames[k]), virtual: true, roles: [], positions: [],
-          status: "Líder (MOL/TGL)", active: true, hasRole: false, sap: "", offering: "", mol: "", mog: "",
+          status: "Leader (MOL/TGL)", active: true, hasRole: false, sap: "", offering: "", mol: "", mog: "",
           tgl: "", talent: "", primaryRole: "" };
         byKey[k] = virtual;
         return virtual;

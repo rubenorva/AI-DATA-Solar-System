@@ -313,3 +313,42 @@ button:focus-visible, .input:focus-visible, .tab:focus-visible, .node:focus-visi
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Solar system (3D) ---------- */
+.solar-card { padding: 18px 18px 14px; }
+.solar-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ctl { display: inline-flex; align-items: center; gap: 6px; font-size: .84rem; font-weight: 600; color: var(--muted); }
+.ctl input[type=range] { accent-color: var(--blue); width: 110px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .8rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); }
+.dot.tone-offering { background: #7FD3FF; }
+.dot.tone-mol { background: #0062E6; }
+.dot.tone-tgl { background: #4F8BFF; }
+.dot.tone-coord { background: #3DD06A; }
+.dot.ghost { background: transparent; border: 1.5px dashed #8DA2C0; }
+.solar-stage {
+  position: relative; width: 100%; height: min(72vh, 680px); min-height: 420px; overflow: hidden;
+  border-radius: 16px; background: radial-gradient(ellipse at center, #0E2352 0%, #04163A 55%, #020A24 100%);
+}
+.solar-stage canvas { display: block; width: 100% !important; height: 100% !important; cursor: grab; }
+.solar-stage canvas:active { cursor: grabbing; }
+.solar-msg { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: #C9D7F0; font-weight: 600; }
+.solar-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.solar-label {
+  position: absolute; left: 0; top: 0; white-space: nowrap; font-size: .72rem; font-weight: 700;
+  color: #E8EEFB; background: rgba(4, 22, 58, .6); border: 1px solid rgba(127, 211, 255, .3);
+  border-radius: 999px; padding: 2px 8px; transform-origin: left top; margin: -10px 0 0 12px;
+}
+.solar-label.vacant { border-style: dashed; color: #C9D7F0; }
+.solar-tip {
+  position: absolute; z-index: 5; pointer-events: none; max-width: 230px; display: grid; gap: 2px;
+  background: #FFFFFF; color: var(--navy); border-radius: 12px; padding: 9px 12px; font-size: .8rem;
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .5);
+}
+.solar-tip b { font-size: .88rem; }
+.solar-tip span { color: var(--muted); }
+.solar-tip em { font-style: normal; font-weight: 700; }
+.solar-tip em.ok { color: var(--ok); }
+.solar-tip em.off { color: var(--off); }
+.chip-btn.inactive { opacity: .6; }
