@@ -515,7 +515,12 @@
           THREE: window.THREE,
           container: holder,
           model: STATE.model,
-          onSelect: function (id) { openNode(id); },
+          comet: window.SOLAR_COMET,
+          onSelect: function (p) {
+            if (p.type === "node") openNode(p.id);
+            else if (p.type === "person") openPerson(p.key);
+            else if (p.type === "comet") openComet();
+          },
           onHover: showTip
         });
         STATE.solar.setSpeed(Number($("#solarSpeed").value));
@@ -535,14 +540,32 @@
     if (STATE.solar) { STATE.solar.dispose(); STATE.solar = null; }
   }
 
-  function showTip(id, ev) {
+  function openComet() {
+    var c = window.SOLAR_COMET;
+    if (!c) return;
+    $("#drawer").innerHTML =
+      '<div class="drawer-head"><span class="badge big">★</span>' +
+      '<div><h2>' + esc(c.name) + '</h2><p class="muted">' + esc(c.role) + '</p></div></div>' +
+      '<p class="muted small">' + esc(c.note) + '</p>' +
+      '<dl class="kv">' +
+      '<dt>Pillar</dt><dd>' + esc(c.pillar) + '</dd>' +
+      '<dt>Reports to</dt><dd>' + esc(c.parent) + '</dd>' +
+      '<dt>SAP category</dt><dd>' + esc(c.sap) + '</dd>' +
+      '<dt>Evaluator</dt><dd>' + esc(c.evaluator) + '</dd>' +
+      '</dl>' +
+      '<p>' + esc(c.bio) + '</p>' +
+      '<h3>Responsibilities</h3><ul>' + c.responsibilities.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join("") + '</ul>' +
+      '<button class="btn ghost" data-close>Close</button>';
+    showDrawer();
+  }
+
+  // hover payload from solar.js: { type, id|key, label, sub, status, active }
+  function showTip(p, ev) {
     var tip = $("#solarTip");
-    if (id === null || id === undefined) { tip.hidden = true; return; }
-    var n = STATE.model.nodes[id];
-    var p = n.person;
-    tip.innerHTML = '<b>' + esc(p ? p.name : "Unassigned") + '</b>' +
-      '<span>' + esc(n.title) + '</span>' +
-      (p ? '<em class="' + (p.active ? "ok" : "off") + '">' + esc(p.status) + '</em>' : '<em class="off">No person in the Excel</em>');
+    if (!p) { tip.hidden = true; return; }
+    tip.innerHTML = '<b>' + esc(p.label) + '</b>' +
+      '<span>' + esc(p.sub) + '</span>' +
+      '<em class="' + (p.active ? "ok" : "off") + '">' + esc(p.status) + '</em>';
     tip.hidden = false;
     var host = $("#solarStage").getBoundingClientRect();
     tip.style.left = Math.min(ev.clientX - host.left + 14, host.width - 240) + "px";

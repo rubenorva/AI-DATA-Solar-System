@@ -230,3 +230,22 @@ window.ORG_ALIAS = {
  "Pablo Eduardo Lopez Alonso": "LOPEZ ALONSO PABLO EDUARDO",
  "Arturo David Gutierrez Juarez": "GUTIERREZ JUAREZ ARTURO DAVID"
 };
+
+// Comet: an honorary mention who passes by now and then. Taken from the reference
+// solar-system page. Not in the Excel or the PDF org chart, so never counted in KPIs.
+// Set to null to hide the comet.
+window.SOLAR_COMET = {
+  name: "Pamela Esquivel",
+  role: "AI&DATA Offering Coordinator",
+  parent: "Ivan Velazco",
+  pillar: "Offering Coordination",
+  sap: "Manager / Lead",
+  evaluator: "Ivan Velazco",
+  note: "Honorary mention. Not in the Excel roster, so not counted in the KPIs.",
+  bio: "Pamela Esquivel serves as AI&DATA Offering Coordinator within the Offering Coordination practice at Deloitte ADMX.",
+  responsibilities: [
+    "Leadership and strategic execution of AI&DATA Offering Coordinator initiatives",
+    "Mentoring and technical coaching for practice practitioners",
+    "Aligning deliverables with Deloitte Global and US quality standards"
+  ]
+};
