@@ -374,10 +374,7 @@ button:focus-visible, .input:focus-visible, .tab:focus-visible, .node:focus-visi
   height: min(72vh, 680px);
   border-radius: var(--radius-sm);
   overflow: hidden;
-  background:
-    radial-gradient(circle at 50% 50%, rgba(0, 102, 255, 0.12), transparent 60%),
-    radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.1), transparent 50%),
-    #020617;
+  background: #020617;
   border: 1px solid var(--line);
   cursor: grab;
 }
@@ -388,14 +385,15 @@ button:focus-visible, .input:focus-visible, .tab:focus-visible, .node:focus-visi
   position: absolute; left: 0; top: 0;
   font: 700 11px var(--font-heading);
   padding: 2px 8px; border-radius: 999px; white-space: nowrap;
-  color: #04101f; background: rgba(255, 255, 255, 0.92);
+  color: #FFFFFF; background: rgba(4, 10, 26, 0.94);
+  border: 2px solid #00F0FF;   /* per-planet colour is set inline from solar.js */
   transform-origin: left top;
-  box-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.25);
 }
-.solar-label.sun { background: var(--gold); }
-.solar-label.planet { background: var(--cyan); }
-.solar-label.moon { background: rgba(255, 255, 255, 0.85); }
-.solar-label.comet { background: #ff0088; color: #fff; }
+.solar-label.sun { border-color: #FFB800; }
+.solar-label.planet { border-color: #00F0FF; }
+.solar-label.moon { border-color: #86BC25; }
+.solar-label.comet { border-color: #FF0088; }
 .solar-tip {
   position: absolute; pointer-events: none;
   display: flex; flex-direction: column; gap: 2px;
@@ -410,3 +408,6 @@ button:focus-visible, .input:focus-visible, .tab:focus-visible, .node:focus-visi
 .solar-tip em { font-style: normal; font-weight: 700; }
 .solar-tip em.ok { color: var(--green2); }
 .solar-tip em.off { color: var(--orange); }
+
+/* Drawer quote for the honorary comet */
+.comet-quote { margin: 14px 0; padding: 4px 0 4px 14px; border-left: 3px solid #FF0088; font-style: italic; color: var(--text2); }

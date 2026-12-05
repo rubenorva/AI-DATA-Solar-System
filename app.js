@@ -544,17 +544,13 @@
     var c = window.SOLAR_COMET;
     if (!c) return;
     $("#drawer").innerHTML =
-      '<div class="drawer-head"><span class="badge big">★</span>' +
-      '<div><h2>' + esc(c.name) + '</h2><p class="muted">' + esc(c.role) + '</p></div></div>' +
+      '<div class="drawer-head"><span class="badge big">\u2605</span>' +
+      '<div><p class="muted small"><b>' + esc(c.badge) + '</b></p><h2>' + esc(c.name) + '</h2><p class="muted">' + esc(c.role) + '</p></div></div>' +
+      '<blockquote class="comet-quote">' + esc(c.quote) + '</blockquote>' +
+      '<h3>' + esc(c.journeyTitle) + '</h3>' +
+      '<p>' + esc(c.journey) + '</p>' +
+      '<p>' + esc(c.closing) + '</p>' +
       '<p class="muted small">' + esc(c.note) + '</p>' +
-      '<dl class="kv">' +
-      '<dt>Pillar</dt><dd>' + esc(c.pillar) + '</dd>' +
-      '<dt>Reports to</dt><dd>' + esc(c.parent) + '</dd>' +
-      '<dt>SAP category</dt><dd>' + esc(c.sap) + '</dd>' +
-      '<dt>Evaluator</dt><dd>' + esc(c.evaluator) + '</dd>' +
-      '</dl>' +
-      '<p>' + esc(c.bio) + '</p>' +
-      '<h3>Responsibilities</h3><ul>' + c.responsibilities.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join("") + '</ul>' +
       '<button class="btn ghost" data-close>Close</button>';
     showDrawer();
   }

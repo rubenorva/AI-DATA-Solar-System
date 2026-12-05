@@ -236,16 +236,11 @@ window.ORG_ALIAS = {
 // Set to null to hide the comet.
 window.SOLAR_COMET = {
   name: "Pamela Esquivel",
-  role: "AI&DATA Offering Coordinator",
-  parent: "Ivan Velazco",
-  pillar: "Offering Coordination",
-  sap: "Manager / Lead",
-  evaluator: "Ivan Velazco",
+  badge: "COSMIC HONORARY MENTION",
+  role: "S&A Founder • The Origin of the AI&E Portfolio",
   note: "Honorary mention. Not in the Excel roster, so not counted in the KPIs.",
-  bio: "Pamela Esquivel serves as AI&DATA Offering Coordinator within the Offering Coordination practice at Deloitte ADMX.",
-  responsibilities: [
-    "Leadership and strategic execution of AI&DATA Offering Coordinator initiatives",
-    "Mentoring and technical coaching for practice practitioners",
-    "Aligning deliverables with Deloitte Global and US quality standards"
-  ]
+  quote: "In the earliest days of this technological cosmos, Pamela founded and nurtured the S&A constellation — the stellar seed that, through visionary leadership, dedication, and brilliance, evolved and blossomed into our current AI&E portfolio.",
+  journeyTitle: "A New Galactic Journey:",
+  journey: "Today, her brilliant trajectory journeys beyond our local boundaries; her radiant light now illuminates a new solar system known as Human Capital, where she continues to inspire and lead with her talent.",
+  closing: "The entire AI & DATA crew holds an enduring, heartfelt memory of her voyage, honoring her legacy as a guiding comet whose inspiration forever graces our skies."
 };

@@ -19,9 +19,8 @@
   var PLANET_SIZE = [16, 15, 15, 9.5, 9.5, 9.5, 9.5, 9.5];
   var PLANET_W = [0.009, 0.0075, 0.006, 0.0048, 0.0042, 0.0036, 0.0031, 0.0026];
   var CHILD_W = [0, 0, 0.02, 0.032, 0.045, 0.05];
-  var PLANET_HUES = [0x5EC8FF, 0xFFB870, 0xB38CFF, 0x6FE3A6, 0xFF7A90, 0xF4E07A, 0x7FD3FF, 0xFF9BD6, 0x9BE36B, 0xFFA94D];
+  var PLANET_HUES = [0x00F0FF, 0x86BC25, 0x0066FF, 0xF59E0B, 0x10B981, 0xEC4899, 0x8B5CF6, 0xF97316];
   var COMET_HEX = 0xFF0088;
-  var COMET_CYAN = 0x00F0FF;
   var TONE_COLOR = {
     offering: 0xFFD166, mol: 0x7FD3FF, tgl: 0xB38CFF, kl: 0x6FE3A6, coord: 0xFFA94D,
     champion: 0xFF9BD6, enabler: 0x5EC8FF, lead: 0xF4E07A
@@ -50,6 +49,9 @@
 
     var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setClearColor(0x020617, 1);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.25;
     var el = renderer.domElement;
     el.className = "solar-canvas";
     container.insertBefore(el, container.firstChild);
@@ -58,6 +60,7 @@
     container.appendChild(labelLayer);
 
     var scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x020617, 0.00045);
     var camera = new THREE.PerspectiveCamera(45, 1, 0.5, 6000);
     var controls = THREE.OrbitControls ? new THREE.OrbitControls(camera, el) : null;
     if (controls) { controls.enableDamping = true; controls.dampingFactor = 0.08; controls.minDistance = 25; controls.maxDistance = 2400; }
@@ -69,79 +72,34 @@
     var meshCount = 0;
     var orbitCount = 0;
 
-    // ---------- textures (skipped when no 2D canvas is available) ----------
+    // ---------- textures (reference page: noise bands for bodies, radial sprite for dust) ----------
     function canvas(w, h) {
       var c = document.createElement("canvas");
       c.width = w; c.height = h;
       var g = c.getContext ? c.getContext("2d") : null;
       return g ? { c: c, g: g } : null;
     }
-    function css(col, a) {
-      return "rgba(" + Math.round(col.r * 255) + "," + Math.round(col.g * 255) + "," + Math.round(col.b * 255) + "," + a + ")";
-    }
-    function planetTexture(hex, kind) {
-      var cv = canvas(512, 256);
+    function cssHex(n) { return "#" + ("000000" + n.toString(16)).slice(-6); }
+    function noiseTexture(baseCss, ringCss) {
+      var cv = canvas(256, 256);
       if (!cv) return null;
       var g = cv.g;
-      var base = new THREE.Color(hex);
-      var dark = base.clone().multiplyScalar(0.5);
-      var light = base.clone().lerp(new THREE.Color(0xffffff), 0.45);
-      g.fillStyle = css(base, 1); g.fillRect(0, 0, 512, 256);
-      if (kind === "gas") {
-        for (var y = 0; y < 256; y += 2) {
-          g.fillStyle = css(rnd() < 0.5 ? dark : light, 0.12 + rnd() * 0.3);
-          g.fillRect(0, y, 512, 2 + rnd() * 6);
-        }
-      } else {
-        for (var i = 0; i < 110; i++) {
-          var x = rnd() * 512, yy = rnd() * 256, rad = 5 + rnd() * 34;
-          var col = rnd() < 0.5 ? dark : light;
-          var gr = g.createRadialGradient(x, yy, 0, x, yy, rad);
-          gr.addColorStop(0, css(col, 0.55));
-          gr.addColorStop(1, css(col, 0));
-          g.fillStyle = gr;
-          g.fillRect(x - rad, yy - rad, rad * 2, rad * 2);
-        }
-      }
-      var craters = kind === "moon" ? 70 : 16;
-      for (var k = 0; k < craters; k++) {
-        var cx = rnd() * 512, cy = rnd() * 256, cr = 1 + rnd() * (kind === "moon" ? 5 : 10);
-        g.fillStyle = "rgba(0,0,0,0.3)";
-        g.beginPath(); g.arc(cx, cy, cr, 0, Math.PI * 2); g.fill();
-        g.fillStyle = "rgba(255,255,255,0.12)";
-        g.beginPath(); g.arc(cx + cr * 0.3, cy + cr * 0.3, cr * 0.7, 0, Math.PI * 2); g.fill();
-      }
+      var grad = g.createLinearGradient(0, 0, 256, 256);
+      grad.addColorStop(0, baseCss); grad.addColorStop(0.5, ringCss); grad.addColorStop(1, baseCss);
+      g.fillStyle = grad; g.fillRect(0, 0, 256, 256);
+      g.fillStyle = "rgba(255,255,255,0.06)";
+      for (var i = 0; i < 40; i++) g.fillRect(0, rnd() * 256, 256, rnd() * 12);
       return new THREE.CanvasTexture(cv.c);
     }
-    function glowSprite(stops, size, opacity, hex) {
-      var cv = canvas(128, 128);
-      var map = null;
-      if (cv) {
-        var gr = cv.g.createRadialGradient(64, 64, 0, 64, 64, 64);
-        stops.forEach(function (s) { gr.addColorStop(s[0], s[1]); });
-        cv.g.fillStyle = gr;
-        cv.g.fillRect(0, 0, 128, 128);
-        map = new THREE.CanvasTexture(cv.c);
-      }
-      var s = new THREE.Sprite(new THREE.SpriteMaterial({
-        map: map, color: hex, transparent: true, opacity: opacity,
-        blending: THREE.AdditiveBlending, depthWrite: false
-      }));
-      s.scale.set(size, size, 1);
-      return s;
-    }
-    function sunTexture() {
-      var cv = canvas(512, 256);
+    function dustTexture() {
+      var cv = canvas(64, 64);
       if (!cv) return null;
-      var g = cv.g;
-      g.fillStyle = "#FFB020"; g.fillRect(0, 0, 512, 256);
-      for (var i = 0; i < 240; i++) {
-        var x = rnd() * 512, y = rnd() * 256, rad = 6 + rnd() * 28;
-        var gr = g.createRadialGradient(x, y, 0, x, y, rad);
-        gr.addColorStop(0, rnd() < 0.5 ? "rgba(255,240,170,0.55)" : "rgba(255,120,20,0.45)");
-        gr.addColorStop(1, "rgba(255,120,20,0)");
-        g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
-      }
+      var gr = cv.g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      gr.addColorStop(0, "rgba(255,255,255,1)");
+      gr.addColorStop(0.2, "rgba(255,0,136,0.95)");
+      gr.addColorStop(0.55, "rgba(0,240,255,0.45)");
+      gr.addColorStop(1, "rgba(0,0,0,0)");
+      cv.g.fillStyle = gr; cv.g.fillRect(0, 0, 64, 64);
       return new THREE.CanvasTexture(cv.c);
     }
 
@@ -174,10 +132,10 @@
     var cometPeriod = 240; // seconds at speed 1: a visit every few minutes
     // Reference default view: camera at (0, 520, 920).
 
-    // ---------- Sun ----------
+    // ---------- Sun (reference page: emissive gold, three waves and a corona) ----------
     var sunNode = nodes[0];
-    var sunMat = new THREE.MeshBasicMaterial({ color: 0xFFD27A, map: sunTexture() });
-    var sun = new THREE.Mesh(new THREE.SphereGeometry(sizeOf(0), 48, 32), sunMat);
+    var sunMat = new THREE.MeshStandardMaterial({ color: 0xFFB800, emissive: 0xFFA500, emissiveIntensity: 1.8, roughness: 0.2 });
+    var sun = new THREE.Mesh(new THREE.SphereGeometry(sizeOf(0), 48, 48), sunMat);
     scene.add(sun);
     meshCount++;
     sun.userData.pick = {
@@ -188,34 +146,35 @@
       active: !!(sunNode.person && sunNode.person.active)
     };
     pickables.push(sun);
-    scene.add(glowSprite([[0, "rgba(255,230,160,1)"], [0.25, "rgba(255,170,60,0.7)"], [1, "rgba(255,120,20,0)"]], 110, 0.9, 0xFFFFFF));
-    scene.add(glowSprite([[0, "rgba(255,255,255,0.8)"], [1, "rgba(120,200,255,0)"]], 46, 0.6, 0xFFFFFF));
-    scene.add(new THREE.AmbientLight(0x404a66, 0.6));
-    scene.add(new THREE.PointLight(0xFFE2A8, 2.6, 0, 1.1));
+    for (var w = 1; w <= 3; w++) {
+      var wr = sizeOf(0) * (1 + w * 0.45);
+      var wave = new THREE.Mesh(new THREE.RingGeometry(wr, wr + 1.8, 64),
+        new THREE.MeshBasicMaterial({ color: 0xFFC700, side: THREE.DoubleSide, transparent: true, opacity: 0.35 - w * 0.08 }));
+      wave.rotation.x = Math.PI / 2;
+      scene.add(wave);
+    }
+    scene.add(new THREE.Mesh(new THREE.SphereGeometry(sizeOf(0) * 1.35, 32, 32),
+      new THREE.MeshBasicMaterial({ color: 0xFFD700, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending })));
+    scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+    scene.add(new THREE.PointLight(0xFFFAE0, 2.8, 3000, 0.85));
     labelItems.push({ obj: sun, text: "AI&DATA Offering Lead", cls: "sun" });
 
-    // ---------- starfield and faint nebula ----------
-    var starCount = 2600;
+    // ---------- starfield: 3800 sparkling points in white and brand tints (reference page) ----------
+    var starCount = 3800;
     var sPos = new Float32Array(starCount * 3), sCol = new Float32Array(starCount * 3);
-    var tints = [[1, 1, 1], [0.7, 0.85, 1], [1, 0.9, 0.7], [0.85, 0.7, 1]];
+    var starPalette = [new THREE.Color(0xffffff), new THREE.Color(0x86bc25), new THREE.Color(0x00f0ff), new THREE.Color(0x0066ff), new THREE.Color(0xffb800)];
     for (var s = 0; s < starCount; s++) {
-      var th = rnd() * Math.PI * 2, ph = Math.acos(2 * rnd() - 1), R = 2600 + rnd() * 1200;
+      var th = rnd() * Math.PI * 2, ph = Math.acos(2 * rnd() - 1), R = 1800 + rnd() * 2200;
       sPos[s * 3] = R * Math.sin(ph) * Math.cos(th);
-      sPos[s * 3 + 1] = R * Math.cos(ph);
-      sPos[s * 3 + 2] = R * Math.sin(ph) * Math.sin(th);
-      var tint = tints[Math.floor(rnd() * tints.length)];
-      var br = 0.5 + rnd() * 0.5;
-      sCol[s * 3] = tint[0] * br; sCol[s * 3 + 1] = tint[1] * br; sCol[s * 3 + 2] = tint[2] * br;
+      sPos[s * 3 + 1] = R * Math.sin(ph) * Math.sin(th);
+      sPos[s * 3 + 2] = R * Math.cos(ph);
+      var sc = starPalette[Math.floor(rnd() * starPalette.length)];
+      sCol[s * 3] = sc.r; sCol[s * 3 + 1] = sc.g; sCol[s * 3 + 2] = sc.b;
     }
     var starGeo = new THREE.BufferGeometry();
     starGeo.setAttribute("position", new THREE.Float32BufferAttribute(sPos, 3));
     starGeo.setAttribute("color", new THREE.Float32BufferAttribute(sCol, 3));
-    scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ size: 1.6, vertexColors: true, sizeAttenuation: false, transparent: true, opacity: 0.9 })));
-    [[0x7b3fe4, -2100, 600, -1500], [0x00c2ff, 1800, -540, -1260], [0xff3c8e, 300, 1080, 2100]].forEach(function (n) {
-      var sp = glowSprite([[0, "rgba(255,255,255,0.6)"], [1, "rgba(255,255,255,0)"]], 2400, 0.1, n[0]);
-      sp.position.set(n[1], n[2], n[3]);
-      scene.add(sp);
-    });
+    scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ size: 2.2, vertexColors: true, transparent: true, opacity: 0.85 })));
 
     // ---------- bodies ----------
     function makeBody(n, hue, kindIndex) {
@@ -228,15 +187,22 @@
         mesh = new THREE.Mesh(new THREE.SphereGeometry(size, 16, 12),
           new THREE.MeshBasicMaterial({ color: TONE_COLOR[n.tone] || 0x5C7BA6, wireframe: true, transparent: true, opacity: 0.6 }));
       } else {
-        var kind = planet ? (kindIndex % 2 === 0 ? "gas" : "rock") : "moon";
-        var map = planetTexture(hue.getHex(), kind);
-        var mat = new THREE.MeshStandardMaterial({
-          color: map ? 0xffffff : hue, map: map, roughness: 0.82, metalness: 0.04,
-          emissive: hue, emissiveIntensity: person.active ? 0.14 : 0,
-          transparent: !person.active, opacity: person.active ? 1 : 0.38
-        });
-        if (!person.active) mat.color.lerp(new THREE.Color(0x667788), 0.7);
-        mesh = new THREE.Mesh(new THREE.SphereGeometry(size, 40, 28), mat);
+        var mat;
+        if (planet) {
+          // Planets: banded noise texture in their own colour, matte with a little metal (reference page).
+          var map = noiseTexture(cssHex(hue.getHex()), "#030a1c");
+          mat = new THREE.MeshStandardMaterial({ color: map ? 0xffffff : hue, map: map, roughness: 0.6, metalness: 0.2 });
+        } else if (n.depth === 2) {
+          mat = new THREE.MeshStandardMaterial({ color: hue, roughness: 0.5, metalness: 0.3 });
+        } else {
+          mat = new THREE.MeshStandardMaterial({ color: hue, roughness: 0.6 });
+        }
+        if (!person.active) {
+          mat.transparent = true;
+          mat.opacity = 0.38;
+          mat.color.lerp(new THREE.Color(0x667788), 0.7);
+        }
+        mesh = new THREE.Mesh(new THREE.SphereGeometry(size, planet ? 36 : 24, planet ? 36 : 24), mat);
       }
       mesh.userData.pick = {
         type: "node", id: n.id,
@@ -248,15 +214,13 @@
       meshCount++;
       pickables.push(mesh);
       if (planet && person) {
-        // Soft atmosphere halo, plus a ring on every third planet.
-        mesh.add(new THREE.Mesh(new THREE.SphereGeometry(size * 1.14, 32, 20),
-          new THREE.MeshBasicMaterial({ color: hue, transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.BackSide })));
-        if (kindIndex % 3 === 0) {
-          var ring = new THREE.Mesh(new THREE.RingGeometry(size * 1.5, size * 2.35, 96),
-            new THREE.MeshBasicMaterial({ color: hue, transparent: true, opacity: 0.45, side: THREE.DoubleSide, depthWrite: false }));
-          ring.rotation.x = Math.PI / 2 - 0.35;
-          mesh.add(ring);
-        }
+        // Additive atmosphere halo (reference page).
+        mesh.add(new THREE.Mesh(new THREE.SphereGeometry(size * 1.15, 32, 32),
+          new THREE.MeshBasicMaterial({ color: hue, transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending })));
+      } else if (n.depth === 2 && person) {
+        // Team-lead glow (reference page).
+        mesh.add(new THREE.Mesh(new THREE.SphereGeometry(size * 1.3, 16, 16),
+          new THREE.MeshBasicMaterial({ color: hue, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false })));
       }
       return mesh;
     }
@@ -279,7 +243,7 @@
         var planet = c.depth === 1;
         var hue = planet
           ? new THREE.Color(PLANET_HUES[i % PLANET_HUES.length])
-          : (parentHue || new THREE.Color(0x9ec5ff)).clone().lerp(new THREE.Color(0xffffff), 0.22);
+          : (parentHue || new THREE.Color(0x00F0FF));
 
         // Planets get wide, varied tilts and yaw so no two orbital planes line up.
         var tiltX = planet ? (0.06 + rnd() * 0.38) * (rnd() < 0.5 ? -1 : 1) : (rnd() - 0.5) * 1.0;
@@ -298,47 +262,47 @@
         var body = makeBody(c, hue, i);
         body.position.x = c._r;
         spin.add(body);
-        orbitLine(tiltG, c._r, planet ? hue.getHex() : 0x5C7BA6, planet ? 0.5 : 0.2);
+        orbitLine(tiltG, c._r, hue.getHex(), planet ? 0.22 : 0.12);
         updaters.push(function (dt) { spin.rotation.y += w * dt; });
         // Labels only on the parents: the Offering Lead (sun) and the planets (MOLs and enablers).
-        if (c.person && planet) labelItems.push({ obj: body, text: c.person.name, cls: "planet" });
+        if (c.person && planet) labelItems.push({ obj: body, text: c.person.name, cls: "planet", hue: hue.getHex() });
         attach(body, c, hue);
       });
     }
     attach(scene, sunNode, null);
 
-    // ---------- asteroid belt: active people with no contribution role ----------
+    // ---------- asteroid belt: active people with no contribution role (reference rock style) ----------
     var bench = (model.people || []).filter(function (p) { return p.active && !p.hasRole && !p.virtual; });
     var beltGroup = new THREE.Group();
     scene.add(beltGroup);
-    var rockColors = [0x9C8C7A, 0x7E8492, 0xB09A80, 0x6C6F7A, 0xA7A08F];
+    var rockTexture = noiseTexture("#64748b", "#94a3b8");
     bench.forEach(function (p) {
       var r = beltInner + rnd() * (beltOuter - beltInner);
-      var geo = new THREE.IcosahedronGeometry(1.1 + rnd() * 2.2, 0);
-      var arr = geo.attributes.position.array;
-      for (var j = 0; j < arr.length; j++) arr[j] *= 0.78 + rnd() * 0.44;
+      var size = 1.8 + rnd() * 2.2;
+      var geo = new THREE.DodecahedronGeometry(size, 1);
+      var pos = geo.attributes.position;
+      for (var j = 0; j < pos.count; j++) {
+        var f = 0.82 + rnd() * 0.36;
+        pos.setXYZ(j, pos.getX(j) * f, pos.getY(j) * f, pos.getZ(j) * f);
+      }
+      geo.computeVertexNormals();
       var m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
-        color: rockColors[Math.floor(rnd() * rockColors.length)], roughness: 0.95, metalness: 0.05, flatShading: true
+        map: rockTexture, color: 0x94a3b8, roughness: 0.9, metalness: 0.1
       }));
       m.userData.pick = { type: "person", key: p.key, label: p.name, sub: "No contribution role", status: p.status, active: true };
       beltGroup.add(m);
       meshCount++;
       pickables.push(m);
-      rocks.push({ mesh: m, r: r, a: rnd() * Math.PI * 2, w: 0.02 + rnd() * 0.012, y: (rnd() - 0.5) * 12 });
+      rocks.push({ mesh: m, r: r, a: rnd() * Math.PI * 2, w: 0.02 + rnd() * 0.012, y: (rnd() - 0.5) * 45 });
     });
-    // Dust in the belt.
-    var dustN = 1600;
-    var dPos = new Float32Array(dustN * 3);
-    for (var d = 0; d < dustN; d++) {
-      var da = rnd() * Math.PI * 2, dr = beltInner - 1 + rnd() * (beltOuter - beltInner + 2);
-      dPos[d * 3] = Math.cos(da) * dr; dPos[d * 3 + 1] = (rnd() - 0.5) * 10; dPos[d * 3 + 2] = Math.sin(da) * dr;
-    }
-    var dustGeo = new THREE.BufferGeometry();
-    dustGeo.setAttribute("position", new THREE.Float32BufferAttribute(dPos, 3));
-    scene.add(new THREE.Points(dustGeo, new THREE.PointsMaterial({ size: 1.6, color: 0xB7C2D9, transparent: true, opacity: 0.55, depthWrite: false })));
+    // Faint belt plane (reference page).
+    var beltPlane = new THREE.Mesh(new THREE.RingGeometry(beltInner - 4, beltOuter + 4, 128),
+      new THREE.MeshBasicMaterial({ color: 0x475569, side: THREE.DoubleSide, transparent: true, opacity: 0.08 }));
+    beltPlane.rotation.x = Math.PI / 2;
+    scene.add(beltPlane);
 
-    // ---------- comet (honorary mention) ----------
-    var cometTilt = null, cometGroup = null, cometM = 0, trailPos = null, trailN = 140;
+    // ---------- comet (honorary mention): pink nucleus, halo and dust trail (reference page) ----------
+    var cometTilt = null, cometGroup = null, cometM = 0, trailPos = null, trailBase = null, trailN = 110;
     if (comet) {
       cometTilt = new THREE.Group();
       cometTilt.rotation.x = 0.24;
@@ -347,14 +311,18 @@
       cometGroup = new THREE.Group();
       cometTilt.add(cometGroup);
 
-      var nuc = new THREE.Mesh(new THREE.IcosahedronGeometry(5, 1),
-        new THREE.MeshStandardMaterial({ color: 0xC4CEDD, roughness: 0.9, flatShading: true, emissive: COMET_HEX, emissiveIntensity: 0.55 }));
-      nuc.userData.pick = { type: "comet", label: comet.name, sub: comet.role, status: "Honorary mention", active: true };
+      var nuc = new THREE.Mesh(new THREE.SphereGeometry(3.8, 24, 24),
+        new THREE.MeshStandardMaterial({ emissive: COMET_HEX, emissiveIntensity: 1.8, roughness: 0.2 }));
       cometGroup.add(nuc);
+      cometGroup.add(new THREE.Mesh(new THREE.SphereGeometry(5.2, 16, 16),
+        new THREE.MeshBasicMaterial({ color: 0xFF33AA, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending })));
+
+      // Generous invisible hit sphere so the comet is easy to click.
+      var hit = new THREE.Mesh(new THREE.SphereGeometry(12, 10, 10), new THREE.MeshBasicMaterial({ visible: false }));
+      hit.userData.pick = { type: "comet", label: comet.name, sub: comet.role, status: "Honorary mention", active: true };
+      cometGroup.add(hit);
       meshCount++;
-      pickables.push(nuc);
-      cometGroup.add(glowSprite([[0, "rgba(255,255,255,1)"], [0.3, "rgba(255,0,136,0.8)"], [1, "rgba(255,0,136,0)"]], 50, 0.95, 0xFFFFFF));
-      cometGroup.add(glowSprite([[0, "rgba(0,240,255,0.5)"], [1, "rgba(0,240,255,0)"]], 100, 0.35, 0xFFFFFF));
+      pickables.push(hit);
 
       // Drawn orbit: the ellipse with the Sun at its focus.
       var ePts = [];
@@ -366,20 +334,24 @@
         new THREE.LineBasicMaterial({ color: COMET_HEX, transparent: true, opacity: 0.35 })));
       orbitCount++;
 
-      // Dust trail: newest point first, colour fades from pink to cyan and out.
+      // Dust trail: newest point first; colour fades pink -> cyan -> out (reference formula).
       trailPos = new Float32Array(trailN * 3);
+      trailBase = new Float32Array(trailN * 3);
+      var startX = cometA * (1 - cometE);   // comet position at M = 0
+      for (var q0 = 0; q0 < trailN; q0++) trailBase[q0 * 3] = startX;
+      trailPos.set(trailBase);
       var trailCol = new Float32Array(trailN * 3);
-      var cPink = new THREE.Color(COMET_HEX), cCyan = new THREE.Color(COMET_CYAN);
       for (var t = 0; t < trailN; t++) {
-        var f = t / trailN;
-        var col = cPink.clone().lerp(cCyan, f).multiplyScalar(1 - f * 0.85);
-        trailCol[t * 3] = col.r; trailCol[t * 3 + 1] = col.g; trailCol[t * 3 + 2] = col.b;
+        var life = 1 - t / trailN;
+        trailCol[t * 3] = life > 0.35 ? life : 0.2 * life;
+        trailCol[t * 3 + 1] = life > 0.65 ? 0.25 * life : (1 - life) * 0.9 * life;
+        trailCol[t * 3 + 2] = (1 - life) * life + 0.6 * life;
       }
       var tGeo = new THREE.BufferGeometry();
       tGeo.setAttribute("position", new THREE.BufferAttribute(trailPos, 3));
       tGeo.setAttribute("color", new THREE.BufferAttribute(trailCol, 3));
       cometTilt.add(new THREE.Points(tGeo, new THREE.PointsMaterial({
-        size: 7, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+        size: 8.5, vertexColors: true, map: dustTexture(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
       })));
     }
 
@@ -388,6 +360,7 @@
       var div = document.createElement("div");
       div.className = "solar-label " + it.cls;
       div.textContent = it.text;
+      if (it.hue !== undefined) div.style.borderColor = "#" + ("000000" + it.hue.toString(16)).slice(-6);
       div.style.position = "absolute";
       div.style.left = "0"; div.style.top = "0";
       labelLayer.appendChild(div);
@@ -506,8 +479,16 @@
         var E = solveKepler(cometM);
         var x = cometA * (Math.cos(E) - cometE), z = cometB * Math.sin(E);
         cometGroup.position.set(x, 0, z);
-        trailPos.copyWithin(3, 0, (trailN - 1) * 3);
-        trailPos[0] = x; trailPos[1] = 0; trailPos[2] = z;
+        trailBase.copyWithin(3, 0, (trailN - 1) * 3);
+        trailBase[0] = x; trailBase[1] = 0; trailBase[2] = z;
+        // Dust disperses outward with age (reference page jitter).
+        var ph = cometM * 5;
+        for (var q = 0; q < trailN; q++) {
+          var disp = (q / trailN) * 5.2;
+          trailPos[q * 3] = trailBase[q * 3] + (Math.sin(q * 1.7 + ph) - 0.5) * disp;
+          trailPos[q * 3 + 1] = (Math.cos(q * 2.3 + ph) - 0.5) * disp;
+          trailPos[q * 3 + 2] = trailBase[q * 3 + 2] + (Math.sin(q * 3.1 + ph) - 0.5) * disp;
+        }
         cometTilt.children.forEach(function (c) { if (c.isPoints) c.geometry.attributes.position.needsUpdate = true; });
       }
     }
