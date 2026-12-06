@@ -424,3 +424,44 @@ button:focus-visible, .input:focus-visible, .tab:focus-visible, .node:focus-visi
 }
 .node[data-planet="jupiter"] .badge, .node[data-planet="neptune"] .badge, .node[data-planet="uranus"] .badge { transform: scale(1.2); }
 
+
+/* ==========================================================================
+   Org chart as bubbles: each person is a body of the 3D map (Sun, planets,
+   moons, asteroids). Size comes from --size, colour from --hue (set inline).
+   ========================================================================== */
+.tree .node.bubble {
+  position: relative; min-width: 0; max-width: none; background: transparent; border: 0; box-shadow: none;
+  padding: 4px 6px; gap: 12px; align-items: center; transition: transform .15s;
+}
+.tree .node.bubble:hover { transform: translateY(-1px); border: 0; }
+.tree .node.bubble[style*="--hue"] { border-left: 0; }
+.tree .node.bubble .orb {
+  width: var(--size); height: var(--size); border-radius: 50%; font-size: calc(var(--size) * .3);
+  display: grid; place-items: center; color: var(--ink, #fff); transform: none;
+  background: radial-gradient(circle at 34% 30%, rgba(255,255,255,.55) 0%, var(--hue, #5C7BA6) 42%, #03081a 100%);
+  box-shadow: 0 0 calc(var(--size) * .35) rgba(255,255,255,.12), inset -4px -6px 10px rgba(0,0,0,.35);
+  transition: transform .2s, box-shadow .2s;
+}
+.tree .node.bubble:hover .orb { transform: scale(1.12); box-shadow: 0 0 calc(var(--size) * .6) var(--hue, #00E5FF); }
+/* Sun */
+.tree .node.bubble.depth-0 .orb {
+  background: radial-gradient(circle at 40% 36%, #FFFBE0 0%, #FFD23F 38%, #FF8A00 75%, #B23A00 100%);
+  color: #3a1800; box-shadow: 0 0 40px rgba(255,190,40,.55);
+}
+/* Planet types (same as the 3D map) */
+.tree .node.bubble[data-planet="jupiter"] .orb {
+  background: repeating-linear-gradient(176deg, var(--hue) 0 9px, rgba(255,255,255,.35) 9px 12px, var(--hue) 12px 19px, rgba(0,0,0,.25) 19px 23px);
+}
+.tree .node.bubble[data-planet="neptune"] .orb, .tree .node.bubble[data-planet="uranus"] .orb { background: radial-gradient(circle at 34% 30%, rgba(255,255,255,.4), var(--hue) 45%, #02102e 100%); }
+.tree .node.bubble[data-planet="ringed"] .orb::after {
+  content: ""; position: absolute; left: -40%; right: -40%; top: 50%; height: calc(var(--size) * .16);
+  margin-top: calc(var(--size) * -.08); border: 2px solid var(--hue); border-radius: 50%; transform: rotate(-16deg); pointer-events: none;
+}
+.tree .node.bubble[data-planet] .orb { position: relative; }
+/* Moons and asteroids: small, label only on hover */
+.tree .node.bubble.depth-2 .orb { box-shadow: 0 0 10px rgba(255,255,255,.18); }
+.tree .node.bubble.depth-3 .orb, .tree .node.bubble.depth-4 .orb { box-shadow: none; opacity: .9; }
+.tree .node.bubble.depth-3 .node-body, .tree .node.bubble.depth-4 .node-body { display: none; }
+.tree .node.bubble.depth-3:hover .node-body, .tree .node.bubble.depth-4:hover .node-body { display: grid; position: absolute; left: calc(var(--size) + 18px); top: 50%; transform: translateY(-50%); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; box-shadow: 0 8px 20px -10px rgba(3,17,75,.4); z-index: 5; white-space: nowrap; }
+/* Vacant seats: a dim ghost body */
+.tree .node.bubble.vacant .orb { background: transparent; border: 2px dashed #8DA2C0; box-shadow: none; }

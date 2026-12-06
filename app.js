@@ -254,17 +254,31 @@
     return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "#04101f" : "#FFFFFF";
   }
 
+  // Bubble size per body, following the 3D map: Sun > planets (by type) > moons > asteroids.
+  var PLANET_BUBBLE = { jupiter: 60, neptune: 52, uranus: 52, ringed: 46, rock: 40 };
+  function bubbleSize(depth, planetKind) {
+    if (depth === 0) return 68;
+    if (depth === 1) return PLANET_BUBBLE[planetKind] || 40;
+    if (depth === 2) return 28;
+    if (depth === 3) return 18;
+    return 12;
+  }
+
   function nodeHTML(n, hue, planetKind) {
     var person = n.person;
     var who = person
       ? '<button class="node-person">' + esc(person.name) + '</button>' +
         '<span class="pill ' + (person.active ? "ok" : "off") + '">' + esc(person.status) + '</span>'
       : '<span class="node-vacant">Unassigned</span>';
-    var style = hue === null || hue === undefined ? "" :
-      ' style="--hue:' + hueCss(hue) + ';--ink:' + inkFor(hue) + '"';
-    var planetAttr = planetKind ? ' data-planet="' + planetKind + '"' : '';
-    return '<div class="node tone-' + esc(n.tone) + (person ? "" : " vacant") + '" data-node="' + n.id + '"' + style + planetAttr + '>' +
-      '<span class="badge">' + esc(n.code || initials(n.title)) + '</span>' +
+    var size = bubbleSize(n.depth, planetKind);
+    var style = ' style="--size:' + size + 'px' +
+      (hue === null || hue === undefined ? "" : ';--hue:' + hueCss(hue) + ';--ink:' + inkFor(hue)) + '"';
+    var planetAttr = planetKind && n.depth === 1 ? ' data-planet="' + planetKind + '"' : '';
+    var tip = (person ? person.name : "Unassigned") + " · " + n.title;
+    var depthCls = " depth-" + Math.min(n.depth, 4);
+    return '<div class="node bubble tone-' + esc(n.tone) + depthCls + (person ? "" : " vacant") + '" data-node="' + n.id + '"' + style + planetAttr +
+      ' title="' + esc(tip) + '">' +
+      '<span class="badge orb">' + (n.depth <= 1 ? esc(n.code || initials(n.title)) : "") + '</span>' +
       '<div class="node-body"><div class="node-title">' + esc(n.title) + '</div>' +
       '<div class="node-who">' + who + '</div></div>' +
       (n.childIds.length ? '<button class="toggle" data-toggle="' + n.id + '" aria-label="Expand or collapse">' +
