@@ -572,7 +572,7 @@
     };
   }
 
-  var api = { createSolar: createSolar, TONE_COLOR: TONE_COLOR, sizeOf: sizeOf };
+  var api = { createSolar: createSolar, TONE_COLOR: TONE_COLOR, sizeOf: sizeOf, PLANET_HUES: PLANET_HUES };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.Solar = api;
 })(typeof window !== "undefined" ? window : globalThis);

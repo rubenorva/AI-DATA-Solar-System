@@ -411,3 +411,7 @@ button:focus-visible, .input:focus-visible, .tab:focus-visible, .node:focus-visi
 
 /* Drawer quote for the honorary comet */
 .comet-quote { margin: 14px 0; padding: 4px 0 4px 14px; border-left: 3px solid #FF0088; font-style: italic; color: var(--text2); }
+
+/* Org chart: branch colour from the 3D map (set inline as --hue / --ink) */
+.node[style*="--hue"] { border-left: 4px solid var(--hue); }
+.node[style*="--hue"] .badge { background: var(--hue); color: var(--ink); }

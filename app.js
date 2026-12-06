@@ -244,13 +244,25 @@
   }
 
   // ---------- org chart ----------
-  function nodeHTML(n) {
+  // Branch colours match the 3D map: the Sun is gold, each MOL/enabler has its planet colour,
+  // and everyone under a leader inherits that leader's colour.
+  var TREE_ROOT_HUE = 0xFFB800;
+  var PLANET_HUES = (window.Solar && window.Solar.PLANET_HUES) || [0x00F0FF, 0x86BC25, 0x0066FF, 0xF59E0B, 0x10B981, 0xEC4899, 0x8B5CF6, 0xF97316];
+  function hueCss(h) { return "#" + ("000000" + h.toString(16)).slice(-6); }
+  function inkFor(h) {
+    var r = (h >> 16) & 255, g = (h >> 8) & 255, b = h & 255;
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "#04101f" : "#FFFFFF";
+  }
+
+  function nodeHTML(n, hue) {
     var person = n.person;
     var who = person
       ? '<button class="node-person">' + esc(person.name) + '</button>' +
         '<span class="pill ' + (person.active ? "ok" : "off") + '">' + esc(person.status) + '</span>'
       : '<span class="node-vacant">Unassigned</span>';
-    return '<div class="node tone-' + esc(n.tone) + (person ? "" : " vacant") + '" data-node="' + n.id + '">' +
+    var style = hue === null || hue === undefined ? "" :
+      ' style="--hue:' + hueCss(hue) + ';--ink:' + inkFor(hue) + '"';
+    return '<div class="node tone-' + esc(n.tone) + (person ? "" : " vacant") + '" data-node="' + n.id + '"' + style + '>' +
       '<span class="badge">' + esc(n.code || initials(n.title)) + '</span>' +
       '<div class="node-body"><div class="node-title">' + esc(n.title) + '</div>' +
       '<div class="node-who">' + who + '</div></div>' +
@@ -259,11 +271,15 @@
       '</div>';
   }
 
-  function treeHTML(id) {
+  function treeHTML(id, hue) {
     var n = STATE.model.nodes[id];
-    var html = '<li>' + nodeHTML(n);
+    var html = '<li>' + nodeHTML(n, hue);
     if (n.childIds.length && !STATE.collapsed[id]) {
-      html += '<ul>' + n.childIds.map(treeHTML).join("") + '</ul>';
+      html += '<ul>' + n.childIds.map(function (cid, i) {
+        // Under the Sun each child takes its own planet colour; deeper levels inherit it.
+        var childHue = id === 0 ? PLANET_HUES[i % PLANET_HUES.length] : hue;
+        return treeHTML(cid, childHue);
+      }).join("") + '</ul>';
     }
     return html + '</li>';
   }
@@ -277,9 +293,9 @@
         '<button class="btn ghost" data-tree="expand">Expand all</button>' +
         '<button class="btn ghost" data-tree="collapse">Collapse all</button>' +
         '<span class="spacer"></span>' +
-        '<span class="muted small">Positions from the PDF · names from the Excel</span>' +
+        '<span class="muted small">Positions from the PDF · names from the Excel · colours match the 3D map</span>' +
       '</div>' +
-      '<div class="tree-scroll"><ul class="tree root">' + treeHTML(0) + '</ul></div>';
+      '<div class="tree-scroll"><ul class="tree root">' + treeHTML(0, TREE_ROOT_HUE) + '</ul></div>';
   }
 
   function setAllCollapsed(value) {
