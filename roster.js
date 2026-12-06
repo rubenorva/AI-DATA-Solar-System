@@ -183,6 +183,13 @@
     var openRoles = opts.openRoles || [];
     roster.people.forEach(function (p) { p.sap = sapLabel(p.sap); });
 
+    // Manual overrides, used when the Excel is not updated yet. Keys are normName() of the Excel name.
+    // Each listed person is treated as inactive everywhere (no seat, no pool, no belt).
+    var FORCE_INACTIVE = { "GONZALEZ RAMIREZ CRISTIAN": true };
+    roster.people.forEach(function (p) {
+      if (FORCE_INACTIVE[p.key]) { p.active = false; p.status = "Inactive"; }
+    });
+
     var byKey = {};
     roster.people.forEach(function (p) { byKey[p.key] = p; });
 
