@@ -371,7 +371,7 @@ button:focus-visible, .input:focus-visible, .tab:focus-visible, .node:focus-visi
 .dot.ghost { background: transparent; border: 1px dashed var(--slate); box-shadow: none; }
 .solar-stage {
   position: relative;
-  height: min(72vh, 680px);
+  height: min(88vh, 980px);
   border-radius: var(--radius-sm);
   overflow: hidden;
   background: #020617;

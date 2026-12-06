@@ -18,6 +18,20 @@
       .toUpperCase().replace(/[^A-Z ]/g, " ").replace(/\s+/g, " ").trim();
   }
 
+  // SAP categories in the Excel are in Spanish. Show them as English level names (L10 to L50).
+  // Edit this table if your level mapping differs; unknown values are shown as they are.
+  var SAP_LEVELS = {
+    "TRAINEE": "L10 · Trainee",
+    "ANALISTA": "L20 · Analyst",
+    "CONSULTOR": "L30 · Consultant",
+    "CONSULTOR SNR": "L40 · Senior Consultant",
+    "GERENTE": "L50 · Manager"
+  };
+  function sapLabel(s) {
+    var k = clean(s).toUpperCase();
+    return SAP_LEVELS[k] || clean(s);
+  }
+
   function titleCase(s) {
     return clean(s).toLowerCase().split(" ").map(function (w) {
       return w.charAt(0).toUpperCase() + w.slice(1);
@@ -166,6 +180,7 @@
     var alias = opts.alias || {};
     var roster = opts.roster;
     var openRoles = opts.openRoles || [];
+    roster.people.forEach(function (p) { p.sap = sapLabel(p.sap); });
 
     var byKey = {};
     roster.people.forEach(function (p) { byKey[p.key] = p; });
@@ -255,6 +270,7 @@
 
   var api = {
     clean: clean,
+    sapLabel: sapLabel,
     normName: normName,
     titleCase: titleCase,
     parseMainDb: parseMainDb,

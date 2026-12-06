@@ -164,6 +164,7 @@
       type: "node", id: 0,
       label: sunNode.person ? sunNode.person.name : "Unassigned",
       sub: sunNode.title,
+      sap: sunNode.person ? sunNode.person.sap : "",
       status: sunNode.person ? sunNode.person.status : "No person in the Excel",
       active: !!(sunNode.person && sunNode.person.active)
     };
@@ -179,7 +180,7 @@
       new THREE.MeshBasicMaterial({ color: 0xFFD700, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending })));
     scene.add(new THREE.AmbientLight(0xffffff, 0.45));
     scene.add(new THREE.PointLight(0xFFFAE0, 2.8, 3000, 0.85));
-    labelItems.push({ obj: sun, text: "AI&DATA Offering Lead", cls: "sun" });
+    labelItems.push({ obj: sun, text: sunNode.person ? sunNode.person.name : "AI&DATA Offering Lead", cls: "sun" });
 
     // ---------- starfield: 3800 sparkling points in white and brand tints (reference page) ----------
     var starCount = 3800;
@@ -230,6 +231,7 @@
         type: "node", id: n.id,
         label: person ? person.name : "Unassigned",
         sub: n.title,
+        sap: person ? person.sap : "",
         status: person ? person.status : "No person in the Excel",
         active: !!(person && person.active)
       };
@@ -321,7 +323,7 @@
       var m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
         map: rockTexture, color: 0x94a3b8, roughness: 0.9, metalness: 0.1
       }));
-      m.userData.pick = { type: "person", key: p.key, label: p.name, sub: "No contribution role", status: p.status, active: true };
+      m.userData.pick = { type: "person", key: p.key, label: p.name, sub: "No contribution role", sap: p.sap, status: p.status, active: true };
       beltGroup.add(m);
       meshCount++;
       pickables.push(m);
@@ -399,8 +401,14 @@
       it.el = div;
     });
 
+    // Auto-fit: the whole system (out to the belt) fills the stage, at the reference viewing angle.
+    var FIT_RADIUS = beltOuter + 40;
     function frameCamera() {
-      camera.position.set(0, 520, 920);   // the reference page's default view
+      var tanHalf = Math.tan(camera.fov * Math.PI / 360);
+      var dist = Math.max(FIT_RADIUS / tanHalf, FIT_RADIUS / (tanHalf * (camera.aspect || 1))) * 1.05;
+      var dir = new THREE.Vector3(0, 520, 920).normalize();
+      if (controls) controls.maxDistance = Math.max(2400, dist * 1.6);
+      camera.position.copy(dir.multiplyScalar(dist));
       camera.lookAt(0, 0, 0);
       if (controls) { controls.target.set(0, 0, 0); controls.update(); }
     }
@@ -569,6 +577,7 @@
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      if (!follow) frameCamera();   // keep the whole system in view as the stage changes size
     }
     resize();
 

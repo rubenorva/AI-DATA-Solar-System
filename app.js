@@ -581,6 +581,7 @@
     if (!p) { tip.hidden = true; return; }
     tip.innerHTML = '<b>' + esc(p.label) + '</b>' +
       '<span>' + esc(p.sub) + '</span>' +
+      (p.sap ? '<span>' + esc(p.sap) + '</span>' : '') +
       '<em class="' + (p.active ? "ok" : "off") + '">' + esc(p.status) + '</em>';
     tip.hidden = false;
     var host = $("#solarStage").getBoundingClientRect();
