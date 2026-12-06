@@ -417,8 +417,8 @@ button:focus-visible, .input:focus-visible, .tab:focus-visible, .node:focus-visi
 .node[style*="--hue"] .badge { background: var(--hue); color: var(--ink); }
 
 /* Org chart: planet body type for the MOL/enabler nodes (same types as the 3D map) */
-.node[data-planet="ringed"] .badge { position: relative; }
-.node[data-planet="ringed"] .badge::after {
+.node[data-planet="ringed"] .badge, .node[data-planet="ringed2"] .badge { position: relative; }
+.node[data-planet="ringed"] .badge::after, .node[data-planet="ringed2"] .badge::after {
   content: ""; position: absolute; left: -7px; right: -7px; top: 50%; height: 9px; margin-top: -4.5px;
   border: 2px solid var(--hue); border-radius: 50%; transform: rotate(-16deg); pointer-events: none;
 }
@@ -453,7 +453,7 @@ button:focus-visible, .input:focus-visible, .tab:focus-visible, .node:focus-visi
   background: repeating-linear-gradient(176deg, var(--hue) 0 9px, rgba(255,255,255,.35) 9px 12px, var(--hue) 12px 19px, rgba(0,0,0,.25) 19px 23px);
 }
 .tree .node.bubble[data-planet="neptune"] .orb, .tree .node.bubble[data-planet="uranus"] .orb { background: radial-gradient(circle at 34% 30%, rgba(255,255,255,.4), var(--hue) 45%, #02102e 100%); }
-.tree .node.bubble[data-planet="ringed"] .orb::after {
+.tree .node.bubble[data-planet="ringed"] .orb::after, .tree .node.bubble[data-planet="ringed2"] .orb::after {
   content: ""; position: absolute; left: -40%; right: -40%; top: 50%; height: calc(var(--size) * .16);
   margin-top: calc(var(--size) * -.08); border: 2px solid var(--hue); border-radius: 50%; transform: rotate(-16deg); pointer-events: none;
 }

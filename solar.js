@@ -20,14 +20,15 @@
   var PLANET_W = [0.009, 0.0075, 0.006, 0.0048, 0.0042, 0.0036, 0.0031, 0.0026];
   var CHILD_W = [0, 0, 0.02, 0.032, 0.045, 0.05];
   // Eight well-separated colours (no gold, which belongs to the Sun) and a body type for each.
-  // jupiter: big banded gas giant; neptune / uranus: big smooth giants; ringed: rings; rock: plain.
+  // jupiter: big banded gas giant; neptune / uranus: big smooth giants; ringed: one tilted ring;
+  // ringed2: two rings, a fine outer one too; rock: plain.
   var PLANET_STYLES = [
     { hue: 0xFF8C42, kind: "jupiter" }, { hue: 0xFF3B30, kind: "ringed" },
     { hue: 0x2F6BFF, kind: "neptune" }, { hue: 0x00E5FF, kind: "uranus" },
-    { hue: 0x7CFC00, kind: "rock" },    { hue: 0xB388FF, kind: "rock" },
-    { hue: 0xFF4FB8, kind: "rock" },    { hue: 0xD0D7E2, kind: "rock" }
+    { hue: 0x7CFC00, kind: "rock" },    { hue: 0xB388FF, kind: "ringed2" },
+    { hue: 0xFF4FB8, kind: "ringed" },  { hue: 0xD0D7E2, kind: "rock" }
   ];
-  var PLANET_SIZE_BY_KIND = { jupiter: 14, neptune: 14, uranus: 14, ringed: 14, rock: 14 };   // equal size; type changes only the look
+  var PLANET_SIZE_BY_KIND = { jupiter: 14, neptune: 14, uranus: 14, ringed: 14, ringed2: 14, rock: 14 };   // equal size; type changes only the look
   var COMET_HEX = 0xFF0088;
   var TONE_COLOR = {
     offering: 0xFFD166, mol: 0x7FD3FF, tgl: 0xB38CFF, kl: 0x6FE3A6, coord: 0xFFA94D,
@@ -241,12 +242,19 @@
         // Additive atmosphere halo (reference page).
         mesh.add(new THREE.Mesh(new THREE.SphereGeometry(size * 1.15, 32, 32),
           new THREE.MeshBasicMaterial({ color: hue, transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending })));
-        if (kind === "ringed") {
-          // Saturn-style ring, tilted (planet type "ringed").
+        if (kind === "ringed" || kind === "ringed2") {
+          // Saturn-style ring, tilted (planet types "ringed" and "ringed2").
           var ring = new THREE.Mesh(new THREE.RingGeometry(size * 1.5, size * 2.3, 96),
             new THREE.MeshBasicMaterial({ color: hue, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }));
           ring.rotation.x = Math.PI / 2 - 0.35;
           mesh.add(ring);
+        }
+        if (kind === "ringed2") {
+          // A second, finer ring further out, tilted the other way.
+          var ring2 = new THREE.Mesh(new THREE.RingGeometry(size * 2.5, size * 2.6, 96),
+            new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthWrite: false }));
+          ring2.rotation.x = Math.PI / 2 + 0.25;
+          mesh.add(ring2);
         }
       } else if (n.depth === 2 && person) {
         // Team-lead glow (reference page).
