@@ -466,28 +466,51 @@ button:focus-visible, .input:focus-visible, .tab:focus-visible, .node:focus-visi
 /* Vacant seats: a dim ghost body */
 .tree .node.bubble.vacant .orb { background: transparent; border: 2px dashed #8DA2C0; box-shadow: none; }
 
-/* Orbit view: focused person in the centre, direct reports on a ring around them */
-.orbit-scroll { overflow: auto; }
+
+/* Orbit view: a dark starfield stage; the focused person pulses; bodies are moved by script (no CSS transitions) */
+.orbit-view {
+  position: relative; height: max(560px, calc(100vh - 190px)); overflow: hidden; border-radius: 16px;
+  background: radial-gradient(ellipse at center, #0E2352 0%, #04163A 55%, #020A24 100%);
+  border: 1px solid var(--line);
+}
+.orbit-view::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .8;
+  background-image:
+    radial-gradient(1px 1px at 12% 22%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 47% 13%, #cfe3ff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 36%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 81%, #cfe3ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 27% 74%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 58%, #cfe3ff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 35% 45%, #fff 50%, transparent 51%);
+  background-size: 260px 260px;
+}
+.orbit-stage { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-origin: 0 0; }
+.orbit-view .orbit-item { transition: none !important; will-change: transform, opacity; cursor: pointer; }
+.orbit-view .orbit-item .orb { transition: transform .2s, box-shadow .2s; }
+.orbit-view .orbit-item:hover .orb { transform: scale(1.12); }
+.orbit-view .orbit-item.focused .orb { animation: orbit-pulse 2.4s ease-in-out infinite; }
+@keyframes orbit-pulse {
+  0%, 100% { box-shadow: 0 0 18px rgba(0, 229, 255, .35); }
+  50% { box-shadow: 0 0 42px rgba(0, 229, 255, .85); }
+}
+.orbit-view .orbit-label { color: #E6EEFF; background: transparent; box-shadow: none; }
+.orbit-view .orbit-label .muted { color: #8DA2C0; }
+.orbit-view .orbit-item.depth-3 .orbit-label, .orbit-view .orbit-item.depth-4 .orbit-label { display: none; }
+.orbit-view .orbit-item.depth-3:hover .orbit-label, .orbit-view .orbit-item.depth-4:hover .orbit-label {
+  display: block; background: #0B1B3F; border: 1px solid #1F3A6B; border-radius: 10px; padding: 4px 8px; z-index: 5;
+}
+.orbit-view .orbit-count { background: #00E5FF; color: #03112B; }
+.orbit-view .orbit-ring { border: 1px dashed rgba(141, 162, 192, .35); border-radius: 50%; pointer-events: none; }
 .orbit-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 4px 2px 12px; }
 .orbit-now { font-size: .9rem; color: var(--muted); }
 .orbit-now b { color: var(--fg); }
-.orbit-wrap { position: relative; margin: 0 auto; }
-.orbit-ring { position: absolute; border: 1px dashed var(--line); border-radius: 50%; pointer-events: none; }
-.orbit-item { cursor: pointer; }
-.orbit-item.depth-3, .orbit-item.depth-4 { cursor: pointer; }
-.orbit-center { cursor: default; }
 .orbit-label {
   position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%);
-  white-space: nowrap; font-size: .75rem; font-weight: 600; text-align: center; color: var(--fg);
-  pointer-events: none; line-height: 1.25;
+  white-space: nowrap; font-size: .75rem; font-weight: 600; text-align: center; pointer-events: none; line-height: 1.25;
 }
 .orbit-label .muted { font-weight: 400; font-size: .7rem; }
-.orbit-label-center { top: calc(100% + 10px); }
-.orbit-item.depth-3 .orbit-label, .orbit-item.depth-4 .orbit-label { display: none; }
-.orbit-item.depth-3:hover .orbit-label, .orbit-item.depth-4:hover .orbit-label {
-  display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 4px 8px; z-index: 5;
-}
 .orbit-count {
   position: absolute; right: -6px; top: -6px; min-width: 22px; height: 22px; border-radius: 11px; padding: 0 6px;
-  background: var(--navy); color: #fff; font-size: .7rem; font-weight: 700; display: grid; place-items: center;
+  font-size: .7rem; font-weight: 700; display: grid; place-items: center;
 }

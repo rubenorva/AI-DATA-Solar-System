@@ -312,58 +312,196 @@
     return { hue: st.hue, kind: st.kind };
   }
 
-  // Orbit view: the focused person sits in the centre, their direct reports orbit around them.
-  function renderOrbit() {
+  // ---------- orbit view: an expanding constellation around the focused person ----------
+  // Opened branches stay where they are. Each person's reports orbit around them and sway gently.
+  // Everything (growth, sway, camera, zoom) is driven by one requestAnimationFrame loop.
+  var ORB = null;              // state for the loaded model; rebuilt when the model changes
+  var ORB_GROW_TAU = 0.22;     // seconds: how fast new bodies grow out of their parent
+  var ORB_SWAY = 0.35;         // radians: how far a ring sways around its base angle
+
+  function orbitState() {
     var m = STATE.model;
-    var fid = STATE.orbitFocus || 0;
-    if (!m.nodes[fid]) fid = 0;
-    var f = m.nodes[fid], fs = styleOf(fid);
-    var cS = bubbleSize(f.depth, fs.kind);
-    var kids = f.childIds.map(function (id) {
-      var n = m.nodes[id], st = styleOf(id), size = bubbleSize(n.depth, st.kind);
-      return { id: id, n: n, st: st, size: size };
-    });
+    if (!ORB || ORB.model !== m) {
+      ORB = { model: m, expanded: {}, focus: 0, ring: {}, dir: {}, spin: {}, grow: { 0: 1 },
+        items: {}, rings: {}, cam: { x: 0, y: 0 }, zoom: 1, raf: 0, last: 0, t: 0 };
+      ORB.expanded[0] = true;
+      orbitRing(0);
+    }
+    return ORB;
+  }
+
+  // Lay out the rings of direct reports around node id. The root uses a full circle;
+  // other people face outward, away from their own parent, so the chart keeps growing outward.
+  function orbitRing(id) {
+    if (ORB.ring[id] !== undefined) return;
+    var m = STATE.model, kids = m.nodes[id].childIds, cnt = kids.length;
+    if (!cnt) return;
     var maxS = 0;
-    kids.forEach(function (k) { if (k.size > maxS) maxS = k.size; });
-    var count = kids.length;
-    var R = count ? Math.max(140, Math.ceil(count * (maxS + 34) / (2 * Math.PI))) : 0;
-    var half = Math.max(R + maxS / 2, cS / 2) + 130;
-    var W = Math.round(2 * half), cx = W / 2, cy = W / 2;
+    kids.forEach(function (c) { var s = bubbleSize(m.nodes[c].depth, styleOf(c).kind); if (s > maxS) maxS = s; });
+    ORB.ring[id] = Math.max(130, Math.ceil(cnt * (maxS + 36) / (2 * Math.PI)));
+    var start = -Math.PI / 2, span = 2 * Math.PI;
+    if (id !== 0) {
+      var pp = orbitPos(m.nodes[id].parent), me = orbitPos(id);
+      start = Math.atan2(pp.y - me.y, pp.x - me.x) + 0.6;
+      span = 2 * Math.PI - 1.2;
+    }
+    ORB.spin[id] = { w: 0.16 + Math.random() * 0.12, ph: Math.random() * Math.PI * 2 };
+    kids.forEach(function (c, i) { ORB.dir[c] = start + span * (i + 0.5) / cnt; });
+  }
 
-    var html = '';
-    if (count) html += '<div class="orbit-ring" style="left:' + (cx - R) + 'px;top:' + (cy - R) + 'px;width:' + (2 * R) + 'px;height:' + (2 * R) + 'px"></div>';
+  // Current world position of a body: its parent's position plus its own orbit offset.
+  function orbitPos(id) {
+    if (id === 0) return { x: 0, y: 0 };
+    var p = STATE.model.nodes[id].parent, pp = orbitPos(p);
+    var R = ORB.ring[p] || 0, g = ORB.grow[id] || 0, sp = ORB.spin[p] || { w: 0, ph: 0 };
+    var a = (ORB.dir[id] || 0) + ORB_SWAY * Math.sin(ORB.t * sp.w + sp.ph);
+    return { x: pp.x + R * g * Math.cos(a), y: pp.y + R * g * Math.sin(a) };
+  }
 
-    html += '<div class="orbit-center node bubble depth-' + Math.min(f.depth, 4) + ' tone-' + esc(f.tone) + '"' +
-      (fs.kind ? ' data-planet="' + fs.kind + '"' : '') +
-      ' style="position:absolute;left:' + (cx - cS / 2) + 'px;top:' + (cy - cS / 2) + 'px;--size:' + cS + 'px;--hue:' + hueCss(fs.hue) + ';--ink:' + inkFor(fs.hue) + '"' +
-      ' data-orbit-open="' + fid + '">' +
-      '<span class="badge orb">' + esc(f.code || initials(f.title)) + '</span>' +
-      '<span class="orbit-label orbit-label-center">' + esc(f.person ? f.person.name : "Unassigned") + '<br><span class="muted">' + esc(f.title) + '</span></span>' +
-      '</div>';
+  // A body is shown when its parent is open and that parent is shown too.
+  function orbitVisible(id, memo) {
+    if (id === 0) return true;
+    if (memo[id] !== undefined) return memo[id];
+    var p = STATE.model.nodes[id].parent;
+    return (memo[id] = !!(ORB.expanded[p] && orbitVisible(p, memo)));
+  }
 
-    kids.forEach(function (k, i) {
-      var a = -Math.PI / 2 + 2 * Math.PI * i / count;
-      var x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
-      var hasKids = k.n.childIds.length > 0;
-      var attr = hasKids ? ' data-orbit="' + k.id + '"' : ' data-orbit-open="' + k.id + '"';
-      var label = (k.n.person ? k.n.person.name : "Unassigned");
-      html += '<div class="node bubble orbit-item depth-' + Math.min(k.n.depth, 4) + ' tone-' + esc(k.n.tone) +
-        (k.n.person ? "" : " vacant") + '"' + attr +
-        (k.st.kind && k.n.depth === 1 ? ' data-planet="' + k.st.kind + '"' : '') +
-        ' title="' + esc(label + " · " + k.n.title) + '"' +
-        ' style="position:absolute;left:' + (x - k.size / 2) + 'px;top:' + (y - k.size / 2) + 'px;--size:' + k.size + 'px;--hue:' + hueCss(k.st.hue) + ';--ink:' + inkFor(k.st.hue) + ';width:' + k.size + 'px;height:' + k.size + 'px">' +
-        '<span class="badge orb">' + (k.n.depth <= 1 ? esc(k.n.code || initials(k.n.title)) : "") + '</span>' +
-        '<span class="orbit-label">' + esc(label) + '<br><span class="muted">' + esc(k.n.title) + '</span></span>' +
-        (hasKids ? '<span class="orbit-count">+' + k.n.childIds.length + '</span>' : '') +
-        '</div>';
-    });
+  function orbitExpand(id) {
+    if (!STATE.model.nodes[id].childIds.length || ORB.expanded[id]) return;
+    ORB.expanded[id] = true;
+    orbitRing(id);
+  }
 
+  function orbitBarHTML() {
+    var m = STATE.model, f = m.nodes[ORB.focus];
     var back = f.parent !== null && f.parent !== undefined
-      ? '<button class="btn ghost" data-orbit="' + f.parent + '">← Back to ' + esc(m.nodes[f.parent].title) + '</button>' : '';
-    return '<div class="orbit-bar">' + back +
+      ? '<button class="btn ghost" data-orbit-id="' + f.parent + '">← Back to ' + esc(m.nodes[f.parent].title) + '</button>' : '';
+    return back +
       '<span class="orbit-now"><b>' + esc(f.person ? f.person.name : "Unassigned") + '</b> · ' + esc(f.title) + '</span>' +
-      '<button class="btn ghost" data-orbit-open="' + fid + '">Open profile</button></div>' +
-      '<div class="orbit-wrap tree" style="width:' + W + 'px;height:' + W + 'px">' + html + '</div>';
+      '<span class="spacer"></span>' +
+      '<button class="btn ghost" data-orbit-open="' + ORB.focus + '">Open profile</button>' +
+      '<button class="btn ghost" data-orbit-reset="1">Reset</button>';
+  }
+
+  function orbitRefreshBar() {
+    var bar = $("#orbitBar");
+    if (bar) bar.innerHTML = orbitBarHTML();
+  }
+
+  // Click: a person who is not in the centre moves to the centre and opens their reports.
+  // A click on the person already in the centre opens their profile.
+  function orbitClick(id) {
+    var o = orbitState();
+    if (id === o.focus) { openNode(id); return; }
+    o.focus = id;
+    orbitExpand(id);
+    orbitRefreshBar();
+  }
+
+  function orbitReset() {
+    var o = orbitState();
+    o.expanded = { 0: true };
+    o.ring = {}; o.dir = {}; o.spin = {};
+    o.focus = 0;
+    orbitRing(0);
+    orbitRefreshBar();
+  }
+
+  function orbitMakeItem(id) {
+    var o = ORB, m = STATE.model, n = m.nodes[id], st = styleOf(id), s = bubbleSize(n.depth, st.kind);
+    var el = document.createElement("div");
+    el.className = "node bubble orbit-item depth-" + Math.min(n.depth, 4) + " tone-" + n.tone + (n.person ? "" : " vacant");
+    el.setAttribute("data-orbit-id", id);
+    el.setAttribute("title", (n.person ? n.person.name : "Unassigned") + " · " + n.title);
+    if (st.kind && n.depth === 1) el.setAttribute("data-planet", st.kind);
+    el.style.position = "absolute";
+    el.style.left = "0px"; el.style.top = "0px";
+    el.style.width = s + "px"; el.style.height = s + "px";
+    el.style.setProperty("--size", s + "px");
+    el.style.setProperty("--hue", hueCss(st.hue));
+    el.style.setProperty("--ink", inkFor(st.hue));
+    el.innerHTML = '<span class="badge orb">' + (n.depth <= 1 ? esc(n.code || initials(n.title)) : "") + '</span>' +
+      '<span class="orbit-label">' + esc(n.person ? n.person.name : "Unassigned") + '<br><span class="muted">' + esc(n.title) + '</span></span>' +
+      (n.childIds.length ? '<span class="orbit-count">+' + n.childIds.length + '</span>' : '');
+    o.items[id] = el;
+    $("#orbitStage").appendChild(el);
+    return el;
+  }
+
+  function orbitMakeRing(id) {
+    var el = document.createElement("div");
+    el.className = "orbit-ring";
+    el.style.position = "absolute";
+    el.style.left = "0px"; el.style.top = "0px";
+    $("#orbitStage").insertBefore(el, $("#orbitStage").firstChild);
+    ORB.rings[id] = el;
+    return el;
+  }
+
+  function orbitFrame(now) {
+    var o = ORB;
+    if (!o) return;
+    var stage = $("#orbitStage"), view = $("#orbitView");
+    if (!stage || !stage.isConnected) { o.raf = 0; return; }
+    o.raf = requestAnimationFrame(orbitFrame);
+    if (!view || view.offsetParent === null) { o.last = 0; return; }   // hidden tab: keep the loop, skip work
+
+    var dt = o.last ? Math.min(0.05, (now - o.last) / 1000) : 0;
+    o.last = now; o.t += dt;
+    var m = STATE.model, memo = {}, k;
+
+    // Growth: visible bodies grow to full size; hidden ones shrink back into their parent and are removed.
+    for (var id = 0; id < m.nodes.length; id++) {
+      var vis = orbitVisible(id, memo);
+      var target = vis ? 1 : 0, g = o.grow[id] || 0;
+      if (g !== target) {
+        g += (target - g) * (1 - Math.exp(-dt / ORB_GROW_TAU));
+        if (Math.abs(target - g) < 0.002) g = target;
+        o.grow[id] = g;
+      }
+      if (!vis && g === 0) {
+        if (o.items[id]) { o.items[id].remove(); delete o.items[id]; }
+      }
+    }
+    // Rings: one per open person, centred on them.
+    Object.keys(o.rings).forEach(function (rid) {
+      if (!o.expanded[rid] || !orbitVisible(Number(rid), memo)) { o.rings[rid].remove(); delete o.rings[rid]; }
+    });
+    Object.keys(o.expanded).forEach(function (eid) {
+      if (!o.expanded[eid] || !o.ring[eid]) return;
+      if (!o.rings[eid]) orbitMakeRing(eid);
+      var c = orbitPos(Number(eid)), R = o.ring[eid], el = o.rings[eid];
+      el.style.width = (2 * R) + "px"; el.style.height = (2 * R) + "px";
+      el.style.transform = "translate(" + (c.x - R) + "px," + (c.y - R) + "px)";
+      el.style.opacity = String(o.grow[eid] || 0);
+    });
+    // Bodies: position and grow each visible or shrinking one.
+    for (var bid = 0; bid < m.nodes.length; bid++) {
+      var gg = o.grow[bid] || 0;
+      if (gg <= 0) continue;
+      var el2 = o.items[bid] || orbitMakeItem(bid);
+      var s = bubbleSize(m.nodes[bid].depth, styleOf(bid).kind);
+      var p = orbitPos(bid);
+      el2.style.transform = "translate(" + (p.x - s / 2) + "px," + (p.y - s / 2) + "px) scale(" + gg + ")";
+      el2.style.opacity = String(Math.min(1, gg * 1.4));
+      el2.classList.toggle("focused", bid === o.focus);
+    }
+
+    // Camera: glide towards the focused person, and zoom out as their branch grows.
+    var fp = orbitPos(o.focus);
+    k = 1 - Math.exp(-dt * 4);
+    o.cam.x += (fp.x - o.cam.x) * k;
+    o.cam.y += (fp.y - o.cam.y) * k;
+    var extent = (o.expanded[o.focus] && o.ring[o.focus] ? o.ring[o.focus] : 0) + 200;
+    var minDim = Math.min(view.clientWidth, view.clientHeight) || 560;
+    var zt = Math.max(0.5, Math.min(1, minDim / (2 * extent)));
+    o.zoom += (zt - o.zoom) * k;
+    stage.style.transform = "scale(" + o.zoom.toFixed(4) + ") translate(" + (-o.cam.x).toFixed(2) + "px," + (-o.cam.y).toFixed(2) + "px)";
+  }
+
+  function orbitStart() {
+    var o = orbitState();
+    if (!o.raf) { o.last = 0; o.raf = requestAnimationFrame(orbitFrame); }
   }
 
   function renderTree() {
@@ -371,6 +509,10 @@
     var m = STATE.model;
     if (!m) { el.innerHTML = emptyState("Load the Excel file to see the org chart."); return; }
     var orbit = !!STATE.orbitMode;
+    if (orbit) {
+      var o = orbitState();
+      o.items = {}; o.rings = {};   // the shell below is new: bodies are recreated by the loop
+    }
     el.innerHTML =
       '<div class="toolbar">' +
         (orbit ? '' :
@@ -381,8 +523,10 @@
         '<span class="muted small">Positions from the PDF · names from the Excel · colours match the 3D map</span>' +
       '</div>' +
       (orbit
-        ? '<div class="tree-scroll orbit-scroll">' + renderOrbit() + '</div>'
+        ? '<div class="orbit-bar" id="orbitBar">' + orbitBarHTML() + '</div>' +
+          '<div class="orbit-view tree" id="orbitView"><div class="orbit-stage" id="orbitStage"></div></div>'
         : '<div class="tree-scroll"><ul class="tree root">' + treeHTML(0, TREE_ROOT_HUE) + '</ul></div>');
+    if (orbit) orbitStart();
   }
 
   function setAllCollapsed(value) {
@@ -714,17 +858,17 @@
         var mode = tr.getAttribute("data-tree");
         if (mode === "mode-orbit" || mode === "mode-tree") {
           STATE.orbitMode = mode === "mode-orbit";
-          if (STATE.orbitMode) STATE.orbitFocus = 0;
           renderTree();
           return;
         }
         setAllCollapsed(mode === "collapse");
         return;
       }
-      var orb = t.closest("[data-orbit]");
-      if (orb) { STATE.orbitFocus = Number(orb.getAttribute("data-orbit")); renderTree(); return; }
+      var orb = t.closest("[data-orbit-id]");
+      if (orb) { orbitClick(Number(orb.getAttribute("data-orbit-id"))); return; }
       var orbOpen = t.closest("[data-orbit-open]");
       if (orbOpen) { openNode(Number(orbOpen.getAttribute("data-orbit-open"))); return; }
+      if (t.closest("[data-orbit-reset]")) { orbitReset(); return; }
       var nd = t.closest(".node");
       if (nd && !t.closest(".toggle")) { openNode(Number(nd.getAttribute("data-node"))); return; }
       var pid = t.closest("[data-pid]");
