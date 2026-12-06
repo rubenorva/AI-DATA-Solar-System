@@ -19,7 +19,15 @@
   var PLANET_SIZE = [16, 15, 15, 9.5, 9.5, 9.5, 9.5, 9.5];
   var PLANET_W = [0.009, 0.0075, 0.006, 0.0048, 0.0042, 0.0036, 0.0031, 0.0026];
   var CHILD_W = [0, 0, 0.02, 0.032, 0.045, 0.05];
-  var PLANET_HUES = [0x00F0FF, 0x86BC25, 0x0066FF, 0xF59E0B, 0x10B981, 0xEC4899, 0x8B5CF6, 0xF97316];
+  // Eight well-separated colours (no gold, which belongs to the Sun) and a body type for each.
+  // jupiter: big banded gas giant; neptune / uranus: big smooth giants; ringed: rings; rock: plain.
+  var PLANET_STYLES = [
+    { hue: 0xFF8C42, kind: "jupiter" }, { hue: 0xFF3B30, kind: "ringed" },
+    { hue: 0x2F6BFF, kind: "neptune" }, { hue: 0x00E5FF, kind: "uranus" },
+    { hue: 0x7CFC00, kind: "rock" },    { hue: 0xB388FF, kind: "rock" },
+    { hue: 0xFF4FB8, kind: "rock" },    { hue: 0xD0D7E2, kind: "rock" }
+  ];
+  var PLANET_SIZE_BY_KIND = { jupiter: 19, neptune: 16, uranus: 16, ringed: 12, rock: 9.5 };
   var COMET_HEX = 0xFF0088;
   var TONE_COLOR = {
     offering: 0xFFD166, mol: 0x7FD3FF, tgl: 0xB38CFF, kl: 0x6FE3A6, coord: 0xFFA94D,
@@ -89,6 +97,20 @@
       g.fillStyle = grad; g.fillRect(0, 0, 256, 256);
       g.fillStyle = "rgba(255,255,255,0.06)";
       for (var i = 0; i < 40; i++) g.fillRect(0, rnd() * 256, 256, rnd() * 12);
+      return new THREE.CanvasTexture(cv.c);
+    }
+    // Gas-giant bands (Jupiter): alternating light and dark stripes in the planet colour.
+    function bandTexture(baseCss) {
+      var cv = canvas(256, 256);
+      if (!cv) return null;
+      var g = cv.g;
+      g.fillStyle = baseCss; g.fillRect(0, 0, 256, 256);
+      for (var y = 0; y < 256;) {
+        var h = 6 + rnd() * 14;
+        g.fillStyle = rnd() < 0.5 ? "rgba(255,255,255,0.22)" : "rgba(0,0,0,0.25)";
+        g.fillRect(0, y, 256, h);
+        y += h;
+      }
       return new THREE.CanvasTexture(cv.c);
     }
     function dustTexture() {
@@ -177,7 +199,7 @@
     scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ size: 2.2, vertexColors: true, transparent: true, opacity: 0.85 })));
 
     // ---------- bodies ----------
-    function makeBody(n, hue, kindIndex) {
+    function makeBody(n, hue, kind) {
       var size = n._size || sizeOf(n.depth);
       var person = n.person;
       var planet = n.depth === 1;
@@ -190,7 +212,7 @@
         var mat;
         if (planet) {
           // Planets: banded noise texture in their own colour, matte with a little metal (reference page).
-          var map = noiseTexture(cssHex(hue.getHex()), "#030a1c");
+          var map = kind === "jupiter" ? bandTexture(cssHex(hue.getHex())) : noiseTexture(cssHex(hue.getHex()), "#030a1c");
           mat = new THREE.MeshStandardMaterial({ color: map ? 0xffffff : hue, map: map, roughness: 0.6, metalness: 0.2 });
         } else if (n.depth === 2) {
           mat = new THREE.MeshStandardMaterial({ color: hue, roughness: 0.5, metalness: 0.3 });
@@ -217,6 +239,13 @@
         // Additive atmosphere halo (reference page).
         mesh.add(new THREE.Mesh(new THREE.SphereGeometry(size * 1.15, 32, 32),
           new THREE.MeshBasicMaterial({ color: hue, transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending })));
+        if (kind === "ringed") {
+          // Saturn-style ring, tilted (planet type "ringed").
+          var ring = new THREE.Mesh(new THREE.RingGeometry(size * 1.5, size * 2.3, 96),
+            new THREE.MeshBasicMaterial({ color: hue, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }));
+          ring.rotation.x = Math.PI / 2 - 0.35;
+          mesh.add(ring);
+        }
       } else if (n.depth === 2 && person) {
         // Team-lead glow (reference page).
         mesh.add(new THREE.Mesh(new THREE.SphereGeometry(size * 1.3, 16, 16),
@@ -241,9 +270,12 @@
       n.childIds.forEach(function (id, i) {
         var c = nodes[id];
         var planet = c.depth === 1;
+        var style = planet ? PLANET_STYLES[i % PLANET_STYLES.length] : null;
         var hue = planet
-          ? new THREE.Color(PLANET_HUES[i % PLANET_HUES.length])
+          ? new THREE.Color(style.hue)
           : (parentHue || new THREE.Color(0x00F0FF));
+        var kind = planet ? style.kind : null;
+        if (planet) c._size = PLANET_SIZE_BY_KIND[kind];
 
         // Planets get wide, varied tilts and yaw so no two orbital planes line up.
         var tiltX = planet ? (0.06 + rnd() * 0.38) * (rnd() < 0.5 ? -1 : 1) : (rnd() - 0.5) * 1.0;
@@ -259,7 +291,7 @@
         var retro = planet ? (i % 3 === 2) : (rnd() < 0.2);
         var w = c._w * 15 * (retro ? -1 : 1);
 
-        var body = makeBody(c, hue, i);
+        var body = makeBody(c, hue, kind);
         body.position.x = c._r;
         spin.add(body);
         orbitLine(tiltG, c._r, hue.getHex(), planet ? 0.22 : 0.12);
@@ -572,7 +604,7 @@
     };
   }
 
-  var api = { createSolar: createSolar, TONE_COLOR: TONE_COLOR, sizeOf: sizeOf, PLANET_HUES: PLANET_HUES };
+  var api = { createSolar: createSolar, TONE_COLOR: TONE_COLOR, sizeOf: sizeOf, PLANET_STYLES: PLANET_STYLES };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.Solar = api;
 })(typeof window !== "undefined" ? window : globalThis);

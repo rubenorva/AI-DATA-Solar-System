@@ -415,3 +415,12 @@ button:focus-visible, .input:focus-visible, .tab:focus-visible, .node:focus-visi
 /* Org chart: branch colour from the 3D map (set inline as --hue / --ink) */
 .node[style*="--hue"] { border-left: 4px solid var(--hue); }
 .node[style*="--hue"] .badge { background: var(--hue); color: var(--ink); }
+
+/* Org chart: planet body type for the MOL/enabler nodes (same types as the 3D map) */
+.node[data-planet="ringed"] .badge { position: relative; }
+.node[data-planet="ringed"] .badge::after {
+  content: ""; position: absolute; left: -7px; right: -7px; top: 50%; height: 9px; margin-top: -4.5px;
+  border: 2px solid var(--hue); border-radius: 50%; transform: rotate(-16deg); pointer-events: none;
+}
+.node[data-planet="jupiter"] .badge, .node[data-planet="neptune"] .badge, .node[data-planet="uranus"] .badge { transform: scale(1.2); }
+

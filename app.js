@@ -247,14 +247,14 @@
   // Branch colours match the 3D map: the Sun is gold, each MOL/enabler has its planet colour,
   // and everyone under a leader inherits that leader's colour.
   var TREE_ROOT_HUE = 0xFFB800;
-  var PLANET_HUES = (window.Solar && window.Solar.PLANET_HUES) || [0x00F0FF, 0x86BC25, 0x0066FF, 0xF59E0B, 0x10B981, 0xEC4899, 0x8B5CF6, 0xF97316];
+  var PLANET_STYLES = (window.Solar && window.Solar.PLANET_STYLES) || [{ hue: 0x5C7BA6, kind: "rock" }];
   function hueCss(h) { return "#" + ("000000" + h.toString(16)).slice(-6); }
   function inkFor(h) {
     var r = (h >> 16) & 255, g = (h >> 8) & 255, b = h & 255;
     return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "#04101f" : "#FFFFFF";
   }
 
-  function nodeHTML(n, hue) {
+  function nodeHTML(n, hue, planetKind) {
     var person = n.person;
     var who = person
       ? '<button class="node-person">' + esc(person.name) + '</button>' +
@@ -262,7 +262,8 @@
       : '<span class="node-vacant">Unassigned</span>';
     var style = hue === null || hue === undefined ? "" :
       ' style="--hue:' + hueCss(hue) + ';--ink:' + inkFor(hue) + '"';
-    return '<div class="node tone-' + esc(n.tone) + (person ? "" : " vacant") + '" data-node="' + n.id + '"' + style + '>' +
+    var planetAttr = planetKind ? ' data-planet="' + planetKind + '"' : '';
+    return '<div class="node tone-' + esc(n.tone) + (person ? "" : " vacant") + '" data-node="' + n.id + '"' + style + planetAttr + '>' +
       '<span class="badge">' + esc(n.code || initials(n.title)) + '</span>' +
       '<div class="node-body"><div class="node-title">' + esc(n.title) + '</div>' +
       '<div class="node-who">' + who + '</div></div>' +
@@ -271,14 +272,17 @@
       '</div>';
   }
 
-  function treeHTML(id, hue) {
+  function treeHTML(id, hue, planetKind) {
     var n = STATE.model.nodes[id];
-    var html = '<li>' + nodeHTML(n, hue);
+    var html = '<li>' + nodeHTML(n, hue, planetKind);
     if (n.childIds.length && !STATE.collapsed[id]) {
       html += '<ul>' + n.childIds.map(function (cid, i) {
-        // Under the Sun each child takes its own planet colour; deeper levels inherit it.
-        var childHue = id === 0 ? PLANET_HUES[i % PLANET_HUES.length] : hue;
-        return treeHTML(cid, childHue);
+        // Under the Sun each MOL/enabler gets its planet colour and body type; deeper levels inherit the colour.
+        if (id === 0) {
+          var st = PLANET_STYLES[i % PLANET_STYLES.length];
+          return treeHTML(cid, st.hue, st.kind);
+        }
+        return treeHTML(cid, hue, null);
       }).join("") + '</ul>';
     }
     return html + '</li>';
