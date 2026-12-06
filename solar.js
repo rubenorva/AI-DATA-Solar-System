@@ -552,6 +552,18 @@
         it.el.hidden = !ok;
         if (ok) it.el.style.transform = "translate(" + Math.round((v.x + 1) / 2 * r.width) + "px," + Math.round((1 - v.y) / 2 * r.height) + "px)";
       });
+      // Declutter: labels are in priority order (Sun first), so a label that would sit on top of one already
+      // shown is hidden instead. Names stay readable when planets pass in front of each other.
+      var shown = [];
+      labelItems.forEach(function (it) {
+        if (it.el.hidden) return;
+        var b = it.el.getBoundingClientRect(), clash = false;
+        for (var i = 0; i < shown.length; i++) {
+          var q = shown[i];
+          if (b.left < q.right + 4 && q.left < b.right + 4 && b.top < q.bottom + 4 && q.top < b.bottom + 4) { clash = true; break; }
+        }
+        if (clash) it.el.hidden = true; else shown.push(b);
+      });
     }
 
     function frame(now) {
