@@ -317,7 +317,9 @@
   // Everything (growth, sway, camera, zoom) is driven by one requestAnimationFrame loop.
   var ORB = null;              // state for the loaded model; rebuilt when the model changes
   var ORB_GROW_TAU = 0.22;     // seconds: how fast new bodies grow out of their parent
-  var ORB_SWAY = 0.35;         // radians: how far a ring sways around its base angle
+  var ORB_SWAY = 0.1;          // radians: how far a ring sways around its base angle
+  var ORB_GAP = 18;            // px: clear space kept between bubbles
+  var ORB_WEDGE = 0.6;         // radians: side facing the parent that stays free
 
   function orbitState() {
     var m = STATE.model;
@@ -330,23 +332,68 @@
     return ORB;
   }
 
+  // Resting position of a body (no sway, fully grown). Used to find free space for new rings.
+  function restPos(id) {
+    if (id === 0) return { x: 0, y: 0 };
+    var p = STATE.model.nodes[id].parent, pp = restPos(p);
+    var R = ORB.ring[p] || 0, a = ORB.dir[id] || 0;
+    return { x: pp.x + R * Math.cos(a), y: pp.y + R * Math.sin(a) };
+  }
+
+  // Try to place every direct report on a ring of radius R around (cx, cy) with no overlap:
+  // not on top of any visible body, not on top of each other, and not on the side facing the parent.
+  // Returns the list of angles, or null when this radius does not fit.
+  function orbitFit(cx, cy, R, cnt, r, obstacles, wedge) {
+    var step = 2 * Math.asin(Math.min(1, (2 * r + ORB_GAP + 1) / (2 * R)));
+    for (var trial = 0; trial < 6; trial++) {
+      var th0 = trial * step / 6, angles = [], pts = obstacles.slice();
+      for (var k = 0; k < Math.ceil(2 * Math.PI / step) + 1 && angles.length < cnt; k++) {
+        var th = th0 + k * step;
+        if (wedge !== null) {
+          var d = Math.abs(Math.atan2(Math.sin(th - wedge), Math.cos(th - wedge)));
+          if (d < ORB_WEDGE) continue;
+        }
+        var x = cx + R * Math.cos(th), y = cy + R * Math.sin(th), ok = true;
+        for (var j = 0; j < pts.length; j++) {
+          var dx = x - pts[j].x, dy = y - pts[j].y;
+          if (Math.sqrt(dx * dx + dy * dy) < r + pts[j].r + ORB_GAP + 1) { ok = false; break; }
+        }
+        if (ok) { angles.push(th); pts.push({ x: x, y: y, r: r }); }
+      }
+      if (angles.length === cnt) return angles;
+    }
+    return null;
+  }
+
   // Lay out the rings of direct reports around node id. The root uses a full circle;
-  // other people face outward, away from their own parent, so the chart keeps growing outward.
+  // other people face outward, away from their own parent. The ring grows outward until it fits.
   function orbitRing(id) {
     if (ORB.ring[id] !== undefined) return;
     var m = STATE.model, kids = m.nodes[id].childIds, cnt = kids.length;
     if (!cnt) return;
     var maxS = 0;
     kids.forEach(function (c) { var s = bubbleSize(m.nodes[c].depth, styleOf(c).kind); if (s > maxS) maxS = s; });
-    ORB.ring[id] = Math.max(130, Math.ceil(cnt * (maxS + 36) / (2 * Math.PI)));
-    var start = -Math.PI / 2, span = 2 * Math.PI;
+    var r = maxS / 2, R0 = Math.max(130, Math.ceil(cnt * (maxS + 36) / (2 * Math.PI)));
+    var c0 = restPos(id), wedge = null;
     if (id !== 0) {
-      var pp = orbitPos(m.nodes[id].parent), me = orbitPos(id);
-      start = Math.atan2(pp.y - me.y, pp.x - me.x) + 0.6;
-      span = 2 * Math.PI - 1.2;
+      var pp = restPos(m.nodes[id].parent);
+      wedge = Math.atan2(pp.y - c0.y, pp.x - c0.x);
     }
+    var memo = {}, obstacles = [];
+    for (var b = 0; b < m.nodes.length; b++) {
+      if (b === id || !orbitVisible(b, memo)) continue;
+      var rb = restPos(b), sb = bubbleSize(m.nodes[b].depth, styleOf(b).kind) / 2;
+      obstacles.push({ x: rb.x, y: rb.y, r: sb });
+    }
+    var fit = null, R = R0;
+    for (var rr = R0; rr <= R0 + 700 && !fit; rr += 16) { fit = orbitFit(c0.x, c0.y, rr, cnt, r, obstacles, wedge); if (fit) R = rr; }
+    if (!fit) {   // nowhere free: fall back to an even ring so the view still works
+      fit = [];
+      for (var i = 0; i < cnt; i++) fit.push((wedge === null ? -Math.PI / 2 : wedge + ORB_WEDGE) + (wedge === null ? 2 : 2 * Math.PI - 2 * ORB_WEDGE) * (i + 0.5) / cnt);
+    }
+    ORB.ring[id] = R;
     ORB.spin[id] = { w: 0.16 + Math.random() * 0.12, ph: Math.random() * Math.PI * 2 };
-    kids.forEach(function (c, i) { ORB.dir[c] = start + span * (i + 0.5) / cnt; });
+    kids.forEach(function (c, i) { ORB.dir[c] = fit[i]; });
   }
 
   // Current world position of a body: its parent's position plus its own orbit offset.
