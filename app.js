@@ -651,6 +651,9 @@
           '<div class="orbit-view tree" id="orbitView"><div class="orbit-stage" id="orbitStage"></div></div>'
         : '<div class="tree-scroll"><ul class="tree root">' + treeHTML(0, TREE_ROOT_HUE) + '</ul></div>');
     if (orbit) orbitStart();
+    // Entering the tree view: once it is on screen, bring the Sun (left, vertically centred) into view.
+    if (!orbit && STATE.lastOrgMode !== "tree") orgCenterOnSun();
+    STATE.lastOrgMode = orbit ? "orbit" : "tree";
   }
 
   function setAllCollapsed(value) {
@@ -869,6 +872,71 @@
   }
 
   // ---------- 3D solar system ----------
+  // ---------- guided tour of the 3D map: one room (main planet) at a time, like a museum visit ----------
+  var TOUR = { ids: [], i: 0, timer: 0 };
+  var TOUR_SECONDS = 12;
+
+  // Active people under a node, counted once each.
+  function branchPeople(id) {
+    var m = STATE.model, seen = {}, count = 0;
+    (function walk(x) {
+      var n = m.nodes[x];
+      if (n.person && n.person.active && !seen[n.person.key]) { seen[n.person.key] = true; count++; }
+      n.childIds.forEach(walk);
+    })(id);
+    return count;
+  }
+
+  function tourShow() {
+    var box = $("#solarPlaque");
+    if (!box || !STATE.model) return;
+    var id = TOUR.ids[TOUR.i], n = STATE.model.nodes[id], total = TOUR.ids.length;
+    box.hidden = false;
+    box.innerHTML =
+      '<p class="plaque-kicker">Room ' + (TOUR.i + 1) + ' of ' + total + '</p>' +
+      '<h3 class="plaque-title">' + esc(n.title) + '</h3>' +
+      '<p class="plaque-name">' + esc(n.person ? n.person.name : "Unassigned") + '</p>' +
+      '<p class="plaque-note">' + plural(branchPeople(id), "active person") + ' in this branch.</p>' +
+      '<div class="plaque-nav">' +
+        '<button class="btn ghost small" data-tour="prev">← Previous</button>' +
+        '<button class="btn ghost small" data-tour="exit">Close tour</button>' +
+        '<button class="btn ghost small" data-tour="next">Next →</button>' +
+      '</div>';
+    if (STATE.solar) STATE.solar.focus({ type: "node", id: id });
+  }
+
+  function tourStep(dir) {
+    if (!TOUR.ids.length) return;
+    TOUR.i = (TOUR.i + dir + TOUR.ids.length) % TOUR.ids.length;
+    tourShow();
+    clearInterval(TOUR.timer);
+    TOUR.timer = setInterval(function () { tourStep(1); }, TOUR_SECONDS * 1000);
+  }
+
+  function tourStart() {
+    if (!STATE.model) return;
+    if (!ensureSolarReady()) return;
+    TOUR.ids = STATE.model.nodes[0].childIds.slice();
+    if (!TOUR.ids.length) return;
+    TOUR.i = 0;
+    tourShow();
+    clearInterval(TOUR.timer);
+    TOUR.timer = setInterval(function () { tourStep(1); }, TOUR_SECONDS * 1000);
+  }
+
+  function tourStop() {
+    clearInterval(TOUR.timer);
+    TOUR.timer = 0;
+    var box = $("#solarPlaque");
+    if (box) { box.hidden = true; box.innerHTML = ""; }
+  }
+
+  // The tour needs the 3D view running, so open it first if needed.
+  function ensureSolarReady() {
+    if (!STATE.solar) { setView("solar"); }
+    return !!STATE.solar;
+  }
+
   function ensureSolar() {
     var holder = $("#solarStage");
     if (!STATE.model || !window.THREE || !window.Solar) {
@@ -947,7 +1015,18 @@
     $$(".view").forEach(function (v) { v.hidden = v.id !== "view-" + name; });
     if (name === "solar") ensureSolar();
     else if (STATE.solar) STATE.solar.setActive(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (name === "org") { STATE.lastOrgMode = null; orgCenterOnSun(); }   // the Sun is the start of the tree
+    else window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // Put the Sun (left side of the horizontal tree, vertically centred) in the middle of the screen.
+  function orgCenterOnSun() {
+    setTimeout(function () {
+      var sun = $("#view-org") && $("#view-org").querySelector(".tree.root > li > .node");
+      if (!sun || $("#view-org").hidden) return;
+      var b = sun.getBoundingClientRect();
+      window.scrollTo({ top: window.scrollY + b.top + b.height / 2 - window.innerHeight / 2, behavior: "auto" });
+    }, 0);
   }
 
   function renderAll() {
@@ -978,6 +1057,13 @@
         var id = Number(tg.getAttribute("data-toggle"));
         STATE.collapsed[id] = !STATE.collapsed[id];
         renderTree();
+        return;
+      }
+      if (t.closest("#solarTour")) { tourStart(); return; }
+      var tour = t.closest("[data-tour]");
+      if (tour) {
+        var act = tour.getAttribute("data-tour");
+        if (act === "next") tourStep(1); else if (act === "prev") tourStep(-1); else tourStop();
         return;
       }
       var tr = t.closest("[data-tree]");
