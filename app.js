@@ -460,8 +460,41 @@
     return back +
       '<span class="orbit-now"><b>' + esc(f.person ? f.person.name : "Unassigned") + '</b> · ' + esc(f.title) + '</span>' +
       '<span class="spacer"></span>' +
+      '<div class="orbit-find"><input class="input" id="orbitFind" type="search" placeholder="Find a person…" autocomplete="off" aria-label="Find a person">' +
+        '<div class="orbit-results" id="orbitResults" hidden></div></div>' +
       '<button class="btn ghost" data-orbit-open="' + ORB.focus + '">Open profile</button>' +
       '<button class="btn ghost" data-orbit-reset="1">Reset</button>';
+  }
+
+  // Search: people with a seat on the map. Picking one opens every branch above them and centres them.
+  function orbitSearch(q) {
+    q = String(q || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    if (!q) return [];
+    return STATE.model.people.filter(function (p) {
+      return p.positions && p.positions.length &&
+        (p.name + " " + p.primaryRole).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().indexOf(q) !== -1;
+    }).slice(0, 8).map(function (p) { return { name: p.name, title: STATE.model.nodes[p.positions[0]].title, id: p.positions[0] }; });
+  }
+
+  function orbitSearchInput(q) {
+    var box = $("#orbitResults");
+    if (!box) return;
+    var hits = orbitSearch(q);
+    box.hidden = !hits.length;
+    box.innerHTML = hits.map(function (h) {
+      return '<button class="orbit-result" data-orbit-find="' + h.id + '"><b>' + esc(h.name) + '</b><span class="muted"> · ' + esc(h.title) + '</span></button>';
+    }).join("");
+  }
+
+  function orbitReveal(id) {
+    var o = orbitState(), m = STATE.model, chain = [];
+    for (var a = m.nodes[id].parent; a !== null && a !== undefined; a = m.nodes[a].parent) chain.unshift(a);
+    chain.forEach(function (x) { if (m.nodes[x].childIds.length) { o.expanded[x] = true; orbitRing(x); } });
+    o.focus = id;
+    orbitExpand(id);
+    orbitRefreshBar();
+    var input = $("#orbitFind");
+    if (input) input.value = "";
   }
 
   function orbitRefreshBar() {
@@ -930,6 +963,9 @@
 
   // ---------- events ----------
   function bind() {
+    document.addEventListener("input", function (e) {
+      if (e.target && e.target.id === "orbitFind") orbitSearchInput(e.target.value);
+    });
     document.addEventListener("click", function (e) {
       var t = e.target;
       var tab = t.closest(".tab[data-view]");
@@ -957,6 +993,8 @@
       }
       var orb = t.closest("[data-orbit-id]");
       if (orb) { orbitClick(Number(orb.getAttribute("data-orbit-id"))); return; }
+      var find = t.closest("[data-orbit-find]");
+      if (find) { orbitReveal(Number(find.getAttribute("data-orbit-find"))); return; }
       var orbOpen = t.closest("[data-orbit-open]");
       if (orbOpen) { openNode(Number(orbOpen.getAttribute("data-orbit-open"))); return; }
       if (t.closest("[data-orbit-reset]")) { orbitReset(); return; }
