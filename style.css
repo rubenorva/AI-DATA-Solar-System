@@ -496,10 +496,6 @@ button:focus-visible, .input:focus-visible, .tab:focus-visible, .node:focus-visi
 }
 .orbit-view .orbit-label { color: #E6EEFF; background: transparent; box-shadow: none; }
 .orbit-view .orbit-label .muted { color: #8DA2C0; }
-.orbit-view .orbit-item.depth-3 .orbit-label, .orbit-view .orbit-item.depth-4 .orbit-label { display: none; }
-.orbit-view .orbit-item.depth-3:hover .orbit-label, .orbit-view .orbit-item.depth-4:hover .orbit-label {
-  display: block; background: #0B1B3F; border: 1px solid #1F3A6B; border-radius: 10px; padding: 4px 8px; z-index: 5;
-}
 .orbit-view .orbit-count { background: #00E5FF; color: #03112B; }
 .orbit-view .orbit-ring { border: 1px dashed rgba(141, 162, 192, .35); border-radius: 50%; pointer-events: none; }
 .orbit-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 4px 2px 12px; }

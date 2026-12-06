@@ -344,7 +344,6 @@
   var ORB_LABEL_H = 34, ORB_LABEL_GAP = 6;
   function orbitLabelW(id) {
     var n = STATE.model.nodes[id];
-    if (n.depth > 2) return 0;   // deeper bodies only show their label on hover
     var nameLen = (n.person ? n.person.name : "Unassigned").length;
     return Math.min(200, Math.max(100, Math.round(Math.max(nameLen * 7.4, n.title.length * 6.4))));
   }
@@ -472,9 +471,17 @@
 
   // Click: a person who is not in the centre moves to the centre and opens their reports.
   // A click on the person already in the centre opens their profile.
+  // Click a person who is not in the centre: they move to the centre and open.
+  // Click the person in the centre again: their branch closes (or opens, if it was closed).
+  // A person with no reports opens their profile instead.
   function orbitClick(id) {
     var o = orbitState();
-    if (id === o.focus) { openNode(id); return; }
+    if (id === o.focus) {
+      if (!STATE.model.nodes[id].childIds.length) { openNode(id); return; }
+      if (o.expanded[id]) delete o.expanded[id]; else orbitExpand(id);
+      orbitRefreshBar();
+      return;
+    }
     o.focus = id;
     orbitExpand(id);
     orbitRefreshBar();
@@ -575,9 +582,10 @@
     k = 1 - Math.exp(-dt * 4);
     o.cam.x += (fp.x - o.cam.x) * k;
     o.cam.y += (fp.y - o.cam.y) * k;
-    var extent = (o.expanded[o.focus] && o.ring[o.focus] ? o.ring[o.focus] : 0) + 200;
+    var reach = o.expanded[o.focus] && o.ring[o.focus] ? o.ring[o.focus] : 0;
+    var extent = reach + 170;   // ring radius plus room for a bubble and its name on each side
     var minDim = Math.min(view.clientWidth, view.clientHeight) || 560;
-    var zt = Math.max(0.5, Math.min(1, minDim / (2 * extent)));
+    var zt = Math.max(0.4, Math.min(1, minDim / (2 * extent)));
     o.zoom += (zt - o.zoom) * k;
     stage.style.transform = "scale(" + o.zoom.toFixed(4) + ") translate(" + (-o.cam.x).toFixed(2) + "px," + (-o.cam.y).toFixed(2) + "px)";
   }
