@@ -465,3 +465,29 @@ button:focus-visible, .input:focus-visible, .tab:focus-visible, .node:focus-visi
 .tree .node.bubble.depth-3:hover .node-body, .tree .node.bubble.depth-4:hover .node-body { display: grid; position: absolute; left: calc(var(--size) + 18px); top: 50%; transform: translateY(-50%); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; box-shadow: 0 8px 20px -10px rgba(3,17,75,.4); z-index: 5; white-space: nowrap; }
 /* Vacant seats: a dim ghost body */
 .tree .node.bubble.vacant .orb { background: transparent; border: 2px dashed #8DA2C0; box-shadow: none; }
+
+/* Orbit view: focused person in the centre, direct reports on a ring around them */
+.orbit-scroll { overflow: auto; }
+.orbit-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 4px 2px 12px; }
+.orbit-now { font-size: .9rem; color: var(--muted); }
+.orbit-now b { color: var(--fg); }
+.orbit-wrap { position: relative; margin: 0 auto; }
+.orbit-ring { position: absolute; border: 1px dashed var(--line); border-radius: 50%; pointer-events: none; }
+.orbit-item { cursor: pointer; }
+.orbit-item.depth-3, .orbit-item.depth-4 { cursor: pointer; }
+.orbit-center { cursor: default; }
+.orbit-label {
+  position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  white-space: nowrap; font-size: .75rem; font-weight: 600; text-align: center; color: var(--fg);
+  pointer-events: none; line-height: 1.25;
+}
+.orbit-label .muted { font-weight: 400; font-size: .7rem; }
+.orbit-label-center { top: calc(100% + 10px); }
+.orbit-item.depth-3 .orbit-label, .orbit-item.depth-4 .orbit-label { display: none; }
+.orbit-item.depth-3:hover .orbit-label, .orbit-item.depth-4:hover .orbit-label {
+  display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 4px 8px; z-index: 5;
+}
+.orbit-count {
+  position: absolute; right: -6px; top: -6px; min-width: 22px; height: 22px; border-radius: 11px; padding: 0 6px;
+  background: var(--navy); color: #fff; font-size: .7rem; font-weight: 700; display: grid; place-items: center;
+}

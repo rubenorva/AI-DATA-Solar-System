@@ -302,18 +302,87 @@
     return html + '</li>';
   }
 
+  // Body colour and planet type of any node, as in the 3D map (planets under the Sun, then inherited).
+  function styleOf(id) {
+    var m = STATE.model, n = m.nodes[id];
+    if (n.depth === 0) return { hue: TREE_ROOT_HUE, kind: null };
+    var anc = id;
+    while (m.nodes[anc].depth > 1) anc = m.nodes[anc].parent;
+    var st = PLANET_STYLES[m.nodes[0].childIds.indexOf(anc) % PLANET_STYLES.length];
+    return { hue: st.hue, kind: st.kind };
+  }
+
+  // Orbit view: the focused person sits in the centre, their direct reports orbit around them.
+  function renderOrbit() {
+    var m = STATE.model;
+    var fid = STATE.orbitFocus || 0;
+    if (!m.nodes[fid]) fid = 0;
+    var f = m.nodes[fid], fs = styleOf(fid);
+    var cS = bubbleSize(f.depth, fs.kind);
+    var kids = f.childIds.map(function (id) {
+      var n = m.nodes[id], st = styleOf(id), size = bubbleSize(n.depth, st.kind);
+      return { id: id, n: n, st: st, size: size };
+    });
+    var maxS = 0;
+    kids.forEach(function (k) { if (k.size > maxS) maxS = k.size; });
+    var count = kids.length;
+    var R = count ? Math.max(140, Math.ceil(count * (maxS + 34) / (2 * Math.PI))) : 0;
+    var half = Math.max(R + maxS / 2, cS / 2) + 130;
+    var W = Math.round(2 * half), cx = W / 2, cy = W / 2;
+
+    var html = '';
+    if (count) html += '<div class="orbit-ring" style="left:' + (cx - R) + 'px;top:' + (cy - R) + 'px;width:' + (2 * R) + 'px;height:' + (2 * R) + 'px"></div>';
+
+    html += '<div class="orbit-center node bubble depth-' + Math.min(f.depth, 4) + ' tone-' + esc(f.tone) + '"' +
+      (fs.kind ? ' data-planet="' + fs.kind + '"' : '') +
+      ' style="position:absolute;left:' + (cx - cS / 2) + 'px;top:' + (cy - cS / 2) + 'px;--size:' + cS + 'px;--hue:' + hueCss(fs.hue) + ';--ink:' + inkFor(fs.hue) + '"' +
+      ' data-orbit-open="' + fid + '">' +
+      '<span class="badge orb">' + esc(f.code || initials(f.title)) + '</span>' +
+      '<span class="orbit-label orbit-label-center">' + esc(f.person ? f.person.name : "Unassigned") + '<br><span class="muted">' + esc(f.title) + '</span></span>' +
+      '</div>';
+
+    kids.forEach(function (k, i) {
+      var a = -Math.PI / 2 + 2 * Math.PI * i / count;
+      var x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+      var hasKids = k.n.childIds.length > 0;
+      var attr = hasKids ? ' data-orbit="' + k.id + '"' : ' data-orbit-open="' + k.id + '"';
+      var label = (k.n.person ? k.n.person.name : "Unassigned");
+      html += '<div class="node bubble orbit-item depth-' + Math.min(k.n.depth, 4) + ' tone-' + esc(k.n.tone) +
+        (k.n.person ? "" : " vacant") + '"' + attr +
+        (k.st.kind && k.n.depth === 1 ? ' data-planet="' + k.st.kind + '"' : '') +
+        ' title="' + esc(label + " · " + k.n.title) + '"' +
+        ' style="position:absolute;left:' + (x - k.size / 2) + 'px;top:' + (y - k.size / 2) + 'px;--size:' + k.size + 'px;--hue:' + hueCss(k.st.hue) + ';--ink:' + inkFor(k.st.hue) + ';width:' + k.size + 'px;height:' + k.size + 'px">' +
+        '<span class="badge orb">' + (k.n.depth <= 1 ? esc(k.n.code || initials(k.n.title)) : "") + '</span>' +
+        '<span class="orbit-label">' + esc(label) + '<br><span class="muted">' + esc(k.n.title) + '</span></span>' +
+        (hasKids ? '<span class="orbit-count">+' + k.n.childIds.length + '</span>' : '') +
+        '</div>';
+    });
+
+    var back = f.parent !== null && f.parent !== undefined
+      ? '<button class="btn ghost" data-orbit="' + f.parent + '">← Back to ' + esc(m.nodes[f.parent].title) + '</button>' : '';
+    return '<div class="orbit-bar">' + back +
+      '<span class="orbit-now"><b>' + esc(f.person ? f.person.name : "Unassigned") + '</b> · ' + esc(f.title) + '</span>' +
+      '<button class="btn ghost" data-orbit-open="' + fid + '">Open profile</button></div>' +
+      '<div class="orbit-wrap tree" style="width:' + W + 'px;height:' + W + 'px">' + html + '</div>';
+  }
+
   function renderTree() {
     var el = $("#view-org");
     var m = STATE.model;
     if (!m) { el.innerHTML = emptyState("Load the Excel file to see the org chart."); return; }
+    var orbit = !!STATE.orbitMode;
     el.innerHTML =
       '<div class="toolbar">' +
-        '<button class="btn ghost" data-tree="expand">Expand all</button>' +
-        '<button class="btn ghost" data-tree="collapse">Collapse all</button>' +
+        (orbit ? '' :
+          '<button class="btn ghost" data-tree="expand">Expand all</button>' +
+          '<button class="btn ghost" data-tree="collapse">Collapse all</button>') +
+        '<button class="btn ghost" data-tree="mode-' + (orbit ? "tree" : "orbit") + '">' + (orbit ? "Tree view" : "Orbit view") + '</button>' +
         '<span class="spacer"></span>' +
         '<span class="muted small">Positions from the PDF · names from the Excel · colours match the 3D map</span>' +
       '</div>' +
-      '<div class="tree-scroll"><ul class="tree root">' + treeHTML(0, TREE_ROOT_HUE) + '</ul></div>';
+      (orbit
+        ? '<div class="tree-scroll orbit-scroll">' + renderOrbit() + '</div>'
+        : '<div class="tree-scroll"><ul class="tree root">' + treeHTML(0, TREE_ROOT_HUE) + '</ul></div>');
   }
 
   function setAllCollapsed(value) {
@@ -641,7 +710,21 @@
         return;
       }
       var tr = t.closest("[data-tree]");
-      if (tr) { setAllCollapsed(tr.getAttribute("data-tree") === "collapse"); return; }
+      if (tr) {
+        var mode = tr.getAttribute("data-tree");
+        if (mode === "mode-orbit" || mode === "mode-tree") {
+          STATE.orbitMode = mode === "mode-orbit";
+          if (STATE.orbitMode) STATE.orbitFocus = 0;
+          renderTree();
+          return;
+        }
+        setAllCollapsed(mode === "collapse");
+        return;
+      }
+      var orb = t.closest("[data-orbit]");
+      if (orb) { STATE.orbitFocus = Number(orb.getAttribute("data-orbit")); renderTree(); return; }
+      var orbOpen = t.closest("[data-orbit-open]");
+      if (orbOpen) { openNode(Number(orbOpen.getAttribute("data-orbit-open"))); return; }
       var nd = t.closest(".node");
       if (nd && !t.closest(".toggle")) { openNode(Number(nd.getAttribute("data-node"))); return; }
       var pid = t.closest("[data-pid]");
