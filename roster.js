@@ -202,6 +202,8 @@
     function resolve(pdfName) {
       var k = normName(alias[pdfName] || pdfName);
       if (byKey[k]) {
+        // Inactive people are not placed anywhere: their seat stays unassigned.
+        if (!byKey[k].active) return null;
         // Show the alias (the name as written in the org chart) wherever this person appears.
         if (alias[pdfName]) byKey[k].name = clean(pdfName);
         return byKey[k];
@@ -221,7 +223,9 @@
       var person = null;
       if (n.p) {
         person = resolve(n.p);
-        if (!person) pdfUnresolved++;
+        var pk = normName(alias[n.p] || n.p);
+        var inactiveMatch = byKey[pk] && !byKey[pk].active;
+        if (!person && !inactiveMatch) pdfUnresolved++;
       }
       var node = {
         id: id, parent: parentId, depth: depth,
@@ -242,7 +246,8 @@
     var filled = nodes.filter(function (x) { return !!x.person; }).length;
     var missingTitles = nodes.filter(function (x) { return !x.person; }).map(function (x) { return x.title; });
 
-    var pool = roster.people.filter(function (p) { return !placed[p.key]; });
+    // Only active people who have no seat go to the "Not in org chart" pool and the asteroid belt.
+    var pool = roster.people.filter(function (p) { return p.active && !placed[p.key]; });
     var withRole = roster.people.filter(function (p) { return p.hasRole; }).length;
 
     var open = openRoles.filter(function (r) { return /open/i.test(r.status); });
