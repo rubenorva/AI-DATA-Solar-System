@@ -340,25 +340,52 @@
     return { x: pp.x + R * Math.cos(a), y: pp.y + R * Math.sin(a) };
   }
 
-  // Try to place every direct report on a ring of radius R around (cx, cy) with no overlap:
-  // not on top of any visible body, not on top of each other, and not on the side facing the parent.
-  // Returns the list of angles, or null when this radius does not fit.
-  function orbitFit(cx, cy, R, cnt, r, obstacles, wedge) {
-    var step = 2 * Math.asin(Math.min(1, (2 * r + ORB_GAP + 1) / (2 * R)));
-    for (var trial = 0; trial < 6; trial++) {
-      var th0 = trial * step / 6, angles = [], pts = obstacles.slice();
+  // Footprint of a body on screen: its bubble, plus its name/role label under it when the label is shown.
+  var ORB_LABEL_H = 34, ORB_LABEL_GAP = 6;
+  function orbitLabelW(id) {
+    var n = STATE.model.nodes[id];
+    if (n.depth > 2) return 0;   // deeper bodies only show their label on hover
+    var nameLen = (n.person ? n.person.name : "Unassigned").length;
+    return Math.min(200, Math.max(100, Math.round(Math.max(nameLen * 7.4, n.title.length * 6.4))));
+  }
+  function orbitFoot(x, y, s, w) {
+    var f = { cx: x, cy: y, r: s / 2, rect: null };
+    if (w) f.rect = { x0: x - w / 2, x1: x + w / 2, y0: y + s / 2 + ORB_LABEL_GAP, y1: y + s / 2 + ORB_LABEL_GAP + ORB_LABEL_H };
+    return f;
+  }
+  // True when two footprints come closer than the gap (circle/circle, circle/rect, rect/rect).
+  function orbitHit(a, b, gap) {
+    function cc(p, q) { var dx = p.cx - q.cx, dy = p.cy - q.cy; return Math.sqrt(dx * dx + dy * dy) < p.r + q.r + gap; }
+    function cr(c, rc) {
+      var nx = Math.max(rc.x0 - gap, Math.min(c.cx, rc.x1 + gap)), ny = Math.max(rc.y0 - gap, Math.min(c.cy, rc.y1 + gap));
+      var dx = c.cx - nx, dy = c.cy - ny;
+      return Math.sqrt(dx * dx + dy * dy) < c.r;
+    }
+    function rr(p, q) { return p.x0 < q.x1 + gap && q.x0 < p.x1 + gap && p.y0 < q.y1 + gap && q.y0 < p.y1 + gap; }
+    if (cc(a, b)) return true;
+    if (a.rect && cr(b, a.rect)) return true;
+    if (b.rect && cr(a, b.rect)) return true;
+    if (a.rect && b.rect && rr(a.rect, b.rect)) return true;
+    return false;
+  }
+
+  // Try to place every direct report on a ring of radius R around (cx, cy) with no overlap, bubbles or labels:
+  // not on top of any visible footprint, not on top of each other, and not on the side facing the parent.
+  // fpOf(i, x, y) gives the footprint of the i-th report at (x, y). Returns the angles, or null when this radius does not fit.
+  function orbitFit(cx, cy, R, cnt, fpOf, obstacles, wedge, step) {
+    for (var trial = 0; trial < 8; trial++) {
+      var th0 = trial * step / 8, angles = [], placed = obstacles.slice();
       for (var k = 0; k < Math.ceil(2 * Math.PI / step) + 1 && angles.length < cnt; k++) {
         var th = th0 + k * step;
         if (wedge !== null) {
           var d = Math.abs(Math.atan2(Math.sin(th - wedge), Math.cos(th - wedge)));
           if (d < ORB_WEDGE) continue;
         }
-        var x = cx + R * Math.cos(th), y = cy + R * Math.sin(th), ok = true;
-        for (var j = 0; j < pts.length; j++) {
-          var dx = x - pts[j].x, dy = y - pts[j].y;
-          if (Math.sqrt(dx * dx + dy * dy) < r + pts[j].r + ORB_GAP + 1) { ok = false; break; }
+        var fp = fpOf(angles.length, cx + R * Math.cos(th), cy + R * Math.sin(th)), ok = true;
+        for (var j = 0; j < placed.length; j++) {
+          if (orbitHit(fp, placed[j], ORB_GAP)) { ok = false; break; }
         }
-        if (ok) { angles.push(th); pts.push({ x: x, y: y, r: r }); }
+        if (ok) { angles.push(th); placed.push(fp); }
       }
       if (angles.length === cnt) return angles;
     }
@@ -371,9 +398,12 @@
     if (ORB.ring[id] !== undefined) return;
     var m = STATE.model, kids = m.nodes[id].childIds, cnt = kids.length;
     if (!cnt) return;
-    var maxS = 0;
-    kids.forEach(function (c) { var s = bubbleSize(m.nodes[c].depth, styleOf(c).kind); if (s > maxS) maxS = s; });
-    var r = maxS / 2, R0 = Math.max(130, Math.ceil(cnt * (maxS + 36) / (2 * Math.PI)));
+    var maxS = 0, maxW = 0;
+    kids.forEach(function (c) {
+      var s = bubbleSize(m.nodes[c].depth, styleOf(c).kind); if (s > maxS) maxS = s;
+      var w = orbitLabelW(c); if (w > maxW) maxW = w;
+    });
+    var R0 = Math.max(130, Math.ceil(cnt * (maxS + 36) / (2 * Math.PI)));
     var c0 = restPos(id), wedge = null;
     if (id !== 0) {
       var pp = restPos(m.nodes[id].parent);
@@ -381,12 +411,17 @@
     }
     var memo = {}, obstacles = [];
     for (var b = 0; b < m.nodes.length; b++) {
-      if (b === id || !orbitVisible(b, memo)) continue;
-      var rb = restPos(b), sb = bubbleSize(m.nodes[b].depth, styleOf(b).kind) / 2;
-      obstacles.push({ x: rb.x, y: rb.y, r: sb });
+      if (!orbitVisible(b, memo)) continue;
+      var rb = restPos(b);
+      obstacles.push(orbitFoot(rb.x, rb.y, bubbleSize(m.nodes[b].depth, styleOf(b).kind), orbitLabelW(b)));
     }
+    var fpOf = function (i, x, y) { var c = kids[i]; return orbitFoot(x, y, bubbleSize(m.nodes[c].depth, styleOf(c).kind), orbitLabelW(c)); };
+    var step = function (R) { return 2 * Math.asin(Math.min(1, (maxS + maxW / 2 + ORB_GAP + 1) / (2 * R))); };
     var fit = null, R = R0;
-    for (var rr = R0; rr <= R0 + 700 && !fit; rr += 16) { fit = orbitFit(c0.x, c0.y, rr, cnt, r, obstacles, wedge); if (fit) R = rr; }
+    for (var rr = R0; rr <= R0 + 900 && !fit; rr += 16) {
+      fit = orbitFit(c0.x, c0.y, rr, cnt, fpOf, obstacles, wedge, step(rr));
+      if (fit) R = rr;
+    }
     if (!fit) {   // nowhere free: fall back to an even ring so the view still works
       fit = [];
       for (var i = 0; i < cnt; i++) fit.push((wedge === null ? -Math.PI / 2 : wedge + ORB_WEDGE) + (wedge === null ? 2 : 2 * Math.PI - 2 * ORB_WEDGE) * (i + 0.5) / cnt);
@@ -467,8 +502,9 @@
     el.style.setProperty("--size", s + "px");
     el.style.setProperty("--hue", hueCss(st.hue));
     el.style.setProperty("--ink", inkFor(st.hue));
+    var lw = orbitLabelW(id);
     el.innerHTML = '<span class="badge orb">' + (n.depth <= 1 ? esc(n.code || initials(n.title)) : "") + '</span>' +
-      '<span class="orbit-label">' + esc(n.person ? n.person.name : "Unassigned") + '<br><span class="muted">' + esc(n.title) + '</span></span>' +
+      '<span class="orbit-label"' + (lw ? ' style="width:' + lw + 'px"' : ' hidden') + '>' + esc(n.person ? n.person.name : "Unassigned") + '<br><span class="muted">' + esc(n.title) + '</span></span>' +
       (n.childIds.length ? '<span class="orbit-count">+' + n.childIds.length + '</span>' : '');
     o.items[id] = el;
     $("#orbitStage").appendChild(el);
