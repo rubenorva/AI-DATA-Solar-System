@@ -18,14 +18,15 @@
       .toUpperCase().replace(/[^A-Z ]/g, " ").replace(/\s+/g, " ").trim();
   }
 
-  // SAP categories in the Excel are in Spanish. Show them as English level names (L10 to L50).
+  // SAP categories in the Excel are in Spanish. Show them as English level names (L15 to L65).
   // Edit this table if your level mapping differs; unknown values are shown as they are.
   var SAP_LEVELS = {
-    "TRAINEE": "L10 · Trainee",
-    "ANALISTA": "L20 · Analyst",
-    "CONSULTOR": "L30 · Consultant",
-    "CONSULTOR SNR": "L40 · Senior Consultant",
-    "GERENTE": "L50 · Manager"
+    "TRAINEE": "L15 · Trainee",
+    "ANALISTA": "L25 · Analyst",
+    "CONSULTOR": "L35 · Consultant",
+    "CONSULTOR SNR": "L45 · Senior Consultant",
+    "GERENTE": "L55 · Manager",
+    "GERENTE SNR": "L65 · Senior Manager"
   };
   function sapLabel(s) {
     var k = clean(s).toUpperCase();
@@ -200,7 +201,11 @@
 
     function resolve(pdfName) {
       var k = normName(alias[pdfName] || pdfName);
-      if (byKey[k]) return byKey[k];
+      if (byKey[k]) {
+        // Show the alias (the name as written in the org chart) wherever this person appears.
+        if (alias[pdfName]) byKey[k].name = clean(pdfName);
+        return byKey[k];
+      }
       if (leaderNames[k]) {
         var virtual = { key: k, name: titleCase(leaderNames[k]), virtual: true, roles: [], positions: [],
           status: "Leader (MOL/TGL)", active: true, hasRole: false, sap: "", offering: "", mol: "", mog: "",
