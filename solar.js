@@ -16,7 +16,7 @@
   var SUN_SIZE = 24;
   var SIZE_BY_DEPTH = [SUN_SIZE, 9.5, 6.5, 4, 3.2, 2.5];
   var PLANET_R = [95, 140, 185, 230, 270, 310, 350, 390];
-  var PLANET_SIZE = [16, 15, 15, 9.5, 9.5, 9.5, 9.5, 9.5];
+  var PLANET_SIZE = [14, 14, 14, 14, 14, 14, 14, 14];   // same size for every main planet, whatever its type
   var PLANET_W = [0.009, 0.0075, 0.006, 0.0048, 0.0042, 0.0036, 0.0031, 0.0026];
   var CHILD_W = [0, 0, 0.02, 0.032, 0.045, 0.05];
   // Eight well-separated colours (no gold, which belongs to the Sun) and a body type for each.
@@ -27,7 +27,7 @@
     { hue: 0x7CFC00, kind: "rock" },    { hue: 0xB388FF, kind: "rock" },
     { hue: 0xFF4FB8, kind: "rock" },    { hue: 0xD0D7E2, kind: "rock" }
   ];
-  var PLANET_SIZE_BY_KIND = { jupiter: 19, neptune: 16, uranus: 16, ringed: 12, rock: 9.5 };
+  var PLANET_SIZE_BY_KIND = { jupiter: 14, neptune: 14, uranus: 14, ringed: 14, rock: 14 };   // equal size; type changes only the look
   var COMET_HEX = 0xFF0088;
   var TONE_COLOR = {
     offering: 0xFFD166, mol: 0x7FD3FF, tgl: 0xB38CFF, kl: 0x6FE3A6, coord: 0xFFA94D,

@@ -255,7 +255,7 @@
   }
 
   // Bubble size per body, following the 3D map: Sun > planets (by type) > moons > asteroids.
-  var PLANET_BUBBLE = { jupiter: 60, neptune: 52, uranus: 52, ringed: 46, rock: 40 };
+  var PLANET_BUBBLE = { jupiter: 48, neptune: 48, uranus: 48, ringed: 48, rock: 48 };   // equal size for all main planets
   function bubbleSize(depth, planetKind) {
     if (depth === 0) return 68;
     if (depth === 1) return PLANET_BUBBLE[planetKind] || 40;
